@@ -11,8 +11,12 @@ Keep the approval gates; do not bypass failed checks or move existing tags.
 
 1. Prepare the version and release notes with `make release-prepare VERSION=X.Y.Z`,
    verify the release inputs, and commit the preparation.
-2. Create and push an annotated immutable `vX.Y.Z` tag on that commit, then
-   dispatch `Release` with that tag.
+2. After merging the preparation, create and push its annotated immutable
+   `vX.Y.Z` tag. Run `gh workflow run release.yml --ref main -f tag=vX.Y.Z`.
+   `main` is the branch authorized to deploy; `tag` selects the source to
+   package. Using the tag as `--ref` can pass the build and still be rejected
+   at `release-draft`. For that dispatch error, rerun from `main` with the
+   same tag; do not retag or change the environment rules.
 3. Pass the required Linux/macOS checks and approve the `release-draft` and
    `release` environments. Publish a full GitHub Release with four binary
    archives, the matching skill archive, formula, metadata and `SHA256SUMS`.

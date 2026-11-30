@@ -97,6 +97,8 @@ version-plan: toolchain ## Validate release inputs and show the pending version 
 release-prepare: toolchain ## Prepare VERSION and release notes; requires clean tree and VERSION; no tags/publication.
 	@case "$$RELEASE_VERSION" in '') printf '%s\n' 'Set VERSION=X.Y.Z[-prerelease].' >&2; exit 2 ;; *-*) ;; *) go run ./internal/cmd/checkapi --release ;; esac
 	go run ./internal/cmd/release release-prepare
+	@printf '%s\n' 'Prepared locally only; no tag or release was published.' \
+	  "After merging the preparation and pushing its annotated tag, run: gh workflow run release.yml --ref main -f tag=v$$RELEASE_VERSION"
 
 version-check: toolchain ## Validate release identity and notes; BASE optionally checks the PR change set.
 	go run ./internal/cmd/release version-check
