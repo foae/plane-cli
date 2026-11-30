@@ -29,13 +29,17 @@ Project/page template ordering is `created_at` or `id`, optionally prefixed by `
 
 ## Saved views
 
-Create and update accept a full native JSON object with `--body-file FILE` (or `-` for stdin). Saved `filters`, `display_filters`, `display_properties`, `logo_props`, and `pql_filters` are documented **strings**. The CLI neither builds their editor-specific contents nor translates PQL. The stored `query` field is read-only. Write `access` is documented as a string even though response access and list access filters are integers; the operation-specific write contract wins over the overview/example discrepancy.
+Create and update accept a native JSON object with `--body-file FILE` (or `-` for stdin). The public v2 write contract declares `filters`, `display_filters`, `display_properties`, `logo_props`, and `pql_filters` as **strings**. The CLI neither builds editor-specific contents nor translates PQL. The stored `query` field is read-only. Write `access` is documented as a string even though response access and list access filters are integers; the operation-specific write contract wins over the overview/example discrepancy.
+
+Omit filters and display settings on writes that don't change them. Don't stringify a JSON object just to pass the CLI schema: a string can be stored literally and is not equivalent to the object. After an authorized filter or layout change, read the same view back and check the value and JSON type. If a deployment returns an object where the write schema requires a string, leave that field untouched rather than trying another encoding.
 
 Updating `access` changes visibility and requires `--yes`, including when the caller sends the current value. Metadata-only view updates do not require confirmation.
 
 ```sh
-printf '%s\n' '{"name":"High priority","access":"0","filters":"{\"priority\":[\"high\"]}","display_filters":"{\"layout\":\"board\"}","is_locked":false}' |
+printf '%s\n' '{"name":"Triage","access":"0"}' |
   plane-cli view create --api-version v2 --workspace team --scope project --project ENG --body-file -
+# Set VIEW_ID to the returned .data.id before reading the saved view.
+plane-cli view get --api-version v2 --workspace team --scope project --project ENG --id "$VIEW_ID" --fields filters,display_filters,pql_filters
 ```
 
 ## Create, replace and apply templates

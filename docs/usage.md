@@ -39,6 +39,10 @@ Upgrade deliberately: Homebrew users run their tap's `brew upgrade plane-cli`; a
 
 ## Connections and environment credentials
 
+These commands create, select and delete a local profile. To try them without
+changing your normal configuration, set `PLANE_CLI_CONFIG_DIR` to a fresh,
+owner-only temporary directory first.
+
 ```sh
 plane-cli connection add local --base-url http://plane.example.net/plane --auth-mode external
 plane-cli connection use local
@@ -58,7 +62,23 @@ Resource dispatch resolves the API version from flags, environment, the selected
 
 Transport honors standard proxy variables, verifies HTTPS certificates and appends `--ca-file` roots. API redirects are refused. Total/request defaults are 5m/30s; both require positive durations. There are no HTTP retries by default: transport uses HTTP/1 only and disables keep-alive pooling to prevent Go's HTTP/2 stream retries and stale pooled-connection replays. JSON responses retain native fields and exact numbers, are limited to 16 MiB, and are staged before stdout. Server-error responses to mutations report an unknown outcome. Arbitrary upstream error text is suppressed rather than exposing reflected secrets.
 
-Use `--retry-on-429` on an eligible ordinary read-only Plane API command, such as `plane-cli project list --workspace example --retry-on-429`. It retries the same request once per page (including the first) only on HTTP 429 with a valid `Retry-After`; zero is valid. Waiting is cancellable and counts against `--timeout`. If the delay exceeds remaining time, the original 429 is returned. This option never retries writes, 5xx, authentication exchanges, storage requests or downloads. For a returned rate limit, check stderr JSON for `.error.http_status` equal to `429` and `.error.retry_after_seconds` when available. Pace explicit follow-up reads; don't automatically replay writes.
+### Rate limits
+
+Use `--retry-on-429` on eligible ordinary read-only Plane API commands, such as
+`plane-cli project list --workspace example --retry-on-429`. It retries the same
+request once per page (including the first) only on HTTP 429 with a valid
+`Retry-After`; zero is valid. Waiting is cancellable and counts against
+`--timeout`. If the delay exceeds the remaining time, the original 429 is
+returned. The flag never retries writes, 5xx, authentication exchanges, storage
+requests or downloads.
+
+Pace batches of reads: space requests out, avoid parallel bursts, and reuse
+results rather than refetching. Limits can vary by deployment. If a 429 still
+comes back, match stderr `.error.http_status == 429`, not an error code string:
+Plane's code, when available, is separate in `.error.upstream_code`.
+Wait at least `.error.retry_after_seconds` when present before resuming reads.
+A 429 on an identity read is not evidence of invalid credentials. Don't
+automatically replay writes.
 
 ## Current identity
 

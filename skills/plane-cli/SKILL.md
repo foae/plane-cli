@@ -76,9 +76,12 @@ skill or user intent. Preserve IDs/case; never infer an endpoint from an ID.
   opt in with `--retry-on-429`. It retries the same read once per page, including
   the first, only on HTTP 429 with a valid `Retry-After` (zero is valid). Waiting
   is cancellable and bounded by `--timeout`; if it cannot fit, the original
-  429 is returned. Check stderr `.error.http_status` and, if present,
-  `.error.retry_after_seconds`. The flag never retries writes, 5xx, auth
-  exchanges, storage or downloads.
+  429 is returned. Pace batches of reads: space requests out, avoid parallel
+  bursts, and reuse results. Detect a returned limit with stderr
+  `.error.http_status == 429`, not a code string. Wait at least
+  `.error.retry_after_seconds` when present before resuming reads.
+  A 429 on an identity read is not evidence of invalid credentials.
+  The flag never retries writes, 5xx, auth exchanges, storage or downloads.
 - `--dry-run` validates locally without credentials/network; it proves neither
   authorization nor existence. Destructive/security-sensitive changes require
   explicit user authorization **and** `--yes`. Never add it merely to fix a

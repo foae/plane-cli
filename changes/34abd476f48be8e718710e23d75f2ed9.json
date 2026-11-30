@@ -1,0 +1,4 @@
+{
+  "level": "patch",
+  "summary": "Isolate executable documentation examples from real settings and credentials, and document paced reads after HTTP 429."
+}

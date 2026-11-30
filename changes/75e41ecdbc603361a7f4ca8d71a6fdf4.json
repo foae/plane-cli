@@ -1,0 +1,4 @@
+{
+  "level": "patch",
+  "summary": "Use Node.js 24 artifact actions for the verified release handoff."
+}
