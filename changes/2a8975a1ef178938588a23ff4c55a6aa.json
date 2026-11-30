@@ -1,0 +1,4 @@
+{
+  "level": "patch",
+  "summary": "Clarify which IDs to write and how to verify saved work items, states, project settings and view filters without replaying mutations."
+}

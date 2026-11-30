@@ -20,7 +20,7 @@ func TestStateLabelRequests(t *testing.T) {
 	cases := []struct{ resource, action, version, scope, method, path, body string }{
 		{`state`, `list`, `v2`, `project`, `GET`, `/api/v2/workspaces/acme/projects/ProjectID/states/`, ``},
 		{`state`, `get`, `v2`, `project`, `GET`, `/api/v2/workspaces/acme/projects/ProjectID/states/b7e42a19-3c5d-4f80-9a26-8d1c0f4e7b53/`, ``},
-		{`state`, `create`, `v2`, `project`, `POST`, `/api/v2/workspaces/acme/projects/ProjectID/states/`, `{"name":"Example","color":"#3f76ff"}`},
+		{`state`, `create`, `v2`, `project`, `POST`, `/api/v2/workspaces/acme/projects/ProjectID/states/`, `{"name":"Example","color":"#3f76ff","sequence":27500}`},
 		{`state`, `update`, `v2`, `project`, `PATCH`, `/api/v2/workspaces/acme/projects/ProjectID/states/b7e42a19-3c5d-4f80-9a26-8d1c0f4e7b53/`, `{"description":"","sequence":0,"is_default":false}`},
 		{`state`, `delete`, `v2`, `project`, `DELETE`, `/api/v2/workspaces/acme/projects/ProjectID/states/b7e42a19-3c5d-4f80-9a26-8d1c0f4e7b53/`, ``},
 		{`state`, `upsert`, `v2`, `project`, `POST`, `/api/v2/workspaces/acme/projects/ProjectID/states/upsert/`, `{"color":"#3f76ff","name":"Example","external_source":"sync","external_id":"record"}`},
@@ -147,7 +147,7 @@ func TestStateLabelRequests(t *testing.T) {
 			}
 			if tt.body != "" {
 				file := filepath.Join(t.TempDir(), "body.json")
-				if err := os.WriteFile(file, []byte(tt.body), 0600); err != nil {
+				if err := os.WriteFile(file, []byte(tt.body), 0o600); err != nil {
 					t.Fatal(err)
 				}
 				args = append(args, "--body-file", file)
@@ -207,7 +207,7 @@ func TestStateLabelLocalValidation(t *testing.T) {
 		args := append(append([]string{}, tt.args...), "--workspace", "acme", "--base-url", server.URL)
 		if tt.body != "" {
 			file := filepath.Join(t.TempDir(), "body.json")
-			if err := os.WriteFile(file, []byte(tt.body), 0600); err != nil {
+			if err := os.WriteFile(file, []byte(tt.body), 0o600); err != nil {
 				t.Fatal(err)
 			}
 			args = append(args, "--body-file", file)
@@ -237,7 +237,7 @@ func TestStateLabelNativeBulkPartial(t *testing.T) {
 			defer server.Close()
 			body := `{"items":[{"id":"b7e42a19-3c5d-4f80-9a26-8d1c0f4e7b53","description":""},{"id":"9c1f0b3d-6d2e-4c9a-8b41-2f7e5a0d6c88","description":""}]}`
 			file := filepath.Join(t.TempDir(), "body.json")
-			if err := os.WriteFile(file, []byte(body), 0600); err != nil {
+			if err := os.WriteFile(file, []byte(body), 0o600); err != nil {
 				t.Fatal(err)
 			}
 			catalog, err := spec.Load()

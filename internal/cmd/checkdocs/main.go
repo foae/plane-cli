@@ -267,37 +267,49 @@ func jsonFragment(path, fragment string) error {
 	return nil
 }
 
-// Only current local usage examples execute; future API examples never dispatch.
+// Only the reviewed offline subset may run. Catalog Local also includes
+// commands that can contact a remote service, such as update check and auth login.
+func offlineUsageExample(args []string) bool {
+	switch args[0] {
+	case "--help", "--version":
+		return len(args) == 1
+	case "commands", "schema", "version":
+		return true
+	case "auth":
+		return len(args) >= 2 && args[1] == "status"
+	case "connection":
+		if len(args) >= 2 {
+			switch args[1] {
+			case "add", "update", "list", "show", "use", "delete":
+				return true
+			}
+		}
+	}
+	return false
+}
+
 func usageExamples() error {
 	data, err := os.ReadFile("docs/usage.md")
 	if err != nil {
 		return err
 	}
-	catalog, err := spec.Load()
+	tmp, err := os.MkdirTemp("", "plane-docs-config-*")
 	if err != nil {
 		return err
 	}
-	dir, err := os.MkdirTemp("", "plane-docs-config-*")
+	defer func() { _ = os.RemoveAll(tmp) }()
+	dir, err := filepath.EvalSymlinks(tmp)
 	if err != nil {
 		return err
 	}
-	defer func() { _ = os.RemoveAll(dir) }()
-	dir, err = filepath.EvalSymlinks(dir)
-	if err != nil {
-		return err
-	}
-	// Local now includes configuration writes, not just offline discovery.
-	// Isolate every CLI override and restore the caller's environment afterward.
-	for _, name := range []string{"CONFIG_DIR", "CONNECTION", "BASE_URL", "API_VERSION", "API_KEY", "ACCESS_TOKEN", "AUTH_MODE", "CREDENTIAL_BACKEND", "TIMEOUT", "REQUEST_TIMEOUT", "CA_FILE", "WORKSPACE", "PROJECT"} {
-		key := "PLANE_CLI_" + name
-		value, present := os.LookupEnv(key)
-		defer func() {
-			if present {
-				_ = os.Setenv(key, value)
-			} else {
-				_ = os.Unsetenv(key)
-			}
-		}()
+	// Local examples include configuration writes. Clear all Plane overrides,
+	// including OAuth settings and any overrides added in future versions.
+	for _, entry := range os.Environ() {
+		key, value, _ := strings.Cut(entry, "=")
+		if !strings.HasPrefix(key, "PLANE_CLI_") {
+			continue
+		}
+		defer func() { _ = os.Setenv(key, value) }()
 		if err := os.Unsetenv(key); err != nil {
 			return err
 		}
@@ -305,6 +317,7 @@ func usageExamples() error {
 	if err := os.Setenv("PLANE_CLI_CONFIG_DIR", dir); err != nil {
 		return err
 	}
+	defer func() { _ = os.Unsetenv("PLANE_CLI_CONFIG_DIR") }()
 	count := 0
 	manual := false
 	for _, line := range strings.Split(string(data), "\n") {
@@ -321,26 +334,10 @@ func usageExamples() error {
 		}
 		words := strings.Fields(line)
 		args := words[1:]
-		safe := len(args) == 1 && (args[0] == "--help" || args[0] == "--version")
-		for _, command := range catalog.Commands {
-			if !command.Local || len(args) < len(command.Path) {
-				continue
-			}
-			match := true
-			for i, token := range command.Path {
-				if args[i] != token {
-					match = false
-				}
-			}
-			if match {
-				safe = true
-			}
+		if !offlineUsageExample(args) {
+			return fmt.Errorf("docs/usage.md: example is not approved for offline execution: %s", line)
 		}
-		if !safe {
-			return fmt.Errorf("docs/usage.md: example is not an implemented local command: %s", line)
-		}
-		var diagnostics bytes.Buffer
-		if code := cli.Run(context.Background(), args, cli.Streams{In: strings.NewReader(""), Out: io.Discard, Err: &diagnostics}, cli.Build{}); code != 0 {
+		if code := cli.Run(context.Background(), args, cli.Streams{In: strings.NewReader(""), Out: io.Discard, Err: io.Discard}, cli.Build{}); code != 0 {
 			return fmt.Errorf("docs/usage.md: local example failed with exit %d: %s", code, line)
 		}
 		count++

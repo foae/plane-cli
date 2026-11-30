@@ -39,7 +39,7 @@ Runtime dependency pins belong in `go.mod`, not the tool pin file. Add runtime d
 | `lint` | Verify `.golangci.yml`, then `.bin/golangci-lint run ./...` | Cache only; `make tools` first |
 | `mod-check` | `go mod tidy -diff` | No module writes; module cache/network possible |
 | `api-check` | Offline operation/schema/provenance/coverage reconciliation for `PACKET` | None; default `PACKET=P00` |
-| `docs-check` | Offline local links and examples/catalog consistency | None |
+| `docs-check` | Offline local links and examples/catalog consistency | Runs reviewed offline usage examples with temporary configuration; skips `sh manual` blocks |
 | `generate` | Regenerate committed embedded metadata from the reviewed catalog | `internal/spec/catalog.gen.json` |
 | `check` | fmt-check, lint, test, mod-check, api-check, docs-check, version-check | No source writes; installed tools required |
 | `race` | `CGO_ENABLED=1 go test -race -timeout=20m ./...` | Test temp/cache; supported host and C compiler; full-catalog validation exceeds Go's default timeout |
@@ -82,6 +82,25 @@ go run ./internal/cmd/checkapi --release
 ```
 
 The checker entry points are `./internal/cmd/checkapi`, `./internal/cmd/checkdocs`, and `./internal/cmd/genspec`. Packet mode explicitly names the completed operation set and reports pending scope; passing P00 does not claim full API coverage. Release mode requires full verified coverage and is not the P00 gate. Generation is explicit and offline; build/install/startup use committed embedded metadata without repository-relative reads or generation. Review catalog/provenance and generated metadata changes together.
+
+The docs checker runs only offline discovery and approved local configuration
+examples from the usage guide, clearing inherited `PLANE_CLI_*` settings and
+using a fresh temporary configuration directory. Mark examples that can contact
+remote services or change credentials as `sh manual`.
+
+For explicit upstream evidence refresh, use the exact official Markdown URL
+from the [source index](reference/api-index.tsv). If a Python `urllib` fetch of
+`developers.plane.so` returns HTTP 403, set `doc_url` to the public Markdown
+URL and try curl:
+
+```sh
+curl --disable --fail --silent --show-error --proto '=https' --max-time 20 \
+  --user-agent 'Mozilla/5.0' "$doc_url"
+```
+
+A web reader that returns the original Markdown is another option. Verify the
+response is the expected document, not an HTML challenge, before hashing it or
+using it as API evidence. Source refresh is manual and never part of `docs-check`.
 
 Edit the small source files under `api/catalog/`, not the generated
 `api/catalog.json` aggregate. `make generate` assembles those shards and the

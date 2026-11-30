@@ -14,7 +14,7 @@ func docsFixture(t *testing.T) {
 	t.Helper()
 	t.Chdir(t.TempDir())
 	for _, dir := range []string{"docs", "api"} {
-		if err := os.MkdirAll(dir, 0755); err != nil {
+		if err := os.MkdirAll(dir, 0o755); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -33,10 +33,10 @@ func docsFixture(t *testing.T) {
 
 func put(t *testing.T, path, content string) {
 	t.Helper()
-	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(path, []byte(content), 0600); err != nil {
+	if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -77,8 +77,20 @@ func TestRejectRemoteSchemaLoading(t *testing.T) {
 func TestRejectUnimplementedCurrentExample(t *testing.T) {
 	docsFixture(t)
 	put(t, "docs/usage.md", "# Current usage\n\n```sh\nplane-cli project get --api-version v2\n```\n")
-	if err := usageExamples(); err == nil || !strings.Contains(err.Error(), "not an implemented local command") {
+	if err := usageExamples(); err == nil || !strings.Contains(err.Error(), "not approved for offline execution") {
 		t.Fatalf("got %v", err)
+	}
+}
+
+func TestRejectNetworkCapableLocalExamples(t *testing.T) {
+	for _, example := range []string{"update check --timeout 0s", "auth login --flow bot"} {
+		t.Run(example, func(t *testing.T) {
+			docsFixture(t)
+			put(t, "docs/usage.md", "```sh\nplane-cli "+example+"\n```\n")
+			if err := usageExamples(); err == nil || !strings.Contains(err.Error(), "not approved for offline execution") {
+				t.Fatalf("got %v", err)
+			}
+		})
 	}
 }
 
@@ -102,7 +114,8 @@ func TestConfigurationExamplesAreIsolated(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("PLANE_CLI_CONFIG_DIR", home)
 	t.Setenv("PLANE_CLI_TIMEOUT", "invalid")
-	put(t, "docs/usage.md", "plane-cli connection add example --base-url http://example.test --api-version v2\nplane-cli connection use example\nplane-cli connection delete example --yes\n")
+	t.Setenv("PLANE_CLI_API_VERSION", "invalid")
+	put(t, "docs/usage.md", "plane-cli connection add example --base-url http://example.test\nplane-cli connection use example\nplane-cli connection show\nplane-cli connection delete example --yes\n")
 	if err := usageExamples(); err != nil {
 		t.Fatal(err)
 	}
@@ -110,7 +123,7 @@ func TestConfigurationExamplesAreIsolated(t *testing.T) {
 	if err != nil || len(entries) != 0 {
 		t.Fatalf("examples modified original configuration: %v %v", entries, err)
 	}
-	if os.Getenv("PLANE_CLI_CONFIG_DIR") != home || os.Getenv("PLANE_CLI_TIMEOUT") != "invalid" {
+	if os.Getenv("PLANE_CLI_CONFIG_DIR") != home || os.Getenv("PLANE_CLI_TIMEOUT") != "invalid" || os.Getenv("PLANE_CLI_API_VERSION") != "invalid" {
 		t.Fatal("examples did not restore settings")
 	}
 }
