@@ -99,7 +99,7 @@ Use `--body-file` and choose one field per relation: `state`/`state_id`,
 `{"name":"Example task","state":"In Progress","parent":"PROJ-118"}` or
 `{"name":"Example task","state_id":"STATE_UUID","parent_id":"PARENT_UUID"}`.
 In v2, put UUIDs in `state_id` and `parent_id`, not `state` and `parent`; the
-[v1 create contract](https://developers.plane.so/api-reference/issue/add-issue.md)
+v1 create contract
 instead takes IDs in `state` and `parent`.
 
 Plane resolves state and non-epic type names case-insensitively in the project,
@@ -111,7 +111,7 @@ fields in a pair, an unknown value or an ambiguous match are documented HTTP
 400 errors. Use returned IDs for repeatable automation and to disambiguate,
 especially when project and workspace labels share a name.
 
-If [v2 create](https://developers.plane.so/api-reference/v2/work-items/create-work-item.md)
+If v2 create
 returns HTTP 400, check the value type, scope and field pairing before changing
 the payload. `--dry-run` does not resolve names or check membership, and stderr
 does not expose upstream field-error text.
@@ -124,7 +124,7 @@ Never combine a body file and body flags.
 
 ## Verify a label update
 
-The [v2 PATCH contract](https://developers.plane.so/api-reference/v2/work-items/update-work-item.md)
+The v2 PATCH contract
 defines `label_ids` as the entire replacement set. Send all desired label IDs,
 `{"label_ids":[]}` to clear every label, or omit the field to leave labels
 unchanged. V1 accepts label IDs in `labels` but does not document the same
