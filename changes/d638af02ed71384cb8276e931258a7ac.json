@@ -1,4 +1,0 @@
-{
-  "level": "patch",
-  "summary": "Show the authorized workflow branch and release tag in local preparation output."
-}

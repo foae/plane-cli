@@ -1,4 +1,0 @@
-{
-  "level": "major",
-  "summary": "work-item list --all now returns items directly. Change jq .data[].data[] (v2) or .data[].results[] (v1) to .data[]. Use manual pagination for native page metadata. V2 includes state.name unless you specify fields or expand. Go installs use github.com/foae/plane-cli/v2/cmd/plane-cli."
-}
