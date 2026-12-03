@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/foae/plane-cli/internal/output"
-	"github.com/foae/plane-cli/internal/semver"
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/output"
+	"github.com/foae/plane-cli/v2/internal/semver"
+	"github.com/foae/plane-cli/v2/internal/spec"
 	"github.com/spf13/cobra"
 )
 

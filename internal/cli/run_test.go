@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/foae/plane-cli/internal/output"
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/output"
+	"github.com/foae/plane-cli/v2/internal/spec"
 	"github.com/spf13/cobra"
 )
 
@@ -143,7 +143,8 @@ func TestSafeUsageRecovery(t *testing.T) {
 		args []string
 		want string
 	}{
-		{[]string{"versio"}, "version"},
+		{[]string{"versio"}, "did you mean: version"},
+		{[]string{"work-item", "updat"}, "did you mean: update"},
 		{[]string{"fixture", "nested", "create", "--api-version", "v2"}, "--count"},
 	} {
 		code, out, stderr := invoke(t, c, tc.args, map[string]handler{"fixture": func(*cobra.Command, []string, map[string]any) error {
@@ -153,6 +154,43 @@ func TestSafeUsageRecovery(t *testing.T) {
 		if code != 2 || out != "" || !json.Valid([]byte(stderr)) || !strings.Contains(stderr, tc.want) {
 			t.Fatalf("code=%d stdout=%s stderr=%s", code, out, stderr)
 		}
+	}
+}
+
+func TestWorkItemUpdateFlagDiagnostic(t *testing.T) {
+	c, err := spec.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		name  string
+		flags []string
+	}{
+		{"reported flag", []string{"--work-item", "PRIVATE_ITEM"}},
+		{"private flag name and value", []string{"--PRIVATE_FLAG=PRIVATE_VALUE"}},
+		{"invalid flag value", []string{"--dry-run=PRIVATE_VALUE"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			args := append([]string{"work-item", "update", "--workspace", "PRIVATE_WORKSPACE", "--project", "PRIVATE_PROJECT"}, tc.flags...)
+			code, out, stderr := invoke(t, c, args, nil)
+			if code != 2 || out != "" || strings.Count(stderr, "\n") != 1 {
+				t.Fatalf("code=%d stdout=%s stderr=%s", code, out, stderr)
+			}
+			var envelope struct {
+				SchemaVersion int          `json:"schema_version"`
+				Error         output.Error `json:"error"`
+			}
+			if err := json.Unmarshal([]byte(stderr), &envelope); err != nil {
+				t.Fatal(err)
+			}
+			e := envelope.Error
+			if envelope.SchemaVersion != 1 || e.Code != "usage_error" || e.Command != "work-item update" ||
+				!strings.Contains(e.Message, "Invalid flag usage") || !strings.Contains(e.Message, "plane-cli work-item update --help") ||
+				!strings.Contains(e.Message, "--id") || strings.Contains(stderr, "did you mean:") ||
+				strings.Contains(stderr, "--work-item") || strings.Contains(stderr, "PRIVATE") {
+				t.Fatalf("unexpected flag diagnostic: %s", stderr)
+			}
+		})
 	}
 }
 

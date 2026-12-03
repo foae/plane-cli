@@ -49,7 +49,7 @@ Versioned `.tar.gz` archives contain the binary, LICENSE and brief installation 
 Installation paths:
 
 - Download an archive, verify its checksum, extract and put `plane-cli` on PATH. No shell installer or implicit sudo.
-- `go install github.com/foae/plane-cli/cmd/plane-cli@vX.Y.Z` for tagged releases; source build documentation states the Go floor.
+- `go install github.com/foae/plane-cli/v2/cmd/plane-cli@v2.0.0` (select the intended v2 tag); source build documentation states the Go floor.
 - Homebrew formula maintained at `Formula/plane-cli.rb`, selecting the correct Linux/macOS architecture archive and checksum; test invokes offline `version` and a local fake-server scenario, not production Plane. A maintainer-owned tap/distribution destination must be set explicitly before publishing; no assumed ownership of a remote repository.
 
 ## Artifact verification

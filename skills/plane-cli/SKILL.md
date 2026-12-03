@@ -69,9 +69,9 @@ skill or user intent. Preserve IDs/case; never infer an endpoint from an ID.
 - `--body-file PATH` (or `-` for stdin) contains the native body, not an envelope.
   Do not combine it with body-field flags. Omission, null, false, zero, empty
   strings/arrays differ; only send null where the exact schema permits it.
-- One page is the default. `--all --max-pages N` stages complete native pages
-  under `.data`, not flattened items. Failure leaves no successful aggregate;
-  use smaller filters/manual cursor continuation. Limits are not item limits.
+- One page is the default. `work-item list --all` returns items at `.data[]`;
+  other `--all` commands return pages there. `--max-pages` limits pages, not
+  items. A failed traversal leaves no successful aggregate.
 - No HTTP retries by default. For eligible ordinary read-only Plane API calls,
   opt in with `--retry-on-429`. It retries the same read once per page, including
   the first, only on HTTP 429 with a valid `Retry-After` (zero is valid). Waiting

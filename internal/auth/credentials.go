@@ -4,7 +4,7 @@ package auth
 import (
 	"time"
 
-	"github.com/foae/plane-cli/internal/config"
+	"github.com/foae/plane-cli/v2/internal/config"
 )
 
 // InputError is fixed, safe guidance for invalid invocation settings or input.

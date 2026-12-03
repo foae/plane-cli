@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/foae/plane-cli/internal/auth"
-	"github.com/foae/plane-cli/internal/config"
-	"github.com/foae/plane-cli/internal/output"
+	"github.com/foae/plane-cli/v2/internal/auth"
+	"github.com/foae/plane-cli/v2/internal/config"
+	"github.com/foae/plane-cli/v2/internal/output"
 	"github.com/spf13/cobra"
 )
 

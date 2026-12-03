@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/foae/plane-cli/internal/catalogsource"
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/catalogsource"
+	"github.com/foae/plane-cli/v2/internal/spec"
 )
 
 func main() {

@@ -38,10 +38,16 @@ func workItemHandlers() map[string]handler {
 	}
 	return map[string]handler{
 		"work-item-list": func(cmd *cobra.Command, _ []string, input map[string]any) error {
-			if input["flags"].(map[string]any)["scope"] == "workspace" {
-				return apiRequest(cmd, http.MethodGet, workspacePath(input), query(input), nil, false)
+			flags := input["flags"].(map[string]any)
+			values := query(input)
+			all, _ := cmd.Flags().GetBool("all")
+			if all && flags["api-version"] == "v2" && !cmd.Flags().Changed("fields") && !cmd.Flags().Changed("expand") {
+				values.Set("expand", "state")
 			}
-			return apiRequest(cmd, http.MethodGet, projectPath(input), query(input), nil, false)
+			if flags["scope"] == "workspace" {
+				return apiRequest(cmd, http.MethodGet, workspacePath(input), values, nil, false)
+			}
+			return apiRequest(cmd, http.MethodGet, projectPath(input), values, nil, false)
 		},
 		"work-item-get": func(cmd *cobra.Command, _ []string, input map[string]any) error {
 			return apiRequest(cmd, http.MethodGet, append(projectPath(input), id(input)), query(input), nil, false)

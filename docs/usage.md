@@ -35,7 +35,7 @@ The check compares SemVer numerically across at most ten 100-release pages, igno
 
 The success envelope's `data` has `current_version`, nullable `latest_version`, nullable `update_available`, `channel` (`stable` or `prerelease`), nullable `release_url` and `status`. Status is `update_available` or `up_to_date` for a known installed version with a release, `no_release` when no eligible release exists, or `unknown_current` for a development build (including when no release exists). Development builds keep `update_available:null`; latest versions omit the tag's leading `v`. An available update still exits 0.
 
-Upgrade deliberately: Homebrew users run their tap's `brew upgrade plane-cli`; archive users verify the published checksums and explicitly replace their binary; `go install` users choose the exact published tag, for example `go install github.com/foae/plane-cli/cmd/plane-cli@vX.Y.Z`. Installing the matching versioned skill is a separate intentional operation. The check does not detect an installation method, replace binaries, execute upgrade instructions or install the skill.
+Upgrade deliberately: Homebrew users run their tap's `brew upgrade plane-cli`; archive users verify the published checksums and explicitly replace their binary; Go users choose an exact tag, for example `go install github.com/foae/plane-cli/v2/cmd/plane-cli@v2.0.0`. Installing the matching versioned skill is a separate intentional operation. The check does not detect an installation method, replace binaries, execute upgrade instructions or install the skill.
 
 ## Connections and environment credentials
 
@@ -126,7 +126,16 @@ For [v2 project work-item lists](https://developers.plane.so/api-reference/v2/wo
 
 For resource commands, `--timeout` bounds body input, authentication and API traversal together; waiting for stdin does not start a separate allowance. Read-only advanced search remains a read even though its HTTP method is POST: failures do not imply a remote mutation.
 
-Ordinary JSON output wraps the untouched native response under `data`. One-page lists therefore keep native `results` (v1) or `data` (v2) nesting. `--all` instead places an array of complete native page responses under the outer `data`; it never flattens away pagination metadata or unknown fields. It stages every page before stdout, with a 64 MiB aggregate bound, 1,000-page default, explicit `--max-pages`, and rejection of repeated/nonprogressing continuations. A failed later page leaves stdout empty. V2 offset traversal stops at the documented offset ceiling rather than silently changing pagination mode.
+One-page JSON lists wrap the native response under `data`. Use manual pagination if you need each page's metadata. `work-item list --all` returns the work items themselves at `.data[]` in server order, regardless of API version. Other commands with `--all` return native pages. Both forms stage all pages before writing stdout, with a 64 MiB bound and a default limit of 1,000 pages (override with `--max-pages`). Traversal fails on repeated continuations or the v2 offset ceiling; it does not silently truncate or switch modes.
+
+On Plane API v2, `work-item list --all` requests the state object in the same call unless you supply `--fields` or `--expand`. For a readable state use `.state.name`; the native `state_id` is also available on full rows:
+
+```sh manual
+plane-cli work-item list --api-version v2 --workspace "$WORKSPACE" --scope project --project "$PROJECT" --all |
+  jq -c '.data[] | {id, name, state: .state.name}'
+```
+
+Without `--all`, iterate `.data.data[]` in v2 or `.data.results[]` on a paginated v1 project list. For v2 sparse fields use `--fields id,state_id`, not `--fields id,state`; explicitly add `--expand state` if you also want the object. After a state update, compare `.data.state_id` with the intended ID. If unclear, read the same item with `work-item get --fields id,state_id --expand state` before considering another write.
 
 Aggregation failures include `error.progress` with `mode: "all"`, the number of fully staged `pages`, and `complete: false`. This is progress, not delivered data; continuation tokens are never included. Null or missing continuation flags are protocol errors, not evidence that traversal finished.
 

@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/spec"
 )
 
 const transferID = "11111111-1111-4111-8111-111111111111"

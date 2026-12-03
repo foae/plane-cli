@@ -17,8 +17,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/foae/plane-cli/internal/cli"
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/cli"
+	"github.com/foae/plane-cli/v2/internal/spec"
 )
 
 var (

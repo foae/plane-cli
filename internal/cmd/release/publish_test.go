@@ -53,6 +53,7 @@ func TestPublishBoundary(t *testing.T) {
 				version += "-rc.1"
 			}
 			write(filepath.Join(root, "VERSION"), version+"\n", 0644)
+			write(filepath.Join(root, "releases", version+".json"), `{"changes":[{"summary":"Example release change."}]}`, 0644)
 			inputs := []string{"api/catalog.json", "api/provenance.json", "go.mod", "go.sum", "tools/versions.mk"}
 			inputHashes := map[string]string{}
 			hash := func(data string) string { return fmt.Sprintf("%x", sha256.Sum256([]byte(data))) }

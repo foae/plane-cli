@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/foae/plane-cli/internal/config"
+	"github.com/foae/plane-cli/v2/internal/config"
 )
 
 // A failed write may have reached the backend. Cleanup must retain its journal

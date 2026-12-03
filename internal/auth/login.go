@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/foae/plane-cli/internal/config"
+	"github.com/foae/plane-cli/v2/internal/config"
 )
 
 type LoginOptions struct {

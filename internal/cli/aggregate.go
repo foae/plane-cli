@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -10,13 +11,14 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/foae/plane-cli/internal/httpx"
-	"github.com/foae/plane-cli/internal/output"
+	"github.com/foae/plane-cli/v2/internal/httpx"
+	"github.com/foae/plane-cli/v2/internal/output"
 	"github.com/spf13/cobra"
 )
 
 func aggregatePages(cmd *cobra.Command, ctx context.Context, client *httpx.Client, segments []string, query url.Values, header, token, version string, first httpx.Response) (result error) {
 	pages := 0
+	name := commandName(cmd)
 	defer func() {
 		var failure *output.Error
 		if errors.As(result, &failure) {
@@ -24,7 +26,7 @@ func aggregatePages(cmd *cobra.Command, ctx context.Context, client *httpx.Clien
 		}
 	}()
 	fail := func(code, message string, exit int) error {
-		return &output.Error{Code: code, Message: message, Command: commandName(cmd), Exit: exit, APIVersion: version}
+		return &output.Error{Code: code, Message: message, Command: name, Exit: exit, APIVersion: version}
 	}
 	contextError := func(err error) error {
 		if errors.Is(err, context.DeadlineExceeded) {
@@ -44,7 +46,16 @@ func aggregatePages(cmd *cobra.Command, ctx context.Context, client *httpx.Clien
 	defer func() { _ = spool.Close(); _ = os.Remove(spool.Name()) }()
 	format, _ := cmd.Flags().GetString("output")
 	table := format == "table"
-	columns := strings.Split(cmd.Annotations["table_columns"], ",")
+	var columns []string
+	var itemsField string
+	if table {
+		columns = strings.Split(cmd.Annotations["table_columns"], ",")
+	} else if name == "work-item list" {
+		itemsField = "data"
+		if version == "v1" {
+			itemsField = "results"
+		}
+	}
 	if !table {
 		if _, err = io.WriteString(spool, "{\"schema_version\":1,\"data\":["); err != nil {
 			return fail("output_error", "Cannot write aggregate spool", 1)
@@ -53,6 +64,8 @@ func aggregatePages(cmd *cobra.Command, ctx context.Context, client *httpx.Clien
 	response := first
 	seen := map[string]bool{query.Encode(): true}
 	size := int64(28)
+	kind := cmd.Annotations["pagination"]
+	wroteData := false
 	for {
 		if err = ctx.Err(); err != nil {
 			return contextError(err)
@@ -62,25 +75,40 @@ func aggregatePages(cmd *cobra.Command, ctx context.Context, client *httpx.Clien
 		if size > (64<<20)-4096 {
 			return fail("output_limit", "Aggregate exceeds 64 MiB; use manual pagination", 1)
 		}
+		var page map[string]json.RawMessage
 		if table {
 			if err = tablePage(spool, response.Data, columns, pages == 0); err != nil {
 				return fail("invalid_response", "Cannot render table response", 5)
 			}
 		} else {
-			if pages > 0 {
-				if _, err = io.WriteString(spool, ","); err != nil {
-					return fail("output_error", "Cannot write aggregate spool", 1)
+			data := []byte(response.Data)
+			if itemsField != "" {
+				var valid bool
+				page, data, valid = workItemListData(response.Data, itemsField)
+				if !valid {
+					return fail("invalid_response", "API returned an invalid work item list response", 5)
 				}
 			}
-			if _, err = spool.Write(response.Data); err != nil {
-				return fail("output_error", "Cannot write aggregate spool", 1)
+			if len(data) > 0 {
+				if wroteData {
+					if _, err = io.WriteString(spool, ","); err != nil {
+						return fail("output_error", "Cannot write aggregate spool", 1)
+					}
+				}
+				if _, err = spool.Write(data); err != nil {
+					return fail("output_error", "Cannot write aggregate spool", 1)
+				}
+				wroteData = true
 			}
 		}
 		pages++
-		if cmd.Annotations["pagination"] == "none" {
+		if kind == "none" {
 			break
 		}
-		next, more, nextErr := nextPage(response.Data, cmd.Annotations["pagination"], query)
+		if page == nil && json.Unmarshal(response.Data, &page) != nil {
+			page = nil
+		}
+		next, more, nextErr := nextPage(page, kind, query)
 		if nextErr != nil {
 			return fail("invalid_pagination", nextErr.Error(), 5)
 		}
@@ -101,7 +129,7 @@ func aggregatePages(cmd *cobra.Command, ctx context.Context, client *httpx.Clien
 		}
 	}
 	if !table {
-		meta := map[string]any{"command": commandName(cmd), "api_version": version, "http_status": response.Status, "status": "completed", "pagination": map[string]any{"mode": "all", "pages": pages, "complete": true}}
+		meta := map[string]any{"command": name, "api_version": version, "http_status": response.Status, "status": "completed", "pagination": map[string]any{"mode": "all", "pages": pages, "complete": true}}
 		encoded, _ := json.Marshal(meta)
 		if _, err = io.WriteString(spool, "],\"meta\":"+string(encoded)+"}\n"); err != nil {
 			return fail("output_error", "Cannot finish aggregate spool", 1)
@@ -117,4 +145,24 @@ func aggregatePages(cmd *cobra.Command, ctx context.Context, client *httpx.Clien
 		return fail("output_error", "Cannot deliver aggregate result", 1)
 	}
 	return nil
+}
+
+func workItemListData(data json.RawMessage, field string) (map[string]json.RawMessage, []byte, bool) {
+	var page map[string]json.RawMessage
+	if json.Unmarshal(data, &page) != nil {
+		return nil, nil, false
+	}
+	raw := page[field]
+	// Require non-null objects without decoding any item fields. The original
+	// array contents can then be staged in one write, preserving JSON numbers.
+	var items []*struct{}
+	if json.Unmarshal(raw, &items) != nil || items == nil {
+		return nil, nil, false
+	}
+	for _, item := range items {
+		if item == nil {
+			return nil, nil, false
+		}
+	}
+	return page, bytes.TrimSpace(raw[1 : len(raw)-1]), true
 }

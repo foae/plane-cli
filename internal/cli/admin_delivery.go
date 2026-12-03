@@ -7,9 +7,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/foae/plane-cli/internal/auth"
-	"github.com/foae/plane-cli/internal/httpx"
-	"github.com/foae/plane-cli/internal/output"
+	"github.com/foae/plane-cli/v2/internal/auth"
+	"github.com/foae/plane-cli/v2/internal/httpx"
+	"github.com/foae/plane-cli/v2/internal/output"
 	"github.com/spf13/cobra"
 )
 

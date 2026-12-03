@@ -21,9 +21,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/foae/plane-cli/internal/catalogsource"
-	"github.com/foae/plane-cli/internal/cli"
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/catalogsource"
+	"github.com/foae/plane-cli/v2/internal/cli"
+	"github.com/foae/plane-cli/v2/internal/spec"
 )
 
 type source struct {

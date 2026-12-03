@@ -60,7 +60,7 @@ V2: branch on `pagination.style`. Offset `next` is an integer, **not a URL**; `n
 
 V1: each endpoint declares its actual paginator/bare-array contract. Honor documented next cursor and next-page flags, not v2 assumptions. A nonpaginated array is one complete response unless evidence says otherwise. Never fetch a server-returned arbitrary URL with credentials; construct subsequent requests against the configured base from validated continuation data.
 
-`--all` is an explicit multi-request snapshotless traversal: concurrent writes can affect results. Do not promise transactional exports, deduplicate records silently or conceal duplicates. Aggregate native pages as defined in [CLI output](cli-contract.md#json-results), stage before stdout, enforce body/total/page/deadline limits, and return safe failure progress metadata without partial read results.
+`--all` is an explicit multi-request snapshotless traversal: concurrent writes can affect results. Do not promise transactional exports, deduplicate records silently or conceal duplicates. Stage the aggregate as defined in [CLI output](cli-contract.md#json-results) before stdout, enforce body/total/page/deadline limits, and return safe failure progress metadata without partial read results.
 
 ## Fields, filters and types
 

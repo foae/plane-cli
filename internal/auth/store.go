@@ -9,7 +9,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/foae/plane-cli/internal/config"
+	"github.com/foae/plane-cli/v2/internal/config"
 )
 
 // Bundle is stored only in the selected protected backend, never in config or output.

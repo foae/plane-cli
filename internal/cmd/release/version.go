@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/foae/plane-cli/internal/semver"
+	"github.com/foae/plane-cli/v2/internal/semver"
 )
 
 type version struct {

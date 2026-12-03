@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/foae/plane-cli/internal/config"
+	"github.com/foae/plane-cli/v2/internal/config"
 )
 
 // PartialError means a remote credential may have rotated without a durable

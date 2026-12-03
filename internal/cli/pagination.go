@@ -8,10 +8,9 @@ import (
 	"strconv"
 )
 
-func nextPage(data json.RawMessage, kind string, query url.Values) (url.Values, bool, error) {
-	var page map[string]json.RawMessage
+func nextPage(page map[string]json.RawMessage, kind string, query url.Values) (url.Values, bool, error) {
 	invalid := errors.New("invalid or nonprogressing pagination continuation")
-	if json.Unmarshal(data, &page) != nil || page == nil {
+	if page == nil {
 		return nil, false, invalid
 	}
 	next := url.Values{}

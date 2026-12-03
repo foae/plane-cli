@@ -140,8 +140,8 @@ The workflow reads Go from the same literal pins through `sh scripts/install-too
 Reviewed upstream pin evidence:
 
 - [golangci-lint release checksums](https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-checksums.txt), committed as the four SHA-256 assignments in `tools/versions.mk`.
-- [checkout v6.0.2 ref](https://api.github.com/repos/actions/checkout/git/ref/tags/v6.0.2): `de0fac2e4500dabe0009e67214ff5f5447ce83dd`.
-- [setup-go v6.3.0 ref](https://api.github.com/repos/actions/setup-go/git/ref/tags/v6.3.0): `4b73464bb391d4059bd26b0524d20df3927bd417`.
+- [checkout v7.0.1 ref](https://api.github.com/repos/actions/checkout/git/ref/tags/v7.0.1): `3d3c42e5aac5ba805825da76410c181273ba90b1`.
+- [setup-go v7.1.0 ref](https://api.github.com/repos/actions/setup-go/git/ref/tags/v7.1.0): `d8cbb8045d7f43706b9177cceb36c1f91a6644d5`.
 
 ## Update and documentation discipline
 

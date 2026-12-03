@@ -165811,7 +165811,8 @@
     },
     {
       "examples": [
-        "plane-cli work-item list --help"
+        "plane-cli work-item list --workspace example --scope project --project PROJECT_ID --all",
+        "plane-cli work-item list --api-version v2 --workspace example --scope project --project PROJECT_ID --all | jq -c '.data[] | {id, name, state: .state.name}'"
       ],
       "handler": "work-item-list",
       "local": false,
@@ -165924,7 +165925,7 @@
             },
             {
               "binding": "/flags/all",
-              "description": "Traverse all native pages; preserves each native page envelope",
+              "description": "Return work items from all pages as one array at .data; use .data[] to iterate",
               "name": "all",
               "required": false,
               "type": "boolean"
@@ -166245,7 +166246,7 @@
             },
             {
               "binding": "/flags/all",
-              "description": "Traverse all native pages; preserves each native page envelope",
+              "description": "Return work items from all pages as one array at .data; includes state unless --fields or --expand is supplied",
               "name": "all",
               "required": false,
               "type": "boolean"
@@ -166609,14 +166610,14 @@
             },
             {
               "binding": "/query/fields",
-              "description": "Native fields query parameter",
+              "description": "Comma-separated fields, e.g. id,name,state_id. For the state object use --expand state, not --fields state",
               "name": "fields",
               "required": false,
               "type": "string"
             },
             {
               "binding": "/query/expand",
-              "description": "Native expand query parameter",
+              "description": "Comma-separated relations; --expand state adds the state object, including its name",
               "name": "expand",
               "required": false,
               "type": "string"
@@ -167003,7 +167004,7 @@
     },
     {
       "examples": [
-        "plane-cli work-item get --help"
+        "plane-cli work-item get --api-version v2 --workspace example --project PROJECT_ID --id ITEM_ID --fields id,state_id --expand state"
       ],
       "handler": "work-item-get",
       "local": false,
@@ -167371,14 +167372,14 @@
             },
             {
               "binding": "/query/fields",
-              "description": "Native fields query parameter",
+              "description": "Comma-separated fields, e.g. id,name,state_id. For the state object use --expand state, not --fields state",
               "name": "fields",
               "required": false,
               "type": "string"
             },
             {
               "binding": "/query/expand",
-              "description": "Native expand query parameter",
+              "description": "Comma-separated relations; --expand state adds the state object, including its name",
               "name": "expand",
               "required": false,
               "type": "string"
@@ -169074,14 +169075,14 @@
             },
             {
               "binding": "/query/fields",
-              "description": "Native fields query parameter",
+              "description": "Comma-separated response fields; request state_id to verify the target state by ID",
               "name": "fields",
               "required": false,
               "type": "string"
             },
             {
               "binding": "/query/expand",
-              "description": "Native expand query parameter",
+              "description": "Comma-separated relations; --expand state includes the state object in the update response",
               "name": "expand",
               "required": false,
               "type": "string"

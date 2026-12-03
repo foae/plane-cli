@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/spec"
 )
 
 func authCLI(t *testing.T, input string, args ...string) (int, string, string) {

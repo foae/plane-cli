@@ -27,7 +27,7 @@ CLI archives are `plane-cli_X.Y.Z_OS_ARCH.tar.gz` for linux/darwin and
 amd64/arm64. Inspect the target, LICENSE and executable; put `plane-cli` on PATH
 without implicit sudo or a shell installer. Cross-builds are not native proof.
 Tagged Go installation uses
-`go install github.com/foae/plane-cli/cmd/plane-cli@vX.Y.Z` with the deliberately
+`go install github.com/foae/plane-cli/v2/cmd/plane-cli@v2.0.0` with the deliberately
 selected tag. Homebrew needs the maintainer-selected published tap; do not guess
 its name. The formula installs **only the CLI**, not this skill.
 

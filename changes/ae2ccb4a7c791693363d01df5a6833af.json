@@ -1,0 +1,4 @@
+{
+  "level": "patch",
+  "summary": "Point invalid work-item update flags to the right command help and ID flag; clarify sparse fields and state verification."
+}

@@ -48,8 +48,8 @@ jobs:
             target: cross
             tools: false
     steps:
-      # https://api.github.com/repos/actions/checkout/git/ref/tags/v6.0.2
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      # https://api.github.com/repos/actions/checkout/git/ref/tags/v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -59,8 +59,8 @@ jobs:
         run: |
           version=$(sh scripts/install-tools.sh --print-go-version)
           printf 'go-version=%s\n' "$version" >> "$GITHUB_OUTPUT"
-      # https://api.github.com/repos/actions/setup-go/git/ref/tags/v6.3.0
-      - uses: actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417 # v6.3.0
+      # https://api.github.com/repos/actions/setup-go/git/ref/tags/v7.1.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ steps.pins.outputs.go-version }}
           check-latest: false

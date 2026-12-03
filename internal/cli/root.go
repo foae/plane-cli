@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/foae/plane-cli/internal/output"
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/output"
+	"github.com/foae/plane-cli/v2/internal/spec"
 	"github.com/spf13/cobra"
 )
 
@@ -63,9 +63,58 @@ func commandName(cmd *cobra.Command) string {
 	return strings.TrimPrefix(cmd.CommandPath(), "plane-cli ")
 }
 
+func usageError(cmd *cobra.Command, message string) *output.Error {
+	return &output.Error{Code: "usage_error", Message: message, Command: commandName(cmd), Exit: 2}
+}
+
+func unknownCommand(cmd *cobra.Command, name string) *output.Error {
+	message := "Unknown command; run `" + cmd.CommandPath() + " --help` to list valid commands"
+	if name != "" && !strings.HasPrefix(name, "-") {
+		if suggestions := cmd.SuggestionsFor(name); len(suggestions) != 0 {
+			message += "; did you mean: " + strings.Join(suggestions, ", ")
+		}
+	}
+	return usageError(cmd, message)
+}
+
+func flagUsage(cmd *cobra.Command, required []string) *output.Error {
+	message := "Invalid flag usage; run `" + cmd.CommandPath() + " --help` to list valid flags"
+	if len(required) != 0 {
+		message += "; required flags include " + strings.Join(required, ", ")
+	}
+	return usageError(cmd, message)
+}
+
+func requiredFlagHints(d spec.Command, versions []string) []string {
+	var required []string
+	for _, f := range d.Versions[versions[0]].Flags {
+		// These inputs can come from settings instead of explicit flags.
+		if !f.Required || (!d.Local && (f.Name == "workspace" || f.Name == "project" || f.Name == "api-version")) {
+			continue
+		}
+		alwaysRequired := true
+		for _, version := range versions[1:] {
+			if !slices.ContainsFunc(d.Versions[version].Flags, func(other spec.Flag) bool {
+				return other.Name == f.Name && other.Required
+			}) {
+				alwaysRequired = false
+				break
+			}
+		}
+		if alwaysRequired {
+			required = append(required, "--"+f.Name)
+		}
+	}
+	return required
+}
+
 func newRoot(catalog spec.Catalog, build Build, out io.Writer, extra map[string]handler) (*cobra.Command, error) {
 	root := &cobra.Command{Use: "plane-cli", Short: "Plane CLI — offline command discovery", SilenceErrors: true, SilenceUsage: true}
 	root.CompletionOptions.DisableDefaultCmd = true
+	// Parser errors can contain private names and values. Use only command metadata.
+	root.SetFlagErrorFunc(func(cmd *cobra.Command, _ error) error {
+		return flagUsage(cmd, nil)
+	})
 	// Cobra's default help Run prints untrusted topics and may exit on write errors.
 	root.SetHelpCommand(&cobra.Command{Use: "help [command]", Short: "Help about any command", RunE: func(cmd *cobra.Command, args []string) error {
 		target := root
@@ -173,9 +222,9 @@ func newRoot(catalog spec.Catalog, build Build, out io.Writer, extra map[string]
 				}
 			}
 			if group == nil {
-				group = &cobra.Command{Use: token, Short: token + " commands", RunE: func(cmd *cobra.Command, args []string) error {
+				group = &cobra.Command{Use: token, Short: token + " commands", SuggestionsMinimumDistance: 2, RunE: func(cmd *cobra.Command, args []string) error {
 					if len(args) != 0 {
-						return errors.New("unknown command")
+						return unknownCommand(cmd, args[0])
 					}
 					return cmd.Help()
 				}}
@@ -217,6 +266,9 @@ func newRoot(catalog spec.Catalog, build Build, out io.Writer, extra map[string]
 				}
 			}
 		}
+		leaf.SetFlagErrorFunc(func(cmd *cobra.Command, _ error) error {
+			return flagUsage(cmd, requiredFlagHints(d, versions))
+		})
 		leaf.RunE = func(cmd *cobra.Command, args []string) error {
 			if err := cmd.Context().Err(); err != nil {
 				return err
@@ -283,7 +335,7 @@ func newRoot(catalog spec.Catalog, build Build, out io.Writer, extra map[string]
 			for _, f := range variant.Flags {
 				allowed[f.Name] = f
 				if f.Required && !cmd.Flags().Changed(f.Name) && defaults[f.Name] == "" && (d.Local || f.Name != "api-version") {
-					return &output.Error{Code: "usage_error", Message: "Missing required flag --" + f.Name, Command: commandName(cmd), Exit: 2}
+					return usageError(cmd, "Missing required flag --"+f.Name)
 				}
 			}
 			for name, f := range flags {

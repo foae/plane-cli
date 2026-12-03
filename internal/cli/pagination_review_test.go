@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/foae/plane-cli/internal/httpx"
+	"github.com/foae/plane-cli/v2/internal/httpx"
 	"github.com/spf13/cobra"
 )
 
@@ -81,6 +81,9 @@ func TestPaginationReviewBooleanContinuation(t *testing.T) {
 					if code != 0 || stderr != "" || !strings.Contains(stdout, `"complete":true`) {
 						t.Fatalf("boolean false did not terminate: exit=%d stderr=%s", code, stderr)
 					}
+					if data := workItemJSON(t, stdout).(map[string]any)["data"]; !reflect.DeepEqual(data, []any{}) {
+						t.Fatalf("empty traversal did not return an empty array: %s", stdout)
+					}
 				} else {
 					paginationReviewFailure(t, code, stdout, stderr, "invalid_pagination", 5, 1)
 				}
@@ -125,6 +128,54 @@ func TestPaginationReviewMalformedContinuation(t *testing.T) {
 				t.Fatalf("requests=%d; want 1", calls)
 			}
 		})
+	}
+}
+
+func TestPaginationReviewMalformedWorkItemList(t *testing.T) {
+	for _, version := range []string{"v1", "v2"} {
+		field, otherField := "results", "data"
+		terminal := `"next_page_results":false`
+		firstPage := `{"results":[{"id":"private-read-result"}],"next_page_results":true,"next_cursor":"` + paginationReviewCursor + `"}`
+		if version == "v2" {
+			field, otherField = "data", "results"
+			terminal = `"next":null,"pagination":{"style":"offset"}`
+			firstPage = `{"data":[{"id":"private-read-result"}],"next":2,"pagination":{"style":"offset"}}`
+		}
+		for _, tc := range []struct {
+			name, body string
+		}{
+			{"null-body", `null`},
+			{"bare-array", `[]`},
+			{"missing-list", `{` + terminal + `}`},
+			{"wrong-generation", fmt.Sprintf(`{%q:[],%s}`, otherField, terminal)},
+			{"wrong-field-case", fmt.Sprintf(`{%q:[],%s}`, strings.ToUpper(field), terminal)},
+			{"null-list", fmt.Sprintf(`{%q:null,%s}`, field, terminal)},
+			{"object-instead-of-array", fmt.Sprintf(`{%q:{"id":"item"},%s}`, field, terminal)},
+			{"null-item", fmt.Sprintf(`{%q:[{},null],%s}`, field, terminal)},
+			{"scalar-item", fmt.Sprintf(`{%q:[{},%q],%s}`, field, paginationReviewToken, terminal)},
+			{"array-item", fmt.Sprintf(`{%q:[{},[]],%s}`, field, terminal)},
+		} {
+			t.Run(version+"/"+tc.name, func(t *testing.T) {
+				transportEnv(t)
+				t.Setenv("PLANE_CLI_API_KEY", paginationReviewToken)
+				calls := 0
+				server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+					calls++
+					w.Header().Set("Content-Type", "application/json")
+					if calls == 1 {
+						_, _ = io.WriteString(w, firstPage)
+						return
+					}
+					_, _ = io.WriteString(w, tc.body)
+				}))
+				defer server.Close()
+				code, stdout, stderr := invoke(t, workItemCatalog(t), paginationReviewArgs(version, server.URL), workItemHandlers())
+				paginationReviewFailure(t, code, stdout, stderr, "invalid_response", 5, 1)
+				if calls != 2 || strings.Contains(stderr, "private-read-result") {
+					t.Fatalf("malformed list: requests=%d; want 2 and no staged data in diagnostics", calls)
+				}
+			})
+		}
 	}
 }
 

@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/foae/plane-cli/internal/output"
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/output"
+	"github.com/foae/plane-cli/v2/internal/spec"
 	"github.com/spf13/cobra"
 )
 

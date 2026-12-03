@@ -4,11 +4,10 @@ import (
 	"context"
 	"errors"
 	"io"
-	"strings"
 	"unicode/utf8"
 
-	"github.com/foae/plane-cli/internal/output"
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/output"
+	"github.com/foae/plane-cli/v2/internal/spec"
 )
 
 type Streams struct {
@@ -91,13 +90,12 @@ func run(ctx context.Context, args []string, streams Streams, build Build, catal
 	if errors.Is(err, spec.ErrSchema) {
 		return report(streams.Err, &output.Error{Code: "local_error", Message: "Embedded command schema is invalid", Command: commandName(cmd), Exit: 1})
 	}
-	message := "Invalid command or arguments; use --help to list valid commands and flags"
-	if len(args) != 0 {
-		if suggestions := root.SuggestionsFor(args[0]); len(suggestions) != 0 {
-			message += "; did you mean: " + strings.Join(suggestions, ", ")
-		}
+	// Cobra's root discovery failure happens before command execution. Flag
+	// errors and unknown subcommands already carry their own safe diagnostics.
+	if cmd == root && cmd.CalledAs() == "" && len(args) != 0 {
+		return report(streams.Err, unknownCommand(root, args[0]))
 	}
-	return report(streams.Err, &output.Error{Code: "usage_error", Message: message, Command: commandName(cmd), Exit: 2})
+	return report(streams.Err, usageError(cmd, "Invalid command or arguments; use --help to list valid commands and flags"))
 }
 
 func report(w io.Writer, err *output.Error) int {

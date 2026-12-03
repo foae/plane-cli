@@ -18,8 +18,8 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/foae/plane-cli/internal/auth"
-	"github.com/foae/plane-cli/internal/config"
+	"github.com/foae/plane-cli/v2/internal/auth"
+	"github.com/foae/plane-cli/v2/internal/config"
 )
 
 func clientFor(t *testing.T, base string) *Client {

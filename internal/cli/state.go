@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"net/url"
 
-	"github.com/foae/plane-cli/internal/output"
+	"github.com/foae/plane-cli/v2/internal/output"
 	"github.com/spf13/cobra"
 )
 

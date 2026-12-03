@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/spec"
 )
 
 const workItemTestProject = "4af68566-94a4-4eb3-94aa-50dc9427067b"
@@ -149,6 +149,9 @@ func TestWorkItemOperationRequests(t *testing.T) {
 			}
 			if f.status == 204 && result["data"] != nil {
 				t.Fatalf("204 body: %s", out)
+			}
+			if f.action == "list" && !reflect.DeepEqual(result["data"], workItemJSON(t, f.response)) {
+				t.Fatalf("single-page list response: %s", out)
 			}
 			if f.response == "" && f.status != 204 && !strings.Contains(out, "9007199254740993") {
 				t.Fatalf("unknown large integer lost: %s", out)
@@ -338,25 +341,34 @@ func TestWorkItemBulkPartialAndAPIErrors(t *testing.T) {
 }
 
 func TestWorkItemPaginationAndSparseTable(t *testing.T) {
-	for _, version := range []string{"v1", "v2"} {
-		t.Run(version, func(t *testing.T) {
+	const items = `[ {"id":"second","sequence_id":9007199254740993,"extra":{"number":1.234567890123456789e+50,"flag":false,"values":[null,0]}}, {"id":"third"} ]`
+	for _, route := range []struct{ version, scope string }{{"v1", "project"}, {"v2", "project"}, {"v2", "workspace"}} {
+		t.Run(route.version+"/"+route.scope, func(t *testing.T) {
 			transportEnv(t)
 			t.Setenv("PLANE_CLI_API_KEY", "fixture-token")
 			calls := 0
+			path := "/api/" + route.version + "/workspaces/team"
+			if route.scope == "project" {
+				path += "/projects/" + workItemTestProject
+			}
+			path += "/work-items/"
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				calls++
 				w.Header().Set("Content-Type", "application/json")
+				if r.URL.Path != path {
+					t.Errorf("list path: got %s; want %s", r.URL.Path, path)
+				}
 				if r.URL.Query().Get("fields") != "id,name" {
 					t.Error("fields changed during traversal")
 				}
-				if version == "v1" {
+				if route.version == "v1" {
 					if calls == 1 {
 						_, _ = io.WriteString(w, `{"results":[],"next_page_results":true,"next_cursor":"20:1:0"}`)
 					} else {
 						if r.URL.Query().Get("cursor") != "20:1:0" {
 							t.Error("wrong v1 cursor")
 						}
-						_, _ = io.WriteString(w, `{"results":[{"id":"second"}],"next_page_results":false,"next_cursor":"20:2:0"}`)
+						_, _ = io.WriteString(w, `{"results":`+items+`,"next_page_results":false,"next_cursor":"20:2:0"}`)
 					}
 				} else {
 					if calls == 1 {
@@ -365,19 +377,24 @@ func TestWorkItemPaginationAndSparseTable(t *testing.T) {
 						if r.URL.Query().Get("offset") != "50" {
 							t.Error("wrong v2 offset")
 						}
-						_, _ = io.WriteString(w, `{"data":[{"id":"second"}],"next":null,"pagination":{"style":"offset"}}`)
+						_, _ = io.WriteString(w, `{"data":`+items+`,"next":null,"pagination":{"style":"offset"}}`)
 					}
 				}
 			}))
 			defer server.Close()
-			args := []string{"work-item", "list", "--api-version", version, "--base-url", server.URL, "--workspace", "team", "--project", workItemTestProject, "--scope", "project", "--fields", "id,name", "--all", "--max-pages", "2"}
+			args := []string{"work-item", "list", "--api-version", route.version, "--base-url", server.URL, "--workspace", "team", "--scope", route.scope, "--fields", "id,name", "--all", "--max-pages", "2"}
+			if route.scope == "project" {
+				args = append(args, "--project", workItemTestProject)
+			}
 			code, out, errout := invoke(t, workItemCatalog(t), args, workItemHandlers())
 			if code != 0 || errout != "" || calls != 2 {
 				t.Fatalf("pagination: %d %s %s calls=%d", code, out, errout, calls)
 			}
 			result := workItemJSON(t, out).(map[string]any)
-			if len(result["data"].([]any)) != 2 {
-				t.Fatalf("native pages not preserved: %s", out)
+			meta := result["meta"].(map[string]any)
+			wantProgress := map[string]any{"mode": "all", "pages": json.Number("2"), "complete": true}
+			if !reflect.DeepEqual(result["data"], workItemJSON(t, items)) || !reflect.DeepEqual(meta["pagination"], wantProgress) {
+				t.Fatalf("flat list response: %s", out)
 			}
 		})
 	}
@@ -423,32 +440,47 @@ func TestWorkItemCursorTraversalAndStagedFailure(t *testing.T) {
 				if r.URL.Query().Get("paginate") != "cursor" || r.URL.Query().Get("order_by") != "created_at" || r.URL.Query().Get("search") != "same filter" {
 					t.Error("cursor filters changed")
 				}
-				if calls == 1 {
-					_, _ = io.WriteString(w, `{"data":[],"next_cursor":"opaque+token=","has_more":true,"pagination":{"style":"cursor"}}`)
-					return
-				}
-				if r.URL.Query().Get("cursor") != "opaque+token=" {
-					t.Error("opaque cursor changed")
-				}
-				if failSecond {
+				switch calls {
+				case 1:
+					_, _ = io.WriteString(w, `{"data":[{"id":"item","name":"First"}],"next_cursor":"opaque+token=","has_more":true,"pagination":{"style":"cursor"}}`)
+				case 2:
+					if r.URL.Query().Get("cursor") != "opaque+token=" {
+						t.Error("opaque cursor changed")
+					}
+					if failSecond {
+						w.WriteHeader(500)
+						_, _ = io.WriteString(w, `{"type":"server_error","detail":"Unavailable"}`)
+						return
+					}
+					_, _ = io.WriteString(w, `{"data":[],"next_cursor":"next","has_more":true,"pagination":{"style":"cursor"}}`)
+				case 3:
+					if r.URL.Query().Get("cursor") != "next" {
+						t.Error("cursor after empty page changed")
+					}
+					_, _ = io.WriteString(w, `{"data":[{"id":"item","name":"Latest"},{"id":"other"}],"next_cursor":null,"has_more":false,"pagination":{"style":"cursor"}}`)
+				default:
+					t.Error("unexpected extra request")
 					w.WriteHeader(500)
-					_, _ = io.WriteString(w, `{"type":"server_error","detail":"Unavailable"}`)
-					return
 				}
-				_, _ = io.WriteString(w, `{"data":[{"id":"second"}],"next_cursor":null,"has_more":false,"pagination":{"style":"cursor"}}`)
 			}))
 			defer server.Close()
-			args := []string{"work-item", "list", "--api-version", "v2", "--base-url", server.URL, "--workspace", "team", "--project", workItemTestProject, "--scope", "project", "--paginate", "cursor", "--order-by", "created_at", "--search", "same filter", "--all", "--max-pages", "2"}
+			args := []string{"work-item", "list", "--api-version", "v2", "--base-url", server.URL, "--workspace", "team", "--project", workItemTestProject, "--scope", "project", "--paginate", "cursor", "--order-by", "created_at", "--search", "same filter", "--all", "--max-pages", "3"}
 			code, out, errout := invoke(t, workItemCatalog(t), args, workItemHandlers())
 			if failSecond {
-				if code != 5 || out != "" || errout == "" {
-					t.Fatalf("staged error: %d %s %s", code, out, errout)
+				paginationReviewFailure(t, code, out, errout, "api_error", 5, 1)
+				if calls != 2 {
+					t.Fatalf("requests=%d; want 2", calls)
 				}
-			} else if code != 0 || errout != "" || !strings.Contains(out, "second") {
-				t.Fatalf("cursor traversal: %d %s %s", code, out, errout)
+				return
 			}
-			if calls != 2 {
-				t.Fatalf("calls=%d", calls)
+			if code != 0 || errout != "" || calls != 3 {
+				t.Fatalf("cursor traversal: exit=%d, requests=%d, stderr=%s", code, calls, errout)
+			}
+			result := workItemJSON(t, out).(map[string]any)
+			want := workItemJSON(t, `[{"id":"item","name":"First"},{"id":"item","name":"Latest"},{"id":"other"}]`)
+			wantProgress := map[string]any{"mode": "all", "pages": json.Number("3"), "complete": true}
+			if !reflect.DeepEqual(result["data"], want) || !reflect.DeepEqual(result["meta"].(map[string]any)["pagination"], wantProgress) {
+				t.Fatalf("flat cursor response: %s", out)
 			}
 		})
 	}

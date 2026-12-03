@@ -8,8 +8,8 @@ import (
 	"runtime/debug"
 	"syscall"
 
-	"github.com/foae/plane-cli/internal/auth"
-	"github.com/foae/plane-cli/internal/cli"
+	"github.com/foae/plane-cli/v2/internal/auth"
+	"github.com/foae/plane-cli/v2/internal/cli"
 )
 
 var version = "dev"

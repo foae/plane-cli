@@ -10,10 +10,10 @@ import (
 	"syscall"
 	"unicode"
 
-	"github.com/foae/plane-cli/internal/auth"
-	"github.com/foae/plane-cli/internal/httpx"
-	"github.com/foae/plane-cli/internal/output"
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/auth"
+	"github.com/foae/plane-cli/v2/internal/httpx"
+	"github.com/foae/plane-cli/v2/internal/output"
+	"github.com/foae/plane-cli/v2/internal/spec"
 	"github.com/spf13/cobra"
 )
 

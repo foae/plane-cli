@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/spec"
 )
 
 // fixture copies real reviewed inputs, so failures exercise reconciliation rather

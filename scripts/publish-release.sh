@@ -89,8 +89,15 @@ fi
 if [ "$exists" = false ]; then
   preview=false
   case "$version" in *-*) preview=true ;; esac
+  python3 - "$root/releases/$version.json" "$tag" "$commit" > "$scratch/notes" <<'PY'
+import json, sys
+with open(sys.argv[1]) as notes:
+    for change in json.load(notes)["changes"]:
+        print("- " + change["summary"])
+print(f"\nSource: `{sys.argv[2]}` (`{sys.argv[3]}`). See `release-metadata.json` for toolchain and compatibility limits. Live Plane editions and native keyrings are unverified.")
+PY
   gh release create "$tag" --repo "$repository" --verify-tag --draft --prerelease="$preview" --latest=false \
-    --title "$tag" --notes "Documentation-backed CLI release. See release-metadata.json for exact source, toolchain and compatibility limitations; live Plane editions and native keyrings are unverified."
+    --title "$tag" --notes-file "$scratch/notes"
 fi
 while IFS= read -r name; do
   if ! grep -Fqx "$name" "$scratch/names"; then

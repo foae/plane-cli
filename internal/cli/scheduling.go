@@ -7,7 +7,7 @@ import (
 	"time"
 	_ "time/tzdata" // Keep IANA validation usable without host zoneinfo.
 
-	"github.com/foae/plane-cli/internal/output"
+	"github.com/foae/plane-cli/v2/internal/output"
 	"github.com/spf13/cobra"
 )
 

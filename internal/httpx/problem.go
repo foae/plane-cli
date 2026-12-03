@@ -5,7 +5,7 @@ import (
 	"mime"
 	"net/http"
 
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/spec"
 )
 
 // Error diagnostics are optional: malformed, oversized or unknown problems retain

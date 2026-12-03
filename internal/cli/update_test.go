@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/foae/plane-cli/internal/spec"
+	"github.com/foae/plane-cli/v2/internal/spec"
 )
 
 type updateRoundTripper func(*http.Request) (*http.Response, error)
