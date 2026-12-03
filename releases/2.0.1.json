@@ -1,0 +1,10 @@
+{
+  "version": "2.0.1",
+  "date": "2026-12-03",
+  "changes": [
+    {
+      "level": "patch",
+      "summary": "Return the server’s state object on v2 work-item state changes without an extra read; preserve explicit response projections."
+    }
+  ]
+}
