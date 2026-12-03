@@ -169082,7 +169082,7 @@
             },
             {
               "binding": "/query/expand",
-              "description": "Comma-separated relations; --expand state includes the state object in the update response",
+              "description": "Comma-separated relations; updates that set state or state_id expand state unless --fields or --expand is supplied",
               "name": "expand",
               "required": false,
               "type": "string"

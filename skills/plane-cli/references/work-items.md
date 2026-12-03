@@ -32,8 +32,11 @@ plane-cli work-item list --api-version v2 --workspace "$WORKSPACE" --scope proje
 
 For sparse v2 reads, `state_id` is a field; `state` is a relation.
 Use `--fields id,state_id --expand state`, not `--fields id,state`.
-After a state update, compare `.data.state_id` with the intended ID or read the same item with those get flags.
-A missing `.data.state` on a successful PATCH is not a reason to replay it.
+When a v2 `work-item update` body sets `state` or `state_id`, the CLI requests the
+state in the same PATCH. Read `.data.state.name` for the label or compare
+`.data.state_id` with the intended ID. Explicit `--fields` or `--expand`
+overrides that default. If the response is inconclusive, read the item by ID;
+do not replay a successful PATCH.
 
 For v2 project lists, `--archived only` selects archived items; `--archived true`
 includes active and archived items. Omission and `false` use the default active

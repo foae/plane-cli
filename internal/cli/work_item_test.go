@@ -75,6 +75,12 @@ func TestWorkItemOperationRequests(t *testing.T) {
 		{name: "v2-get", version: "v2", action: "get", method: "GET", path: "/projects/" + project + "/work-items/eng-12/", query: "expand=state&fields=id%2Ccustom_fields", args: []string{"--id", "eng-12", "--fields", "id,custom_fields", "--expand", "state"}},
 		{name: "v2-identifier", version: "v2", action: "get-by-identifier", method: "GET", path: "/work-items/eng-12/", query: "expand=state&fields=all", args: []string{"--identifier", "eng-12", "--fields", "all", "--expand", "state"}},
 		{name: "v2-update", version: "v2", action: "update", method: "PATCH", path: "/projects/" + project + "/work-items/ENG-12/", body: `{"name":"","description_html":"","assignee_ids":[],"label_ids":[],"type_id":null,"parent_id":null,"estimate_point_id":null,"start_date":null,"target_date":null,"external_id":"","custom_fields":{"count":0,"active":false,"value":null}}`, args: []string{"--id", "ENG-12"}},
+		{name: "v2-update-state-name", version: "v2", action: "update", method: "PATCH", path: "/projects/" + project + "/work-items/ENG-12/", query: "expand=state", body: `{"state":"done"}`, args: []string{"--id", "ENG-12"}, response: `{"state_id":"` + uuid + `","state":{"id":"` + uuid + `","name":"Done"}}`},
+		{name: "v2-update-state-id", version: "v2", action: "update", method: "PATCH", path: "/projects/" + project + "/work-items/ENG-12/", query: "expand=state", body: `{"state_id":"` + uuid + `"}`, args: []string{"--id", "ENG-12"}, response: `{"state_id":"` + uuid + `","state":{"id":"` + uuid + `","name":"Done"}}`},
+		{name: "v2-update-state-fields", version: "v2", action: "update", method: "PATCH", path: "/projects/" + project + "/work-items/ENG-12/", query: "fields=state_id", body: `{"state":"Done"}`, args: []string{"--id", "ENG-12", "--fields=state_id"}},
+		{name: "v2-update-state-expand", version: "v2", action: "update", method: "PATCH", path: "/projects/" + project + "/work-items/ENG-12/", query: "expand=labels", body: `{"state":"Done"}`, args: []string{"--id", "ENG-12", "--expand=labels"}},
+		{name: "v2-update-state-no-expand", version: "v2", action: "update", method: "PATCH", path: "/projects/" + project + "/work-items/ENG-12/", query: "expand=", body: `{"state":"Done"}`, args: []string{"--id", "ENG-12", "--expand="}},
+		{name: "v1-update-state", version: "v1", action: "update", method: "PATCH", path: "/projects/" + project + "/work-items/" + uuid + "/", body: `{"state":"` + uuid + `"}`, args: []string{"--id", uuid}},
 		{name: "v2-delete", version: "v2", action: "delete", method: "DELETE", path: "/projects/" + project + "/work-items/ENG-12/", query: "fields=id", args: []string{"--id", "ENG-12", "--yes", "--fields", "id"}, status: 204},
 		{name: "v2-upsert", version: "v2", action: "upsert", method: "POST", path: "/projects/ENG/work-items/upsert/", body: `{"name":"Imported","external_source":"jira","external_id":"JIRA-1","description_html":null,"cycle_id":null,"module_ids":[],"state":null,"type":null,"parent":null,"estimate":null,"target_date":null}`, args: []string{"--project", "ENG"}, status: 201},
 		{name: "v2-bulk-create", version: "v2", action: "bulk-create", method: "POST", path: "/projects/ENG/work-items/bulk-create/", body: `{"items":[{"name":"First","assignee_ids":[],"custom_fields":{"zero":0}}],"all_or_none":false}`, args: []string{"--project", "ENG"}, response: `{"results":[{"index":0,"result":"created","id":"item"}],"succeeded":1,"failed":0}`},
@@ -150,8 +156,8 @@ func TestWorkItemOperationRequests(t *testing.T) {
 			if f.status == 204 && result["data"] != nil {
 				t.Fatalf("204 body: %s", out)
 			}
-			if f.action == "list" && !reflect.DeepEqual(result["data"], workItemJSON(t, f.response)) {
-				t.Fatalf("single-page list response: %s", out)
+			if (f.action == "list" || f.action == "update") && f.response != "" && !reflect.DeepEqual(result["data"], workItemJSON(t, f.response)) {
+				t.Fatalf("unexpected response data: %s", out)
 			}
 			if f.response == "" && f.status != 204 && !strings.Contains(out, "9007199254740993") {
 				t.Fatalf("unknown large integer lost: %s", out)

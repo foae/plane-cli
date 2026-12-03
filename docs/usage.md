@@ -135,7 +135,9 @@ plane-cli work-item list --api-version v2 --workspace "$WORKSPACE" --scope proje
   jq -c '.data[] | {id, name, state: .state.name}'
 ```
 
-Without `--all`, iterate `.data.data[]` in v2 or `.data.results[]` on a paginated v1 project list. For v2 sparse fields use `--fields id,state_id`, not `--fields id,state`; explicitly add `--expand state` if you also want the object. After a state update, compare `.data.state_id` with the intended ID. If unclear, read the same item with `work-item get --fields id,state_id --expand state` before considering another write.
+Without `--all`, iterate `.data.data[]` in v2 or `.data.results[]` on a paginated v1 project list. For v2 sparse fields use `--fields id,state_id`, not `--fields id,state`; explicitly add `--expand state` if you also want the object.
+
+A v2 `work-item update` that sets `state` or `state_id` requests the state object in the same PATCH. Read `.data.state.name` for the label or `.data.state_id` for the ID. Explicit `--fields` or `--expand` takes precedence. If the result is unclear, use `work-item get --fields id,state_id --expand state` to verify it; do not resend a successful update.
 
 Aggregation failures include `error.progress` with `mode: "all"`, the number of fully staged `pages`, and `complete: false`. This is progress, not delivered data; continuation tokens are never included. Null or missing continuation flags are protocol errors, not evidence that traversal finished.
 

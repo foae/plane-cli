@@ -28,6 +28,13 @@ func workItemHandlers() map[string]handler {
 		}
 		return values
 	}
+	stateQuery := func(input map[string]any, includeState bool) url.Values {
+		values := query(input)
+		if includeState && input["flags"].(map[string]any)["api-version"] == "v2" && !values.Has("fields") && !values.Has("expand") {
+			values.Set("expand", "state")
+		}
+		return values
+	}
 	id := func(input map[string]any) string { return input["flags"].(map[string]any)["id"].(string) }
 	legacyArchiveOrDelete := func(input map[string]any) bool {
 		if input["flags"].(map[string]any)["api-version"] != "v1" {
@@ -39,11 +46,8 @@ func workItemHandlers() map[string]handler {
 	return map[string]handler{
 		"work-item-list": func(cmd *cobra.Command, _ []string, input map[string]any) error {
 			flags := input["flags"].(map[string]any)
-			values := query(input)
 			all, _ := cmd.Flags().GetBool("all")
-			if all && flags["api-version"] == "v2" && !cmd.Flags().Changed("fields") && !cmd.Flags().Changed("expand") {
-				values.Set("expand", "state")
-			}
+			values := stateQuery(input, all)
 			if flags["scope"] == "workspace" {
 				return apiRequest(cmd, http.MethodGet, workspacePath(input), values, nil, false)
 			}
@@ -68,7 +72,9 @@ func workItemHandlers() map[string]handler {
 			if err != nil {
 				return err
 			}
-			return apiRequest(cmd, http.MethodPatch, append(projectPath(input), id(input)), query(input), body, legacyArchiveOrDelete(input))
+			fields := input["body"].(map[string]any)
+			values := stateQuery(input, fields["state"] != nil || fields["state_id"] != nil)
+			return apiRequest(cmd, http.MethodPatch, append(projectPath(input), id(input)), values, body, legacyArchiveOrDelete(input))
 		},
 		"work-item-delete": func(cmd *cobra.Command, _ []string, input map[string]any) error {
 			return apiRequest(cmd, http.MethodDelete, append(projectPath(input), id(input)), query(input), nil, true)
