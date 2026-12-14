@@ -10,7 +10,7 @@ An agent-first, JSON-first CLI for [Plane](https://plane.so), for humans, script
 brew install foae/tap/plane-cli
 ```
 
-**Go (Go 1.27.4 or later):**
+**Go (Go 1.27.5 or later):**
 
 ```sh
 go install github.com/foae/plane-cli/v2/cmd/plane-cli@v2.0.0

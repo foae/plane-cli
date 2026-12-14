@@ -1,6 +1,6 @@
 # Authoritative development tool pins; runtime dependencies belong in go.mod.
 # Keep assignments literal: scripts/install-tools.sh parses data, never sources it.
-GO_VERSION := 1.27.4
+GO_VERSION := 1.27.5
 GOLANGCI_LINT_VERSION := 2.15.0
 GOVULNCHECK_VERSION := v1.10.0
 

@@ -34,7 +34,7 @@ Planning record, 2026-11-14. User decisions are binding; engineering defaults be
 - No automatic HTTP retries, telemetry, background/startup network update checks, persistent capability cache, or auto-browser launch. Explicit `update check` is planned under [P10](../implementation/10-delivery.md) with no Plane credential access. OAuth renewal happens before API dispatch when expiry is known, never by replaying a failed mutation.
 - HTTPS certificate verification remains enabled, with custom CA support rather than `--insecure`. Never silently rewrite a selected URL's scheme. HTTP acceptance is independent of TLS certificate validation.
 - No generic batch orchestration or client-emulated bulk operations. No automatic rollback across several upstream calls.
-- Go 1.27 baseline, reproducible checks with Go 1.27.4; tool/library pins in [development](../development.md). Maintain latest supported patch through reviewed updates, not floating CI downloads.
+- Go 1.27 baseline, reproducible checks with the exact toolchain pin in [development](../development.md). Maintain latest supported patch through reviewed updates, not floating CI downloads.
 
 ## Non-goals
 

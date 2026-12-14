@@ -485,7 +485,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-golang.org/x/sys v0.50.0 — LICENSE
+golang.org/x/sys v0.51.0 — LICENSE
 Source: https://golang.org/x/sys
 
 Copyright 2009 The Go Authors.

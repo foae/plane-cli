@@ -4,7 +4,7 @@ The P00 contributor recipes below are implemented. They do not install hooks or 
 
 ## Setup and pins
 
-Install the exact Go version in [`tools/versions.mk`](../tools/versions.mk) and put it on `PATH`. The initial toolchain is Go 1.27.4; the module's source compatibility floor is `go 1.27.0`. `GOTOOLCHAIN=local` makes a missing or different toolchain fail rather than silently downloading a replacement.
+Install the exact Go version in [`tools/versions.mk`](../tools/versions.mk) and put it on `PATH`. The module's source compatibility floor is `go 1.27.0`. `GOTOOLCHAIN=local` makes a missing or different toolchain fail rather than silently downloading a replacement.
 
 Prerequisites are GNU make, a POSIX shell, Go, and standard Unix tools. Explicit tool installation also needs `curl`, `tar`, `awk`, and either `sha256sum` (Linux) or `shasum` (macOS). Linux/macOS amd64/arm64 hosts are supported by the installer. Race tests additionally need a C compiler; GitHub-hosted Linux runners provide one.
 

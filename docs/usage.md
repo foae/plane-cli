@@ -2,7 +2,7 @@
 
 The CLI implements offline discovery, named connections, persistent credentials, OAuth and documented P03–P09 resource commands across API v1/v2 connections (default v2). The [27 approved upstream contract exceptions](reference/api-contract-gaps.md) remain visible limitations, not implemented operations.
 
-Build with Go 1.27.4 and `make build`, or install from this source checkout with `go install ./cmd/plane-cli`. Generated metadata is committed and embedded: the installed binary does not need repository files. Contributor setup and checks are in [development](development.md).
+Build with the [pinned Go toolchain](../tools/versions.mk) and `make build`, or install from this source checkout with `go install ./cmd/plane-cli`. Generated metadata is committed and embedded: the installed binary does not need repository files. Contributor setup and checks are in [development](development.md).
 
 ```sh
 plane-cli --help
