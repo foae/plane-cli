@@ -1,0 +1,10 @@
+{
+  "version": "2.0.2",
+  "date": "2026-12-14",
+  "changes": [
+    {
+      "level": "patch",
+      "summary": "Update golang.org/x/sys to v0.51.0 and build with Go 1.27.5 to address standard-library security advisories."
+    }
+  ]
+}

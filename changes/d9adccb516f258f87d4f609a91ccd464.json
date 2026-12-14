@@ -1,4 +1,0 @@
-{
-  "level": "patch",
-  "summary": "Update golang.org/x/sys to v0.51.0 and build with Go 1.27.5 to address standard-library security advisories."
-}
