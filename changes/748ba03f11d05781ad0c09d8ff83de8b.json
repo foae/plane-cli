@@ -1,4 +1,0 @@
-{
-  "level": "minor",
-  "summary": "Sync upstream Plane API v1/v2 operations (70 new endpoints across workspaces, work-item relations/dependencies/reorder/audiences, worklogs, project-page attachments, dashboards, audiences, roles/permission-schemes/members/notifications, and agent runs), update skill, and upgrade dependencies/tooling"
-}
