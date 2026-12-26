@@ -635,5 +635,723 @@
         ]
       }
     }
+  },
+  {
+    "path": [
+      "notification",
+      "mark-all-read"
+    ],
+    "handler": "notification-mark-all-read",
+    "summary": "Mark all notifications as read",
+    "side_effect": "destructive",
+    "local": false,
+    "examples": [
+      "plane-cli notification mark-all-read --help"
+    ],
+    "versions": {
+      "v2": {
+        "method": "POST",
+        "route": "/api/v2/workspaces/{slug}/notifications/read/",
+        "pagination": "none",
+        "response_kind": "native",
+        "scopes": [
+          "notifications:write"
+        ],
+        "sensitivity": {
+          "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+          "input": [],
+          "output": [],
+          "ordinary_read_redaction": [],
+          "intentional_secret_delivery": false,
+          "signed_target_paths": [],
+          "signed_form_paths": [],
+          "extension_fields": "Preserve native extension fields without client-side inference."
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "arguments": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 0
+            },
+            "flags": {
+              "type": "object",
+              "properties": {
+                "api-version": {
+                  "type": "string",
+                  "const": "v2"
+                },
+                "connection": {
+                  "type": "string"
+                },
+                "base-url": {
+                  "type": "string"
+                },
+                "auth-mode": {
+                  "type": "string"
+                },
+                "credential-backend": {
+                  "type": "string"
+                },
+                "timeout": {
+                  "type": "string"
+                },
+                "request-timeout": {
+                  "type": "string"
+                },
+                "ca-file": {
+                  "type": "string"
+                },
+                "dry-run": {
+                  "type": "boolean"
+                },
+                "output": {
+                  "type": "string",
+                  "enum": [
+                    "json"
+                  ]
+                },
+                "yes": {
+                  "type": "boolean"
+                },
+                "workspace": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "workspace"
+              ],
+              "additionalProperties": false
+            },
+            "query": {
+              "type": "object",
+              "properties": {
+                "read": {
+                  "type": "boolean"
+                },
+                "archived": {
+                  "type": "boolean"
+                },
+                "snoozed": {
+                  "type": "boolean"
+                },
+                "is_mention": {
+                  "type": "boolean"
+                },
+                "trigger_type": {
+                  "type": "string"
+                },
+                "entity_name": {
+                  "type": "string"
+                },
+                "entity_id": {
+                  "type": "string"
+                },
+                "project_id": {
+                  "type": "string"
+                },
+                "project_identifier": {
+                  "type": "string"
+                },
+                "triggered_by_id": {
+                  "type": "string"
+                },
+                "created_at__gte": {
+                  "type": "string"
+                },
+                "created_at__lte": {
+                  "type": "string"
+                },
+                "search": {
+                  "type": "string"
+                },
+                "order_by": {
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "arguments",
+            "flags"
+          ],
+          "additionalProperties": false
+        },
+        "flags": [
+          {
+            "name": "api-version",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/api-version",
+            "description": "API generation v1 or v2; precedence: explicit flag > PLANE_CLI_API_VERSION > selected connection > v2 default"
+          },
+          {
+            "name": "connection",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/connection",
+            "description": "connection"
+          },
+          {
+            "name": "base-url",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/base-url",
+            "description": "base url"
+          },
+          {
+            "name": "auth-mode",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/auth-mode",
+            "description": "auth mode"
+          },
+          {
+            "name": "credential-backend",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/credential-backend",
+            "description": "credential backend"
+          },
+          {
+            "name": "timeout",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/timeout",
+            "description": "timeout"
+          },
+          {
+            "name": "request-timeout",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/request-timeout",
+            "description": "request timeout"
+          },
+          {
+            "name": "ca-file",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/ca-file",
+            "description": "ca file"
+          },
+          {
+            "name": "dry-run",
+            "type": "boolean",
+            "required": false,
+            "binding": "/flags/dry-run",
+            "description": "dry run"
+          },
+          {
+            "name": "output",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/output",
+            "description": "output"
+          },
+          {
+            "name": "yes",
+            "type": "boolean",
+            "required": false,
+            "binding": "/flags/yes",
+            "description": "yes"
+          },
+          {
+            "name": "workspace",
+            "type": "string",
+            "required": true,
+            "binding": "/flags/workspace",
+            "description": "workspace"
+          },
+          {
+            "name": "read",
+            "type": "boolean",
+            "binding": "/query/read",
+            "description": "Native read query parameter"
+          },
+          {
+            "name": "archived",
+            "type": "boolean",
+            "binding": "/query/archived",
+            "description": "Native archived query parameter"
+          },
+          {
+            "name": "snoozed",
+            "type": "boolean",
+            "binding": "/query/snoozed",
+            "description": "Native snoozed query parameter"
+          },
+          {
+            "name": "is-mention",
+            "type": "boolean",
+            "binding": "/query/is_mention",
+            "description": "Native is_mention query parameter"
+          },
+          {
+            "name": "trigger-type",
+            "type": "string",
+            "binding": "/query/trigger_type",
+            "description": "Native trigger_type query parameter"
+          },
+          {
+            "name": "entity-name",
+            "type": "string",
+            "binding": "/query/entity_name",
+            "description": "Native entity_name query parameter"
+          },
+          {
+            "name": "entity-id",
+            "type": "string",
+            "binding": "/query/entity_id",
+            "description": "Native entity_id query parameter"
+          },
+          {
+            "name": "project-id",
+            "type": "string",
+            "binding": "/query/project_id",
+            "description": "Native project_id query parameter"
+          },
+          {
+            "name": "project-identifier",
+            "type": "string",
+            "binding": "/query/project_identifier",
+            "description": "Native project_identifier query parameter"
+          },
+          {
+            "name": "triggered-by-id",
+            "type": "string",
+            "binding": "/query/triggered_by_id",
+            "description": "Native triggered_by_id query parameter"
+          },
+          {
+            "name": "created-at--gte",
+            "type": "string",
+            "binding": "/query/created_at__gte",
+            "description": "Native created_at__gte query parameter"
+          },
+          {
+            "name": "created-at--lte",
+            "type": "string",
+            "binding": "/query/created_at__lte",
+            "description": "Native created_at__lte query parameter"
+          },
+          {
+            "name": "search",
+            "type": "string",
+            "binding": "/query/search",
+            "description": "Native search query parameter"
+          },
+          {
+            "name": "order-by",
+            "type": "string",
+            "binding": "/query/order_by",
+            "description": "Native order_by query parameter"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "path": [
+      "notification",
+      "mark-read"
+    ],
+    "handler": "notification-mark-read",
+    "summary": "Mark a notification as read",
+    "side_effect": "write",
+    "local": false,
+    "examples": [
+      "plane-cli notification mark-read --help"
+    ],
+    "versions": {
+      "v2": {
+        "method": "POST",
+        "route": "/api/v2/workspaces/{slug}/notifications/{pk}/read/",
+        "pagination": "none",
+        "response_kind": "native",
+        "scopes": [
+          "notifications:write"
+        ],
+        "sensitivity": {
+          "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+          "input": [],
+          "output": [],
+          "ordinary_read_redaction": [],
+          "intentional_secret_delivery": false,
+          "signed_target_paths": [],
+          "signed_form_paths": [],
+          "extension_fields": "Preserve native extension fields without client-side inference."
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "arguments": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 0
+            },
+            "flags": {
+              "type": "object",
+              "properties": {
+                "api-version": {
+                  "type": "string",
+                  "const": "v2"
+                },
+                "connection": {
+                  "type": "string"
+                },
+                "base-url": {
+                  "type": "string"
+                },
+                "auth-mode": {
+                  "type": "string"
+                },
+                "credential-backend": {
+                  "type": "string"
+                },
+                "timeout": {
+                  "type": "string"
+                },
+                "request-timeout": {
+                  "type": "string"
+                },
+                "ca-file": {
+                  "type": "string"
+                },
+                "dry-run": {
+                  "type": "boolean"
+                },
+                "output": {
+                  "type": "string",
+                  "enum": [
+                    "json"
+                  ]
+                },
+                "yes": {
+                  "type": "boolean"
+                },
+                "workspace": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "workspace",
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "arguments",
+            "flags"
+          ],
+          "additionalProperties": false
+        },
+        "flags": [
+          {
+            "name": "api-version",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/api-version",
+            "description": "API generation v1 or v2; precedence: explicit flag > PLANE_CLI_API_VERSION > selected connection > v2 default"
+          },
+          {
+            "name": "connection",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/connection",
+            "description": "connection"
+          },
+          {
+            "name": "base-url",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/base-url",
+            "description": "base url"
+          },
+          {
+            "name": "auth-mode",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/auth-mode",
+            "description": "auth mode"
+          },
+          {
+            "name": "credential-backend",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/credential-backend",
+            "description": "credential backend"
+          },
+          {
+            "name": "timeout",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/timeout",
+            "description": "timeout"
+          },
+          {
+            "name": "request-timeout",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/request-timeout",
+            "description": "request timeout"
+          },
+          {
+            "name": "ca-file",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/ca-file",
+            "description": "ca file"
+          },
+          {
+            "name": "dry-run",
+            "type": "boolean",
+            "required": false,
+            "binding": "/flags/dry-run",
+            "description": "dry run"
+          },
+          {
+            "name": "output",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/output",
+            "description": "output"
+          },
+          {
+            "name": "yes",
+            "type": "boolean",
+            "required": false,
+            "binding": "/flags/yes",
+            "description": "yes"
+          },
+          {
+            "name": "workspace",
+            "type": "string",
+            "required": true,
+            "binding": "/flags/workspace",
+            "description": "workspace"
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "binding": "/flags/id",
+            "description": "id"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "path": [
+      "notification",
+      "mark-unread"
+    ],
+    "handler": "notification-mark-unread",
+    "summary": "Mark a notification as unread",
+    "side_effect": "write",
+    "local": false,
+    "examples": [
+      "plane-cli notification mark-unread --help"
+    ],
+    "versions": {
+      "v2": {
+        "method": "DELETE",
+        "route": "/api/v2/workspaces/{slug}/notifications/{pk}/read/",
+        "pagination": "none",
+        "response_kind": "native",
+        "scopes": [
+          "notifications:write"
+        ],
+        "sensitivity": {
+          "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+          "input": [],
+          "output": [],
+          "ordinary_read_redaction": [],
+          "intentional_secret_delivery": false,
+          "signed_target_paths": [],
+          "signed_form_paths": [],
+          "extension_fields": "Preserve native extension fields without client-side inference."
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "arguments": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 0
+            },
+            "flags": {
+              "type": "object",
+              "properties": {
+                "api-version": {
+                  "type": "string",
+                  "const": "v2"
+                },
+                "connection": {
+                  "type": "string"
+                },
+                "base-url": {
+                  "type": "string"
+                },
+                "auth-mode": {
+                  "type": "string"
+                },
+                "credential-backend": {
+                  "type": "string"
+                },
+                "timeout": {
+                  "type": "string"
+                },
+                "request-timeout": {
+                  "type": "string"
+                },
+                "ca-file": {
+                  "type": "string"
+                },
+                "dry-run": {
+                  "type": "boolean"
+                },
+                "output": {
+                  "type": "string",
+                  "enum": [
+                    "json"
+                  ]
+                },
+                "yes": {
+                  "type": "boolean"
+                },
+                "workspace": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "workspace",
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "arguments",
+            "flags"
+          ],
+          "additionalProperties": false
+        },
+        "flags": [
+          {
+            "name": "api-version",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/api-version",
+            "description": "API generation v1 or v2; precedence: explicit flag > PLANE_CLI_API_VERSION > selected connection > v2 default"
+          },
+          {
+            "name": "connection",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/connection",
+            "description": "connection"
+          },
+          {
+            "name": "base-url",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/base-url",
+            "description": "base url"
+          },
+          {
+            "name": "auth-mode",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/auth-mode",
+            "description": "auth mode"
+          },
+          {
+            "name": "credential-backend",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/credential-backend",
+            "description": "credential backend"
+          },
+          {
+            "name": "timeout",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/timeout",
+            "description": "timeout"
+          },
+          {
+            "name": "request-timeout",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/request-timeout",
+            "description": "request timeout"
+          },
+          {
+            "name": "ca-file",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/ca-file",
+            "description": "ca file"
+          },
+          {
+            "name": "dry-run",
+            "type": "boolean",
+            "required": false,
+            "binding": "/flags/dry-run",
+            "description": "dry run"
+          },
+          {
+            "name": "output",
+            "type": "string",
+            "required": false,
+            "binding": "/flags/output",
+            "description": "output"
+          },
+          {
+            "name": "yes",
+            "type": "boolean",
+            "required": false,
+            "binding": "/flags/yes",
+            "description": "yes"
+          },
+          {
+            "name": "workspace",
+            "type": "string",
+            "required": true,
+            "binding": "/flags/workspace",
+            "description": "workspace"
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "binding": "/flags/id",
+            "description": "id"
+          }
+        ]
+      }
+    }
   }
 ]

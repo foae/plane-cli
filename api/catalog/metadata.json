@@ -183,7 +183,17 @@
     "workspace-workflow-activities": "P09",
     "workspace-workflow-hooks": "P09",
     "work-item-type-governance": "P09",
-    "work-item-type-workflows": "P09"
+    "work-item-type-workflows": "P09",
+    "workspaces": "P03",
+    "work-item-dependencies": "P04",
+    "work-item-relation-definitions": "P04",
+    "project-page-attachments": "P06",
+    "dashboards": "P07",
+    "dashboard-widgets": "P07",
+    "audiences": "P08",
+    "audience-activities": "P08",
+    "agent-runs": "P09",
+    "agent-run-activities": "P09"
   },
   "supplemental_families": [
     {
@@ -442,7 +452,21 @@
         "v2.teamspaces.list-teamspace-members",
         "v2.teamspaces.list-teamspace-projects",
         "v2.teamspaces.list-teamspaces",
-        "v2.teamspaces.update-teamspace"
+        "v2.teamspaces.update-teamspace",
+        "v2.dashboard-widgets.create-dashboard-widget",
+        "v2.dashboard-widgets.delete-dashboard-widget",
+        "v2.dashboard-widgets.get-dashboard-widget-chart",
+        "v2.dashboard-widgets.get-dashboard-widget-charts",
+        "v2.dashboard-widgets.get-dashboard-widget",
+        "v2.dashboard-widgets.list-dashboard-widgets",
+        "v2.dashboard-widgets.update-dashboard-widget",
+        "v2.dashboards.copy-dashboard",
+        "v2.dashboards.create-dashboard",
+        "v2.dashboards.delete-dashboard",
+        "v2.dashboards.get-dashboard",
+        "v2.dashboards.list-dashboards",
+        "v2.dashboards.list-widget-types",
+        "v2.dashboards.update-dashboard"
       ],
       "notes": [
         "Documented portfolio, release, customer and template/view operations implemented with deterministic protocol fixtures; live edition compatibility remains unverified."
@@ -559,7 +583,12 @@
         "v2.work-items.archive-work-item",
         "v2.work-items.unarchive-work-item",
         "v2.users.get-current-user",
-        "v1.user.get-current-user"
+        "v1.user.get-current-user",
+        "v1.issue.reorder-issue",
+        "v2.work-items.get-work-item-audiences",
+        "v2.work-items.reorder-work-item",
+        "v2.work-items.update-work-item-audiences",
+        "v2.workspaces.get-workspace"
       ],
       "status": "planner-approved-mock-verified"
     },
@@ -718,7 +747,20 @@
         "v1.estimate.list-estimate-points",
         "v1.estimate.add-estimate-points",
         "v1.estimate.update-estimate-point",
-        "v1.estimate.delete-estimate-point"
+        "v1.estimate.delete-estimate-point",
+        "v2.work-item-dependencies.create-work-item-dependency",
+        "v2.work-item-dependencies.delete-work-item-dependency",
+        "v2.work-item-dependencies.list-work-item-dependencies",
+        "v2.work-item-relation-definitions.create-work-item-relation-definition",
+        "v2.work-item-relation-definitions.delete-work-item-relation-definition",
+        "v2.work-item-relation-definitions.get-work-item-relation-definition",
+        "v2.work-item-relation-definitions.list-work-item-relation-definitions",
+        "v2.work-item-relation-definitions.update-work-item-relation-definition",
+        "v2.work-item-relations.create-work-item-relation",
+        "v2.work-item-relations.delete-work-item-relation",
+        "v2.work-item-relations.list-work-item-relations",
+        "v2.work-item-worklogs.list-project-worklogs",
+        "v2.work-item-worklogs.list-workspace-worklogs"
       ],
       "status": "planner-approved-mock-verified"
     },
@@ -791,7 +833,12 @@
         "v2.work-item-property-contexts.get-property-context",
         "v2.work-item-property-contexts.create-property-context",
         "v2.work-item-property-contexts.update-property-context",
-        "v2.work-item-property-contexts.delete-property-context"
+        "v2.work-item-property-contexts.delete-property-context",
+        "v2.work-item-types.get-work-item-type-audiences",
+        "v2.work-item-types.remove-imported-work-item-types",
+        "v2.work-item-types.update-work-item-type-audiences",
+        "v2.workspace-work-item-types.get-workspace-work-item-type-audiences",
+        "v2.workspace-work-item-types.update-workspace-work-item-type-audiences"
       ],
       "status": "planner-approved-mock-verified"
     },
@@ -886,7 +933,13 @@
         "v1.page.confirm-workspace-page-attachment-upload",
         "v1.page.delete-workspace-page-attachment",
         "v1.workspace-page-attachments.download",
-        "v2.workspace-page-attachments.download"
+        "v2.workspace-page-attachments.download",
+        "v2.project-page-attachments.create-project-page-attachment",
+        "v2.project-page-attachments.delete-project-page-attachment",
+        "v2.project-page-attachments.download-project-page-attachment",
+        "v2.project-page-attachments.get-project-page-attachment",
+        "v2.project-page-attachments.list-project-page-attachments",
+        "v2.project-page-attachments.update-project-page-attachment"
       ],
       "notes": [
         "Implementable scope delivered with user-approved upstream exceptions recorded in docs/reference/api-contract-gaps.md; blocked operations remain unimplemented."
@@ -993,7 +1046,16 @@
         "v2.workspace-workflow-hooks.update-workspace-workflow-hook",
         "v2.workspace-workflow-hooks.delete-workspace-workflow-hook",
         "v2.workspace-workflow-hooks.list-workspace-workflow-hook-executions",
-        "v2.workspace-workflow-hooks.regenerate-workspace-workflow-hook-secret"
+        "v2.workspace-workflow-hooks.regenerate-workspace-workflow-hook-secret",
+        "v2.agent-run-activities.create-agent-run-activity",
+        "v2.agent-run-activities.get-agent-run-activity",
+        "v2.agent-run-activities.list-agent-run-activities",
+        "v2.agent-run-activities.list-workspace-agent-run-activities",
+        "v2.agent-runs.create-agent-run",
+        "v2.agent-runs.get-agent-run",
+        "v2.agent-runs.list-agent-runs",
+        "v2.agent-runs.stop-agent-run",
+        "v2.agent-runs.update-agent-run"
       ],
       "notes": [
         "Documented v2 workflows, automations and type-governance operations use deterministic protocol fixtures. Supplemental v1 contracts remain evidence-blocked under the approved upstream-gap delivery policy; live compatibility is unverified."
@@ -1089,7 +1151,25 @@
         "v2.artifacts.get-artifact",
         "v2.artifacts.create-artifact",
         "v2.artifacts.update-artifact",
-        "v2.artifacts.publish-artifact"
+        "v2.artifacts.publish-artifact",
+        "v2.audience-activities.get-audience-activity",
+        "v2.audience-activities.list-audience-activities",
+        "v2.audiences.create-audience",
+        "v2.audiences.delete-audience",
+        "v2.audiences.get-audience",
+        "v2.audiences.list-audience-effective-users",
+        "v2.audiences.list-audience-work-item-types",
+        "v2.audiences.list-audience-work-items",
+        "v2.audiences.list-audiences",
+        "v2.audiences.update-audience",
+        "v2.members.update-workspace-member",
+        "v2.notifications.mark-all-notifications-read",
+        "v2.notifications.mark-notification-read",
+        "v2.notifications.mark-notification-unread",
+        "v2.permission-schemes.create-permission-scheme",
+        "v2.permission-schemes.update-permission-scheme",
+        "v2.roles.create-role",
+        "v2.roles.update-role"
       ],
       "notes": [
         "Documented membership, permission, feature and integration operations implemented with deterministic protocol fixtures. V1 workspace removal lacks a documented target and is not callable. Live edition compatibility remains unverified."

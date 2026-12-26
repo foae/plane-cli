@@ -1,0 +1,62 @@
+{
+  "source_id": "v2:dashboard-widgets:get-dashboard-widget-charts",
+  "source_url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/get-dashboard-widget-charts.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.dashboard-widgets.get-dashboard-widget-charts",
+  "method": "GET",
+  "path": "/api/v2/workspaces/{slug}/dashboards/{dashboard_id}/widgets/charts/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dashboard_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug",
+          "dashboard_id"
+        ],
+        "additionalProperties": false
+      },
+      "query": {
+        "type": "object",
+        "properties": {
+          "widget_ids": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    200
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    406,
+    429,
+    500
+  ],
+  "pagination": "none",
+  "notes": [
+    "Reviewed official v2 documentation for Get every widget's chart data on 2026-12-26."
+  ]
+}

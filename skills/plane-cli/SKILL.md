@@ -105,13 +105,13 @@ Use `plane-cli commands GROUP --api-version v1|v2`, leaf `--help`, then
 | Task | Read only | Status and scope |
 | --- | --- | --- |
 | Connect, credentials, OAuth | [setup-auth](references/setup-auth.md) | P00–P02 implemented; native keyring/live app registration unverified |
-| Projects, state/labels, work-item lifecycle | [work-items](references/work-items.md) | P03 implemented core; supplemental v1 lite/count/search gaps unavailable |
-| Cycles/modules, estimates, intake, collaboration | [project-work](references/project-work.md) | P04 implemented slice; v1 cycles-lite/modules-lite unavailable |
+| Projects, workspaces, state/labels, work-item lifecycle | [work-items](references/work-items.md) | P03 implemented core; supplemental v1 lite/count/search gaps unavailable |
+| Cycles/modules, relations, estimates, intake, collaboration | [project-work](references/project-work.md) | P04 implemented slice; v1 cycles-lite/modules-lite unavailable |
 | Types/custom properties/governance | [types-properties](references/types-properties.md) | P05 implemented slice; explicit scope/mode only |
 | Pages/collections/storage | [content-files](references/content-files.md) | P06 bounded; conflicting v2 collection and supplemental v1 server-upload contracts unavailable |
-| Initiatives/customers/Plane releases/templates/views | [portfolio](references/portfolio.md) | P07 implemented documented generations; no edition inference |
-| Membership/permissions/webhooks/admin | [administration](references/administration.md) | P08 implemented slice; v1 workspace-member removal unavailable |
-| Workflows/automations/legacy limits | [automation-legacy](references/automation-legacy.md) | P09 v2 workflows/automations implemented; supplemental v1 families unavailable |
+| Initiatives/customers/releases/templates/views/dashboards | [portfolio](references/portfolio.md) | P07 implemented documented generations; no edition inference |
+| Membership/audiences/permissions/webhooks/admin | [administration](references/administration.md) | P08 implemented slice; v1 workspace-member removal unavailable |
+| Workflows/automations/agent runs/legacy limits | [automation-legacy](references/automation-legacy.md) | P09 v2 workflows, automations and agent runs implemented; supplemental v1 families unavailable |
 | Install matching binary/skill; check updates | [installation-updates](references/installation-updates.md) | P10 explicit distribution operations, never Plane release resources |
 
 Unlisted/blocked operations have no workaround recipe. A 404 is not local

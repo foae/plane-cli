@@ -15,6 +15,7 @@ func contentAssetsHandlers() map[string]handler {
 	for group, actions := range map[string][]string{
 		"attachment":                {"list", "get", "create-upload", "confirm-upload", "delete"},
 		"workspace-page-attachment": {"list", "get", "create-upload", "confirm-upload", "delete"},
+		"project-page-attachment":   {"list", "get", "create-upload", "confirm-upload", "delete"},
 		"workspace-asset":           {"list", "get", "create-upload", "confirm-upload", "delete"},
 		"user-asset":                {"list", "get", "create-upload", "confirm-upload", "delete"},
 	} {
@@ -36,6 +37,8 @@ func contentAssetsHandlers() map[string]handler {
 						path = append(path, "projects", flags["project"].(string), "work-items", flags["work-item"].(string), "attachments")
 					case "workspace-page-attachment":
 						path = append(path, "pages", flags["page"].(string), "attachments")
+					case "project-page-attachment":
+						path = append(path, "projects", flags["project"].(string), "pages", flags["page"].(string), "attachments")
 					case "workspace-asset":
 						path = append(path, "assets")
 					}

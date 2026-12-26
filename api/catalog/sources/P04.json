@@ -2059,5 +2059,220 @@
     "review_resolution": "upstream-contract-gap",
     "url": "https://developers.plane.so/api-reference/v2/migrating-from-v1.md",
     "provenance_id": "v2-migrating-from-v1"
+  },
+  {
+    "id": "v2:work-item-dependencies:create-work-item-dependency",
+    "version": "v2",
+    "family": "work-item-dependencies",
+    "packet": "P04",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-dependencies/create-work-item-dependency.md",
+    "provenance_id": "sync-v210-v2.work-item-dependencies.create-work-item-dependency",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-dependencies.create-work-item-dependency"
+    ]
+  },
+  {
+    "id": "v2:work-item-dependencies:delete-work-item-dependency",
+    "version": "v2",
+    "family": "work-item-dependencies",
+    "packet": "P04",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-dependencies/delete-work-item-dependency.md",
+    "provenance_id": "sync-v210-v2.work-item-dependencies.delete-work-item-dependency",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-dependencies.delete-work-item-dependency"
+    ]
+  },
+  {
+    "id": "v2:work-item-dependencies:list-work-item-dependencies",
+    "version": "v2",
+    "family": "work-item-dependencies",
+    "packet": "P04",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-dependencies/list-work-item-dependencies.md",
+    "provenance_id": "sync-v210-v2.work-item-dependencies.list-work-item-dependencies",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-dependencies.list-work-item-dependencies"
+    ]
+  },
+  {
+    "id": "v2:work-item-dependencies:overview",
+    "version": "v2",
+    "family": "work-item-dependencies",
+    "packet": "P04",
+    "disposition": "overview",
+    "evidence_status": "reviewed",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-dependencies/overview.md",
+    "provenance_id": "sync-v210-v2.work-item-dependencies.overview",
+    "review_resolution": "non-operation"
+  },
+  {
+    "id": "v2:work-item-relation-definitions:create-work-item-relation-definition",
+    "version": "v2",
+    "family": "work-item-relation-definitions",
+    "packet": "P04",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-relation-definitions/create-work-item-relation-definition.md",
+    "provenance_id": "sync-v210-v2.work-item-relation-definitions.create-work-item-relation-definition",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-relation-definitions.create-work-item-relation-definition"
+    ]
+  },
+  {
+    "id": "v2:work-item-relation-definitions:delete-work-item-relation-definition",
+    "version": "v2",
+    "family": "work-item-relation-definitions",
+    "packet": "P04",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-relation-definitions/delete-work-item-relation-definition.md",
+    "provenance_id": "sync-v210-v2.work-item-relation-definitions.delete-work-item-relation-definition",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-relation-definitions.delete-work-item-relation-definition"
+    ]
+  },
+  {
+    "id": "v2:work-item-relation-definitions:get-work-item-relation-definition",
+    "version": "v2",
+    "family": "work-item-relation-definitions",
+    "packet": "P04",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-relation-definitions/get-work-item-relation-definition.md",
+    "provenance_id": "sync-v210-v2.work-item-relation-definitions.get-work-item-relation-definition",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-relation-definitions.get-work-item-relation-definition"
+    ]
+  },
+  {
+    "id": "v2:work-item-relation-definitions:list-work-item-relation-definitions",
+    "version": "v2",
+    "family": "work-item-relation-definitions",
+    "packet": "P04",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-relation-definitions/list-work-item-relation-definitions.md",
+    "provenance_id": "sync-v210-v2.work-item-relation-definitions.list-work-item-relation-definitions",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-relation-definitions.list-work-item-relation-definitions"
+    ]
+  },
+  {
+    "id": "v2:work-item-relation-definitions:overview",
+    "version": "v2",
+    "family": "work-item-relation-definitions",
+    "packet": "P04",
+    "disposition": "overview",
+    "evidence_status": "reviewed",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-relation-definitions/overview.md",
+    "provenance_id": "sync-v210-v2.work-item-relation-definitions.overview",
+    "review_resolution": "non-operation"
+  },
+  {
+    "id": "v2:work-item-relation-definitions:update-work-item-relation-definition",
+    "version": "v2",
+    "family": "work-item-relation-definitions",
+    "packet": "P04",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-relation-definitions/update-work-item-relation-definition.md",
+    "provenance_id": "sync-v210-v2.work-item-relation-definitions.update-work-item-relation-definition",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-relation-definitions.update-work-item-relation-definition"
+    ]
+  },
+  {
+    "id": "v2:work-item-relations:create-work-item-relation",
+    "version": "v2",
+    "family": "work-item-relations",
+    "packet": "P04",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-relations/create-work-item-relation.md",
+    "provenance_id": "sync-v210-v2.work-item-relations.create-work-item-relation",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-relations.create-work-item-relation"
+    ]
+  },
+  {
+    "id": "v2:work-item-relations:delete-work-item-relation",
+    "version": "v2",
+    "family": "work-item-relations",
+    "packet": "P04",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-relations/delete-work-item-relation.md",
+    "provenance_id": "sync-v210-v2.work-item-relations.delete-work-item-relation",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-relations.delete-work-item-relation"
+    ]
+  },
+  {
+    "id": "v2:work-item-relations:list-work-item-relations",
+    "version": "v2",
+    "family": "work-item-relations",
+    "packet": "P04",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-relations/list-work-item-relations.md",
+    "provenance_id": "sync-v210-v2.work-item-relations.list-work-item-relations",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-relations.list-work-item-relations"
+    ]
+  },
+  {
+    "id": "v2:work-item-relations:overview",
+    "version": "v2",
+    "family": "work-item-relations",
+    "packet": "P04",
+    "disposition": "overview",
+    "evidence_status": "reviewed",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-relations/overview.md",
+    "provenance_id": "sync-v210-v2.work-item-relations.overview",
+    "review_resolution": "non-operation"
+  },
+  {
+    "id": "v2:work-item-worklogs:list-project-worklogs",
+    "version": "v2",
+    "family": "work-item-worklogs",
+    "packet": "P04",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-worklogs/list-project-worklogs.md",
+    "provenance_id": "sync-v210-v2.work-item-worklogs.list-project-worklogs",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-worklogs.list-project-worklogs"
+    ]
+  },
+  {
+    "id": "v2:work-item-worklogs:list-workspace-worklogs",
+    "version": "v2",
+    "family": "work-item-worklogs",
+    "packet": "P04",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-worklogs/list-workspace-worklogs.md",
+    "provenance_id": "sync-v210-v2.work-item-worklogs.list-workspace-worklogs",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-worklogs.list-workspace-worklogs"
+    ]
   }
 ]

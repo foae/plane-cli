@@ -16,5 +16,8 @@
       "route": "/api/v2/workspaces/{slug}/projects/{project_id}/work-items/{work_item_id}/worklogs/{pk}/",
       "success": "200 native response"
     }
+  ],
+  "notes": [
+    "Updated 2026-12-26: added optional logged_at body field."
   ]
 }

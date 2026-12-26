@@ -1,0 +1,77 @@
+{
+  "source_id": "v2:work-item-dependencies:create-work-item-dependency",
+  "source_url": "https://developers.plane.so/api-reference/v2/work-item-dependencies/create-work-item-dependency.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.work-item-dependencies.create-work-item-dependency",
+  "method": "POST",
+  "path": "/api/v2/workspaces/{slug}/projects/{project_id}/work-items/{work_item_id}/dependencies/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "work_item_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug",
+          "project_id",
+          "work_item_id"
+        ],
+        "additionalProperties": false
+      },
+      "body": {
+        "type": "object",
+        "properties": {
+          "relation_type": {
+            "type": "string"
+          },
+          "work_item_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "relation_type",
+          "work_item_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path",
+      "body"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    201
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    403,
+    404,
+    406,
+    409,
+    413,
+    429
+  ],
+  "pagination": "none",
+  "notes": [
+    "Reviewed official v2 documentation for Create a work item dependency on 2026-12-26."
+  ]
+}

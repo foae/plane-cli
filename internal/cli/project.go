@@ -10,6 +10,17 @@ import (
 
 func projectHandlers() map[string]handler {
 	handlers := make(map[string]handler)
+	handlers["workspace-get"] = func(cmd *cobra.Command, _ []string, input map[string]any) error {
+		flags := input["flags"].(map[string]any)
+		segments := []string{"api", "v2", "workspaces", flags["workspace"].(string)}
+		query := url.Values{}
+		if values, ok := input["query"].(map[string]any); ok {
+			for key, value := range values {
+				query.Set(key, value.(string))
+			}
+		}
+		return apiRequest(cmd, http.MethodGet, segments, query, nil, false)
+	}
 	for _, action := range []string{"list", "get", "summary", "create", "create-with-template", "update", "delete", "archive", "unarchive", "upsert", "bulk-create", "bulk-update"} {
 		handlers["project-"+action] = func(cmd *cobra.Command, _ []string, input map[string]any) error {
 			settings, err := effectiveSettings(cmd)

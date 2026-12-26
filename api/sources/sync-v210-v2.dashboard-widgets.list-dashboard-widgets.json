@@ -1,0 +1,85 @@
+{
+  "source_id": "v2:dashboard-widgets:list-dashboard-widgets",
+  "source_url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/list-dashboard-widgets.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.dashboard-widgets.list-dashboard-widgets",
+  "method": "GET",
+  "path": "/api/v2/workspaces/{slug}/dashboards/{dashboard_id}/widgets/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dashboard_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug",
+          "dashboard_id"
+        ],
+        "additionalProperties": false
+      },
+      "query": {
+        "type": "object",
+        "properties": {
+          "chart_type": {
+            "type": "string"
+          },
+          "chart_model": {
+            "type": "string"
+          },
+          "search": {
+            "type": "string"
+          },
+          "order_by": {
+            "type": "string"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "boolean"
+          },
+          "paginate": {
+            "type": "string"
+          },
+          "cursor": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    200
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    406,
+    429
+  ],
+  "pagination": "v2",
+  "notes": [
+    "Reviewed official v2 documentation for List widgets on 2026-12-26."
+  ]
+}

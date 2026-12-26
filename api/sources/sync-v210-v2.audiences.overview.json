@@ -1,0 +1,10 @@
+{
+  "source_id": "v2:audiences:overview",
+  "source_url": "https://developers.plane.so/api-reference/v2/audiences/overview.md",
+  "review": "Independently authored non-operation family summary; official documentation reviewed with no unextracted API operation.",
+  "family": "audiences",
+  "disposition": "overview",
+  "notes": [
+    "Reviewed Audiences overview (v2); non-operation reference material."
+  ]
+}

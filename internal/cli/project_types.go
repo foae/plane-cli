@@ -13,7 +13,7 @@ import (
 func projectTypesHandlers() map[string]handler {
 	handlers := make(map[string]handler)
 	actions := map[string][]string{
-		"work-item-type":            {"list", "get", "get-schema", "create", "update", "delete", "enable", "import", "mark-default"},
+		"work-item-type":            {"list", "get", "get-schema", "create", "update", "delete", "enable", "import", "remove-imported", "mark-default", "audiences-get", "audiences-update"},
 		"work-item-property":        {"list", "get", "create", "update", "delete"},
 		"work-item-property-option": {"list", "get", "create", "update", "delete"},
 		"work-item-type-property":   {"list", "get", "attach", "detach"},
@@ -57,10 +57,11 @@ func projectTypesHandlers() map[string]handler {
 				case "work-item-property-value":
 					path = append(path, "work-items", flags["work-item"].(string), "work-item-properties", flags["property"].(string), "values")
 				}
-				if group != "work-item-property-value" && (action == "get" || action == "update" || action == "delete" || action == "detach" || action == "mark-default") {
+				if group != "work-item-property-value" && (action == "get" || action == "update" || action == "delete" || action == "detach" || action == "mark-default" || action == "audiences-get" || action == "audiences-update") {
 					path = append(path, flags["id"].(string))
 				}
 				method := http.MethodGet
+				destructive := action == "delete" || action == "detach"
 				switch action {
 				case "create", "attach", "upsert":
 					method = http.MethodPost
@@ -71,12 +72,26 @@ func projectTypesHandlers() map[string]handler {
 				case "enable", "import", "mark-default":
 					method = http.MethodPost
 					path = append(path, action)
+				case "remove-imported":
+					method = http.MethodDelete
+					path = append(path, "import")
+					destructive = true
+				case "audiences-get":
+					path = append(path, "audiences")
+				case "audiences-update":
+					method = http.MethodPatch
+					path = append(path, "audiences")
+					var err error
+					destructive, err = validateAudiencePatch(cmd, input)
+					if err != nil {
+						return err
+					}
 				}
 				body, err := resourceBody(cmd, input)
 				if err != nil {
 					return err
 				}
-				return apiRequest(cmd, method, path, query, body, action == "delete" || action == "detach")
+				return apiRequest(cmd, method, path, query, body, destructive)
 			}
 		}
 	}

@@ -1,0 +1,67 @@
+{
+  "source_id": "v2:audiences:list-audience-work-items",
+  "source_url": "https://developers.plane.so/api-reference/v2/audiences/list-audience-work-items.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.audiences.list-audience-work-items",
+  "method": "GET",
+  "path": "/api/v2/workspaces/{slug}/audiences/{pk}/work-items/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pk": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug",
+          "pk"
+        ],
+        "additionalProperties": false
+      },
+      "query": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "string"
+          },
+          "expand": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    200
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    406,
+    429
+  ],
+  "pagination": "v2",
+  "notes": [
+    "Reviewed official v2 documentation for List an audience's work items on 2026-12-26."
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "source_id": "v2:dashboard-widgets:create-dashboard-widget",
+  "source_url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/create-dashboard-widget.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.dashboard-widgets.create-dashboard-widget",
+  "method": "POST",
+  "path": "/api/v2/workspaces/{slug}/dashboards/{dashboard_id}/widgets/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dashboard_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug",
+          "dashboard_id"
+        ],
+        "additionalProperties": false
+      },
+      "body": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "chart_type": {
+            "type": "string"
+          },
+          "chart_model": {
+            "type": "string"
+          },
+          "config": {
+            "type": "object"
+          },
+          "x_axis_property": {
+            "type": "string"
+          },
+          "y_axis_metric": {
+            "type": "string"
+          },
+          "x_axis_date_grouping": {
+            "type": "string"
+          },
+          "group_by": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "x_axis_coord": {
+            "type": "integer"
+          },
+          "y_axis_coord": {
+            "type": "integer"
+          },
+          "pql_filters": {
+            "type": "object"
+          },
+          "filters": {
+            "type": "object"
+          },
+          "last_used_filter": {
+            "type": "string"
+          },
+          "rich_filters": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "name",
+          "chart_type",
+          "chart_model"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path",
+      "body"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    201
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    406,
+    429
+  ],
+  "pagination": "none",
+  "notes": [
+    "Reviewed official v2 documentation for Create a widget on 2026-12-26."
+  ]
+}

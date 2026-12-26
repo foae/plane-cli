@@ -144,6 +144,7 @@
     }
   ],
   "notes": [
-    "Both member_id and role optional. Omitted keys retained; explicit null clears nullable field. Role nullability is described for legacy responses, but write acceptance of null is not explicitly documented by field schema. Availability conflict in family overview is unresolved."
+    "Both member_id and role optional. Omitted keys retained; explicit null clears nullable field. Role nullability is described for legacy responses, but write acceptance of null is not explicitly documented by field schema. Availability conflict in family overview is unresolved.",
+    "Updated 2026-12-26: added optional role_id body field."
   ]
 }

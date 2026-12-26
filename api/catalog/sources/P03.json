@@ -1275,5 +1275,86 @@
     "review_resolution": "upstream-contract-gap",
     "url": "https://developers.plane.so/api-reference/v2/migrating-from-v1.md",
     "provenance_id": "v2-migrating-from-v1"
+  },
+  {
+    "id": "v1:issue:reorder-issue",
+    "version": "v1",
+    "family": "issue",
+    "packet": "P03",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/issue/reorder-issue.md",
+    "provenance_id": "sync-v210-v1.issue.reorder-issue",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v1.issue.reorder-issue"
+    ]
+  },
+  {
+    "id": "v2:work-items:get-work-item-audiences",
+    "version": "v2",
+    "family": "work-items",
+    "packet": "P03",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-items/get-work-item-audiences.md",
+    "provenance_id": "sync-v210-v2.work-items.get-work-item-audiences",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-items.get-work-item-audiences"
+    ]
+  },
+  {
+    "id": "v2:work-items:reorder-work-item",
+    "version": "v2",
+    "family": "work-items",
+    "packet": "P03",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-items/reorder-work-item.md",
+    "provenance_id": "sync-v210-v2.work-items.reorder-work-item",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-items.reorder-work-item"
+    ]
+  },
+  {
+    "id": "v2:work-items:update-work-item-audiences",
+    "version": "v2",
+    "family": "work-items",
+    "packet": "P03",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-items/update-work-item-audiences.md",
+    "provenance_id": "sync-v210-v2.work-items.update-work-item-audiences",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-items.update-work-item-audiences"
+    ]
+  },
+  {
+    "id": "v2:workspaces:get-workspace",
+    "version": "v2",
+    "family": "workspaces",
+    "packet": "P03",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/workspaces/get-workspace.md",
+    "provenance_id": "sync-v210-v2.workspaces.get-workspace",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.workspaces.get-workspace"
+    ]
+  },
+  {
+    "id": "v2:workspaces:overview",
+    "version": "v2",
+    "family": "workspaces",
+    "packet": "P03",
+    "disposition": "overview",
+    "evidence_status": "reviewed",
+    "url": "https://developers.plane.so/api-reference/v2/workspaces/overview.md",
+    "provenance_id": "sync-v210-v2.workspaces.overview",
+    "review_resolution": "non-operation"
   }
 ]

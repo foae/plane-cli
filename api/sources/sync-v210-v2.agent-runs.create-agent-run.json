@@ -1,0 +1,79 @@
+{
+  "source_id": "v2:agent-runs:create-agent-run",
+  "source_url": "https://developers.plane.so/api-reference/v2/agent-runs/create-agent-run.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.agent-runs.create-agent-run",
+  "method": "POST",
+  "path": "/api/v2/workspaces/{slug}/runs/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      },
+      "body": {
+        "type": "object",
+        "properties": {
+          "agent_slug": {
+            "type": "string"
+          },
+          "comment_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "external_link": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "agent_slug",
+          "comment_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path",
+      "body"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    201
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    406,
+    413,
+    429
+  ],
+  "pagination": "none",
+  "notes": [
+    "Reviewed official v2 documentation for Create an agent run on 2026-12-26."
+  ]
+}

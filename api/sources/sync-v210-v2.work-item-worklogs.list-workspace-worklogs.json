@@ -1,0 +1,95 @@
+{
+  "source_id": "v2:work-item-worklogs:list-workspace-worklogs",
+  "source_url": "https://developers.plane.so/api-reference/v2/work-item-worklogs/list-workspace-worklogs.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.work-item-worklogs.list-workspace-worklogs",
+  "method": "GET",
+  "path": "/api/v2/workspaces/{slug}/worklogs/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      },
+      "query": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "boolean"
+          },
+          "duration__gte": {
+            "type": "integer"
+          },
+          "duration__lte": {
+            "type": "integer"
+          },
+          "logged_at__gte": {
+            "type": "string"
+          },
+          "logged_at__lte": {
+            "type": "string"
+          },
+          "logged_by_id": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "order_by": {
+            "type": "string"
+          },
+          "paginate": {
+            "type": "string"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "search": {
+            "type": "string"
+          },
+          "work_item_id": {
+            "type": "string"
+          },
+          "cursor": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    200
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    406,
+    429
+  ],
+  "pagination": "v2",
+  "notes": [
+    "Reviewed official v2 documentation for List workspace worklogs on 2026-12-26."
+  ]
+}

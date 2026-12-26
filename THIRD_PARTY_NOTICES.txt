@@ -459,7 +459,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-github.com/zalando/go-keyring v0.2.8 — LICENSE
+github.com/zalando/go-keyring v0.2.9 — LICENSE
 Source: https://github.com/zalando/go-keyring
 
 The MIT License (MIT)
@@ -517,7 +517,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-golang.org/x/text v0.44.0 — LICENSE
+golang.org/x/text v0.45.0 — LICENSE
 Source: https://golang.org/x/text
 
 Copyright 2009 The Go Authors.

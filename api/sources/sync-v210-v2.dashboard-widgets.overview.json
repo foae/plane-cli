@@ -1,0 +1,10 @@
+{
+  "source_id": "v2:dashboard-widgets:overview",
+  "source_url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/overview.md",
+  "review": "Independently authored non-operation family summary; official documentation reviewed with no unextracted API operation.",
+  "family": "dashboard-widgets",
+  "disposition": "overview",
+  "notes": [
+    "Reviewed Dashboard widgets overview (v2); non-operation reference material."
+  ]
+}

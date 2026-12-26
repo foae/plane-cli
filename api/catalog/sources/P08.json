@@ -1239,5 +1239,279 @@
     "evidence_status": "verified",
     "url": "https://developers.plane.so/api-reference/idp-group-sync/delete-workspace-mapping.md",
     "provenance_id": "p08-membership-v1.idp-group-sync.delete-workspace-mapping"
+  },
+  {
+    "id": "v2:audience-activities:get-audience-activity",
+    "version": "v2",
+    "family": "audience-activities",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/audience-activities/get-audience-activity.md",
+    "provenance_id": "sync-v210-v2.audience-activities.get-audience-activity",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.audience-activities.get-audience-activity"
+    ]
+  },
+  {
+    "id": "v2:audience-activities:list-audience-activities",
+    "version": "v2",
+    "family": "audience-activities",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/audience-activities/list-audience-activities.md",
+    "provenance_id": "sync-v210-v2.audience-activities.list-audience-activities",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.audience-activities.list-audience-activities"
+    ]
+  },
+  {
+    "id": "v2:audience-activities:overview",
+    "version": "v2",
+    "family": "audience-activities",
+    "packet": "P08",
+    "disposition": "overview",
+    "evidence_status": "reviewed",
+    "url": "https://developers.plane.so/api-reference/v2/audience-activities/overview.md",
+    "provenance_id": "sync-v210-v2.audience-activities.overview",
+    "review_resolution": "non-operation"
+  },
+  {
+    "id": "v2:audiences:create-audience",
+    "version": "v2",
+    "family": "audiences",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/audiences/create-audience.md",
+    "provenance_id": "sync-v210-v2.audiences.create-audience",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.audiences.create-audience"
+    ]
+  },
+  {
+    "id": "v2:audiences:delete-audience",
+    "version": "v2",
+    "family": "audiences",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/audiences/delete-audience.md",
+    "provenance_id": "sync-v210-v2.audiences.delete-audience",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.audiences.delete-audience"
+    ]
+  },
+  {
+    "id": "v2:audiences:get-audience",
+    "version": "v2",
+    "family": "audiences",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/audiences/get-audience.md",
+    "provenance_id": "sync-v210-v2.audiences.get-audience",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.audiences.get-audience"
+    ]
+  },
+  {
+    "id": "v2:audiences:list-audience-effective-users",
+    "version": "v2",
+    "family": "audiences",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/audiences/list-audience-effective-users.md",
+    "provenance_id": "sync-v210-v2.audiences.list-audience-effective-users",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.audiences.list-audience-effective-users"
+    ]
+  },
+  {
+    "id": "v2:audiences:list-audience-work-item-types",
+    "version": "v2",
+    "family": "audiences",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/audiences/list-audience-work-item-types.md",
+    "provenance_id": "sync-v210-v2.audiences.list-audience-work-item-types",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.audiences.list-audience-work-item-types"
+    ]
+  },
+  {
+    "id": "v2:audiences:list-audience-work-items",
+    "version": "v2",
+    "family": "audiences",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/audiences/list-audience-work-items.md",
+    "provenance_id": "sync-v210-v2.audiences.list-audience-work-items",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.audiences.list-audience-work-items"
+    ]
+  },
+  {
+    "id": "v2:audiences:list-audiences",
+    "version": "v2",
+    "family": "audiences",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/audiences/list-audiences.md",
+    "provenance_id": "sync-v210-v2.audiences.list-audiences",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.audiences.list-audiences"
+    ]
+  },
+  {
+    "id": "v2:audiences:overview",
+    "version": "v2",
+    "family": "audiences",
+    "packet": "P08",
+    "disposition": "overview",
+    "evidence_status": "reviewed",
+    "url": "https://developers.plane.so/api-reference/v2/audiences/overview.md",
+    "provenance_id": "sync-v210-v2.audiences.overview",
+    "review_resolution": "non-operation"
+  },
+  {
+    "id": "v2:audiences:update-audience",
+    "version": "v2",
+    "family": "audiences",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/audiences/update-audience.md",
+    "provenance_id": "sync-v210-v2.audiences.update-audience",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.audiences.update-audience"
+    ]
+  },
+  {
+    "id": "v2:members:update-workspace-member",
+    "version": "v2",
+    "family": "members",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/members/update-workspace-member.md",
+    "provenance_id": "sync-v210-v2.members.update-workspace-member",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.members.update-workspace-member"
+    ]
+  },
+  {
+    "id": "v2:notifications:mark-all-notifications-read",
+    "version": "v2",
+    "family": "notifications",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/notifications/mark-all-notifications-read.md",
+    "provenance_id": "sync-v210-v2.notifications.mark-all-notifications-read",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.notifications.mark-all-notifications-read"
+    ]
+  },
+  {
+    "id": "v2:notifications:mark-notification-read",
+    "version": "v2",
+    "family": "notifications",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/notifications/mark-notification-read.md",
+    "provenance_id": "sync-v210-v2.notifications.mark-notification-read",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.notifications.mark-notification-read"
+    ]
+  },
+  {
+    "id": "v2:notifications:mark-notification-unread",
+    "version": "v2",
+    "family": "notifications",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/notifications/mark-notification-unread.md",
+    "provenance_id": "sync-v210-v2.notifications.mark-notification-unread",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.notifications.mark-notification-unread"
+    ]
+  },
+  {
+    "id": "v2:permission-schemes:create-permission-scheme",
+    "version": "v2",
+    "family": "permission-schemes",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/permission-schemes/create-permission-scheme.md",
+    "provenance_id": "sync-v210-v2.permission-schemes.create-permission-scheme",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.permission-schemes.create-permission-scheme"
+    ]
+  },
+  {
+    "id": "v2:permission-schemes:update-permission-scheme",
+    "version": "v2",
+    "family": "permission-schemes",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/permission-schemes/update-permission-scheme.md",
+    "provenance_id": "sync-v210-v2.permission-schemes.update-permission-scheme",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.permission-schemes.update-permission-scheme"
+    ]
+  },
+  {
+    "id": "v2:roles:create-role",
+    "version": "v2",
+    "family": "roles",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/roles/create-role.md",
+    "provenance_id": "sync-v210-v2.roles.create-role",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.roles.create-role"
+    ]
+  },
+  {
+    "id": "v2:roles:update-role",
+    "version": "v2",
+    "family": "roles",
+    "packet": "P08",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/roles/update-role.md",
+    "provenance_id": "sync-v210-v2.roles.update-role",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.roles.update-role"
+    ]
   }
 ]

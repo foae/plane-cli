@@ -1372,5 +1372,153 @@
     "url": "https://developers.plane.so/api-reference/v2/migrating-from-v1.md",
     "provenance_id": "v2-migrating-from-v1",
     "review_resolution": "upstream-contract-gap"
+  },
+  {
+    "id": "v2:agent-run-activities:create-agent-run-activity",
+    "version": "v2",
+    "family": "agent-run-activities",
+    "packet": "P09",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/agent-run-activities/create-agent-run-activity.md",
+    "provenance_id": "sync-v210-v2.agent-run-activities.create-agent-run-activity",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.agent-run-activities.create-agent-run-activity"
+    ]
+  },
+  {
+    "id": "v2:agent-run-activities:get-agent-run-activity",
+    "version": "v2",
+    "family": "agent-run-activities",
+    "packet": "P09",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/agent-run-activities/get-agent-run-activity.md",
+    "provenance_id": "sync-v210-v2.agent-run-activities.get-agent-run-activity",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.agent-run-activities.get-agent-run-activity"
+    ]
+  },
+  {
+    "id": "v2:agent-run-activities:list-agent-run-activities",
+    "version": "v2",
+    "family": "agent-run-activities",
+    "packet": "P09",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/agent-run-activities/list-agent-run-activities.md",
+    "provenance_id": "sync-v210-v2.agent-run-activities.list-agent-run-activities",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.agent-run-activities.list-agent-run-activities"
+    ]
+  },
+  {
+    "id": "v2:agent-run-activities:list-workspace-agent-run-activities",
+    "version": "v2",
+    "family": "agent-run-activities",
+    "packet": "P09",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/agent-run-activities/list-workspace-agent-run-activities.md",
+    "provenance_id": "sync-v210-v2.agent-run-activities.list-workspace-agent-run-activities",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.agent-run-activities.list-workspace-agent-run-activities"
+    ]
+  },
+  {
+    "id": "v2:agent-run-activities:overview",
+    "version": "v2",
+    "family": "agent-run-activities",
+    "packet": "P09",
+    "disposition": "overview",
+    "evidence_status": "reviewed",
+    "url": "https://developers.plane.so/api-reference/v2/agent-run-activities/overview.md",
+    "provenance_id": "sync-v210-v2.agent-run-activities.overview",
+    "review_resolution": "non-operation"
+  },
+  {
+    "id": "v2:agent-runs:create-agent-run",
+    "version": "v2",
+    "family": "agent-runs",
+    "packet": "P09",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/agent-runs/create-agent-run.md",
+    "provenance_id": "sync-v210-v2.agent-runs.create-agent-run",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.agent-runs.create-agent-run"
+    ]
+  },
+  {
+    "id": "v2:agent-runs:get-agent-run",
+    "version": "v2",
+    "family": "agent-runs",
+    "packet": "P09",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/agent-runs/get-agent-run.md",
+    "provenance_id": "sync-v210-v2.agent-runs.get-agent-run",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.agent-runs.get-agent-run"
+    ]
+  },
+  {
+    "id": "v2:agent-runs:list-agent-runs",
+    "version": "v2",
+    "family": "agent-runs",
+    "packet": "P09",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/agent-runs/list-agent-runs.md",
+    "provenance_id": "sync-v210-v2.agent-runs.list-agent-runs",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.agent-runs.list-agent-runs"
+    ]
+  },
+  {
+    "id": "v2:agent-runs:overview",
+    "version": "v2",
+    "family": "agent-runs",
+    "packet": "P09",
+    "disposition": "overview",
+    "evidence_status": "reviewed",
+    "url": "https://developers.plane.so/api-reference/v2/agent-runs/overview.md",
+    "provenance_id": "sync-v210-v2.agent-runs.overview",
+    "review_resolution": "non-operation"
+  },
+  {
+    "id": "v2:agent-runs:stop-agent-run",
+    "version": "v2",
+    "family": "agent-runs",
+    "packet": "P09",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/agent-runs/stop-agent-run.md",
+    "provenance_id": "sync-v210-v2.agent-runs.stop-agent-run",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.agent-runs.stop-agent-run"
+    ]
+  },
+  {
+    "id": "v2:agent-runs:update-agent-run",
+    "version": "v2",
+    "family": "agent-runs",
+    "packet": "P09",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/agent-runs/update-agent-run.md",
+    "provenance_id": "sync-v210-v2.agent-runs.update-agent-run",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.agent-runs.update-agent-run"
+    ]
   }
 ]

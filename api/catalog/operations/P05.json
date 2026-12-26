@@ -8709,5 +8709,578 @@
         429
       ]
     }
+  },
+  {
+    "id": "v2.work-item-types.get-work-item-type-audiences",
+    "packet": "P05",
+    "version": "v2",
+    "command_path": [
+      "work-item-type",
+      "audiences",
+      "get"
+    ],
+    "action": "get",
+    "scope": "project",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/projects/{project_id}/work-item-types/{pk}/audiences/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "project_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "project_id",
+            "pk"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "projects.work_item_types:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/work-item-types/get-work-item-type-audiences.md",
+    "provenance_id": "sync-v210-v2.work-item-types.get-work-item-type-audiences",
+    "verification": {
+      "operation": "api/catalog/operations/P05.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.work-item-types.get-work-item-type-audiences"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.work-item-types.remove-imported-work-item-types",
+    "packet": "P05",
+    "version": "v2",
+    "command_path": [
+      "work-item-type",
+      "remove-imported"
+    ],
+    "action": "delete",
+    "scope": "project",
+    "method": "DELETE",
+    "path": "/api/v2/workspaces/{slug}/projects/{project_id}/work-item-types/import/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "project_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "project_id"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "work_item_types": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "work_item_types"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "projects.work_item_types:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "destructive",
+    "source_url": "https://developers.plane.so/api-reference/v2/work-item-types/remove-imported-work-item-types.md",
+    "provenance_id": "sync-v210-v2.work-item-types.remove-imported-work-item-types",
+    "verification": {
+      "operation": "api/catalog/operations/P05.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.work-item-types.remove-imported-work-item-types"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        409,
+        413,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.work-item-types.update-work-item-type-audiences",
+    "packet": "P05",
+    "version": "v2",
+    "command_path": [
+      "work-item-type",
+      "audiences",
+      "update"
+    ],
+    "action": "update",
+    "scope": "project",
+    "method": "PATCH",
+    "path": "/api/v2/workspaces/{slug}/projects/{project_id}/work-item-types/{pk}/audiences/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "project_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "project_id",
+            "pk"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "add": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "remove": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "projects.work_item_types:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "write",
+    "source_url": "https://developers.plane.so/api-reference/v2/work-item-types/update-work-item-type-audiences.md",
+    "provenance_id": "sync-v210-v2.work-item-types.update-work-item-type-audiences",
+    "verification": {
+      "operation": "api/catalog/operations/P05.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.work-item-types.update-work-item-type-audiences"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        409,
+        413,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.workspace-work-item-types.get-workspace-work-item-type-audiences",
+    "packet": "P05",
+    "version": "v2",
+    "command_path": [
+      "workspace-work-item-type",
+      "audiences",
+      "get"
+    ],
+    "action": "get",
+    "scope": "workspace",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/work-item-types/{pk}/audiences/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "pk"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.work_item_types:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/workspace-work-item-types/get-workspace-work-item-type-audiences.md",
+    "provenance_id": "sync-v210-v2.workspace-work-item-types.get-workspace-work-item-type-audiences",
+    "verification": {
+      "operation": "api/catalog/operations/P05.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.workspace-work-item-types.get-workspace-work-item-type-audiences"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.workspace-work-item-types.update-workspace-work-item-type-audiences",
+    "packet": "P05",
+    "version": "v2",
+    "command_path": [
+      "workspace-work-item-type",
+      "audiences",
+      "update"
+    ],
+    "action": "update",
+    "scope": "workspace",
+    "method": "PATCH",
+    "path": "/api/v2/workspaces/{slug}/work-item-types/{pk}/audiences/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "pk"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "add": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "remove": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.work_item_types:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "write",
+    "source_url": "https://developers.plane.so/api-reference/v2/workspace-work-item-types/update-workspace-work-item-type-audiences.md",
+    "provenance_id": "sync-v210-v2.workspace-work-item-types.update-workspace-work-item-type-audiences",
+    "verification": {
+      "operation": "api/catalog/operations/P05.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.workspace-work-item-types.update-workspace-work-item-type-audiences"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        413,
+        429
+      ]
+    }
   }
 ]

@@ -1,0 +1,10 @@
+{
+  "source_id": "v2:work-item-relation-definitions:overview",
+  "source_url": "https://developers.plane.so/api-reference/v2/work-item-relation-definitions/overview.md",
+  "review": "Independently authored non-operation family summary; official documentation reviewed with no unextracted API operation.",
+  "family": "work-item-relation-definitions",
+  "disposition": "overview",
+  "notes": [
+    "Reviewed Work item relation definitions overview (v2); non-operation reference material."
+  ]
+}

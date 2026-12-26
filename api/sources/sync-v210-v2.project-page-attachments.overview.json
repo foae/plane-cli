@@ -1,0 +1,10 @@
+{
+  "source_id": "v2:project-page-attachments:overview",
+  "source_url": "https://developers.plane.so/api-reference/v2/project-page-attachments/overview.md",
+  "review": "Independently authored non-operation family summary; official documentation reviewed with no unextracted API operation.",
+  "family": "project-page-attachments",
+  "disposition": "overview",
+  "notes": [
+    "Reviewed Project page attachments overview (v2); non-operation reference material."
+  ]
+}

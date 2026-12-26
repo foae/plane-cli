@@ -40,10 +40,15 @@ No handler catalog, graph repair or automatic association emulation is provided.
 New automation metadata does not prove execution. Activity reads are not a run
 submission/status API.
 
-## Unavailable supplemental v1 operations
+## Agent runs (v2) and unavailable supplemental v1 operations
 
-Public migration fragments do not supply complete callable contracts for:
-AI agents/runs/activities; integration credentials/connections/import jobs;
+V2 `agent-run` (`list`, `get`, `create`, `update`, `stop --yes`) and
+`agent-run activity` (`list`, `list-workspace`, `get`, `create`) are
+workspace-scoped; inspect `plane-cli commands agent-run` and leaf schemas before
+writing. Stopping a run requires `--yes`.
+
+Public v1 migration fragments do not supply complete callable contracts for:
+v1 AI agents/runs/activities; integration credentials/connections/import jobs;
 workflow approvals/state transfers. All remain evidence-blocked/unimplemented.
 Do not derive a method, payload, full route or polling command from fragments,
 UI routes, scope names or run IDs. Existing documented legacy families in the

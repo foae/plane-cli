@@ -1,0 +1,100 @@
+{
+  "source_id": "v2:agent-run-activities:list-agent-run-activities",
+  "source_url": "https://developers.plane.so/api-reference/v2/agent-run-activities/list-agent-run-activities.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.agent-run-activities.list-agent-run-activities",
+  "method": "GET",
+  "path": "/api/v2/workspaces/{slug}/runs/{run_id}/activities/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug",
+          "run_id"
+        ],
+        "additionalProperties": false
+      },
+      "query": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "type__in": {
+            "type": "string"
+          },
+          "signal": {
+            "type": "string"
+          },
+          "actor_id": {
+            "type": "string"
+          },
+          "comment_id": {
+            "type": "string"
+          },
+          "ephemeral": {
+            "type": "boolean"
+          },
+          "created_at__gte": {
+            "type": "string"
+          },
+          "agent_run_id": {
+            "type": "string"
+          },
+          "order_by": {
+            "type": "string"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "paginate": {
+            "type": "string"
+          },
+          "count": {
+            "type": "boolean"
+          },
+          "cursor": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    200
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    406,
+    429
+  ],
+  "pagination": "v2",
+  "notes": [
+    "Reviewed official v2 documentation for List agent run activities on 2026-12-26."
+  ]
+}

@@ -16,8 +16,12 @@ func adminPermissionsHandlers() map[string]handler {
 	}{
 		{"role-list", "GET"},
 		{"role-get", "GET"},
+		{"role-create", "POST"},
+		{"role-update", "PATCH"},
 		{"permission-scheme-list", "GET"},
 		{"permission-scheme-get", "GET"},
+		{"permission-scheme-create", "POST"},
+		{"permission-scheme-update", "PATCH"},
 		{"permission-workspace-effective", "GET"},
 		{"permission-project-effective", "GET"},
 		{"permission-check", "GET"},
@@ -37,9 +41,9 @@ func adminPermissionsHandlers() map[string]handler {
 			flags := input["flags"].(map[string]any)
 			segments := []string{"api", flags["api-version"].(string), "workspaces", flags["workspace"].(string)}
 			switch operation.name {
-			case "role-list", "role-get":
+			case "role-list", "role-get", "role-create", "role-update":
 				segments = append(segments, "roles")
-			case "permission-scheme-list", "permission-scheme-get":
+			case "permission-scheme-list", "permission-scheme-get", "permission-scheme-create", "permission-scheme-update":
 				segments = append(segments, "permission-schemes")
 			case "permission-workspace-effective":
 				segments = append(segments, "permissions", "me")

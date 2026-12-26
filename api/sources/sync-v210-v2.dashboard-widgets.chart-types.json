@@ -1,0 +1,10 @@
+{
+  "source_id": "v2:dashboard-widgets:chart-types",
+  "source_url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/chart-types.md",
+  "review": "Independently authored non-operation family summary; official documentation reviewed with no unextracted API operation.",
+  "family": "dashboard-widgets",
+  "disposition": "general-guide",
+  "notes": [
+    "Reviewed Dashboard chart types (v2); non-operation reference material."
+  ]
+}

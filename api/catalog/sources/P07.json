@@ -2535,5 +2535,234 @@
     "evidence_status": "verified",
     "url": "https://developers.plane.so/api-reference/teamspace/remove-projects-from-teamspace.md",
     "provenance_id": "p07-portfolio-v1.teamspace.remove-projects-from-teamspace"
+  },
+  {
+    "id": "v2:dashboard-widgets:chart-types",
+    "version": "v2",
+    "family": "dashboard-widgets",
+    "packet": "P07",
+    "disposition": "general-guide",
+    "evidence_status": "reviewed",
+    "url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/chart-types.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.chart-types",
+    "review_resolution": "non-operation"
+  },
+  {
+    "id": "v2:dashboard-widgets:create-dashboard-widget",
+    "version": "v2",
+    "family": "dashboard-widgets",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/create-dashboard-widget.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.create-dashboard-widget",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboard-widgets.create-dashboard-widget"
+    ]
+  },
+  {
+    "id": "v2:dashboard-widgets:delete-dashboard-widget",
+    "version": "v2",
+    "family": "dashboard-widgets",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/delete-dashboard-widget.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.delete-dashboard-widget",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboard-widgets.delete-dashboard-widget"
+    ]
+  },
+  {
+    "id": "v2:dashboard-widgets:get-dashboard-widget-chart",
+    "version": "v2",
+    "family": "dashboard-widgets",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/get-dashboard-widget-chart.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.get-dashboard-widget-chart",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboard-widgets.get-dashboard-widget-chart"
+    ]
+  },
+  {
+    "id": "v2:dashboard-widgets:get-dashboard-widget-charts",
+    "version": "v2",
+    "family": "dashboard-widgets",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/get-dashboard-widget-charts.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.get-dashboard-widget-charts",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboard-widgets.get-dashboard-widget-charts"
+    ]
+  },
+  {
+    "id": "v2:dashboard-widgets:get-dashboard-widget",
+    "version": "v2",
+    "family": "dashboard-widgets",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/get-dashboard-widget.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.get-dashboard-widget",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboard-widgets.get-dashboard-widget"
+    ]
+  },
+  {
+    "id": "v2:dashboard-widgets:list-dashboard-widgets",
+    "version": "v2",
+    "family": "dashboard-widgets",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/list-dashboard-widgets.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.list-dashboard-widgets",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboard-widgets.list-dashboard-widgets"
+    ]
+  },
+  {
+    "id": "v2:dashboard-widgets:overview",
+    "version": "v2",
+    "family": "dashboard-widgets",
+    "packet": "P07",
+    "disposition": "overview",
+    "evidence_status": "reviewed",
+    "url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/overview.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.overview",
+    "review_resolution": "non-operation"
+  },
+  {
+    "id": "v2:dashboard-widgets:update-dashboard-widget",
+    "version": "v2",
+    "family": "dashboard-widgets",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/update-dashboard-widget.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.update-dashboard-widget",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboard-widgets.update-dashboard-widget"
+    ]
+  },
+  {
+    "id": "v2:dashboards:copy-dashboard",
+    "version": "v2",
+    "family": "dashboards",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboards/copy-dashboard.md",
+    "provenance_id": "sync-v210-v2.dashboards.copy-dashboard",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboards.copy-dashboard"
+    ]
+  },
+  {
+    "id": "v2:dashboards:create-dashboard",
+    "version": "v2",
+    "family": "dashboards",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboards/create-dashboard.md",
+    "provenance_id": "sync-v210-v2.dashboards.create-dashboard",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboards.create-dashboard"
+    ]
+  },
+  {
+    "id": "v2:dashboards:delete-dashboard",
+    "version": "v2",
+    "family": "dashboards",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboards/delete-dashboard.md",
+    "provenance_id": "sync-v210-v2.dashboards.delete-dashboard",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboards.delete-dashboard"
+    ]
+  },
+  {
+    "id": "v2:dashboards:get-dashboard",
+    "version": "v2",
+    "family": "dashboards",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboards/get-dashboard.md",
+    "provenance_id": "sync-v210-v2.dashboards.get-dashboard",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboards.get-dashboard"
+    ]
+  },
+  {
+    "id": "v2:dashboards:list-dashboards",
+    "version": "v2",
+    "family": "dashboards",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboards/list-dashboards.md",
+    "provenance_id": "sync-v210-v2.dashboards.list-dashboards",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboards.list-dashboards"
+    ]
+  },
+  {
+    "id": "v2:dashboards:list-widget-types",
+    "version": "v2",
+    "family": "dashboards",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboards/list-widget-types.md",
+    "provenance_id": "sync-v210-v2.dashboards.list-widget-types",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboards.list-widget-types"
+    ]
+  },
+  {
+    "id": "v2:dashboards:overview",
+    "version": "v2",
+    "family": "dashboards",
+    "packet": "P07",
+    "disposition": "overview",
+    "evidence_status": "reviewed",
+    "url": "https://developers.plane.so/api-reference/v2/dashboards/overview.md",
+    "provenance_id": "sync-v210-v2.dashboards.overview",
+    "review_resolution": "non-operation"
+  },
+  {
+    "id": "v2:dashboards:update-dashboard",
+    "version": "v2",
+    "family": "dashboards",
+    "packet": "P07",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/dashboards/update-dashboard.md",
+    "provenance_id": "sync-v210-v2.dashboards.update-dashboard",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.dashboards.update-dashboard"
+    ]
   }
 ]

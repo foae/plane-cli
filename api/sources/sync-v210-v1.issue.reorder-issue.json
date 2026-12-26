@@ -1,0 +1,74 @@
+{
+  "source_id": "v1:issue:reorder-issue",
+  "source_url": "https://developers.plane.so/api-reference/issue/reorder-issue.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v1.issue.reorder-issue",
+  "method": "POST",
+  "path": "/api/v1/workspaces/{workspace_slug}/projects/{project_id}/work-items/{resource_id}/reorder/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "workspace_slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resource_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "project_id",
+          "resource_id"
+        ],
+        "additionalProperties": false
+      },
+      "body": {
+        "type": "object",
+        "properties": {
+          "prev_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    200
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    403,
+    404,
+    409,
+    429
+  ],
+  "pagination": "none",
+  "notes": [
+    "Reviewed official v1 documentation for Reorder a work item on 2026-12-26."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "source_id": "v2:work-item-relation-definitions:list-work-item-relation-definitions",
+  "source_url": "https://developers.plane.so/api-reference/v2/work-item-relation-definitions/list-work-item-relation-definitions.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.work-item-relation-definitions.list-work-item-relation-definitions",
+  "method": "GET",
+  "path": "/api/v2/workspaces/{slug}/work-item-relation-definitions/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      },
+      "query": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    200
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    403,
+    404,
+    406,
+    429
+  ],
+  "pagination": "v2",
+  "notes": [
+    "Reviewed official v2 documentation for List work item relation definitions on 2026-12-26."
+  ]
+}

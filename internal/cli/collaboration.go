@@ -137,6 +137,16 @@ func collaborationHandlers() map[string]handler {
 			segments := []string{"api", flags["api-version"].(string), "workspaces", flags["workspace"].(string), "projects", flags["project"].(string), "work-items", flags["work-item"].(string), "worklogs"}
 			return apiRequest(cmd, "GET", segments, query(input), nil, false)
 		},
+		"work-item-worklog-list-project": func(cmd *cobra.Command, _ []string, input map[string]any) error {
+			flags := input["flags"].(map[string]any)
+			segments := []string{"api", "v2", "workspaces", flags["workspace"].(string), "projects", flags["project"].(string), "worklogs"}
+			return apiRequest(cmd, "GET", segments, query(input), nil, false)
+		},
+		"work-item-worklog-list-workspace": func(cmd *cobra.Command, _ []string, input map[string]any) error {
+			flags := input["flags"].(map[string]any)
+			segments := []string{"api", "v2", "workspaces", flags["workspace"].(string), "worklogs"}
+			return apiRequest(cmd, "GET", segments, query(input), nil, false)
+		},
 		"work-item-worklog-summary": func(cmd *cobra.Command, _ []string, input map[string]any) error {
 			flags := input["flags"].(map[string]any)
 			var segments []string

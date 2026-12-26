@@ -1772,7 +1772,7 @@
     },
     "review_status": "planner-approved-mock-verified",
     "notes": [
-      "Archives descendant tree asynchronously; clears everyone’s favorites and unpublishes pages; no delete. Locked pages can be archived; archived call is idempotent."
+      "Archives descendant tree asynchronously; clears everyone\u2019s favorites and unpublishes pages; no delete. Locked pages can be archived; archived call is idempotent."
     ],
     "error_contract": {
       "schema": {
@@ -2206,7 +2206,7 @@
     },
     "review_status": "planner-approved-mock-verified",
     "notes": [
-      "Archives descendant tree asynchronously; clears everyone’s favorites and unpublishes pages; no delete. Locked pages can be archived; archived call is idempotent."
+      "Archives descendant tree asynchronously; clears everyone\u2019s favorites and unpublishes pages; no delete. Locked pages can be archived; archived call is idempotent."
     ],
     "error_contract": {
       "schema": {
@@ -10105,6 +10105,745 @@
         403,
         404,
         406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.project-page-attachments.create-project-page-attachment",
+    "packet": "P06",
+    "version": "v2",
+    "command_path": [
+      "project-page-attachment",
+      "create-upload"
+    ],
+    "action": "create",
+    "scope": "project",
+    "method": "POST",
+    "path": "/api/v2/workspaces/{slug}/projects/{project_id}/pages/{page_id}/attachments/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "project_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "page_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "project_id",
+            "page_id"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "size": {
+              "type": "integer"
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "size"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "projects.pages:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "write",
+    "source_url": "https://developers.plane.so/api-reference/v2/project-page-attachments/create-project-page-attachment.md",
+    "provenance_id": "sync-v210-v2.project-page-attachments.create-project-page-attachment",
+    "verification": {
+      "operation": "api/catalog/operations/P06.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.project-page-attachments.create-project-page-attachment"
+    ],
+    "sensitivity": {
+      "review": "Presigned storage upload target and form fields are intentional one-time secrets returned by upload initiation.",
+      "input": [],
+      "output": [
+        "/upload_data/url",
+        "/upload_data/fields"
+      ],
+      "ordinary_read_redaction": [
+        "/upload_data/url",
+        "/upload_data/fields"
+      ],
+      "intentional_secret_delivery": true,
+      "signed_target_paths": [
+        "/upload_data/url"
+      ],
+      "signed_form_paths": [
+        "/upload_data/fields"
+      ],
+      "extension_fields": "Preserve native upload envelope without logging signed storage credentials."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        409,
+        413,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.project-page-attachments.delete-project-page-attachment",
+    "packet": "P06",
+    "version": "v2",
+    "command_path": [
+      "project-page-attachment",
+      "delete"
+    ],
+    "action": "delete",
+    "scope": "project",
+    "method": "DELETE",
+    "path": "/api/v2/workspaces/{slug}/projects/{project_id}/pages/{page_id}/attachments/{pk}/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "project_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "page_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "project_id",
+            "page_id",
+            "pk"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 204,
+        "content_type": "",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "projects.pages:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "destructive",
+    "source_url": "https://developers.plane.so/api-reference/v2/project-page-attachments/delete-project-page-attachment.md",
+    "provenance_id": "sync-v210-v2.project-page-attachments.delete-project-page-attachment",
+    "verification": {
+      "operation": "api/catalog/operations/P06.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.project-page-attachments.delete-project-page-attachment"
+    ],
+    "sensitivity": {
+      "review": "Project page attachment reads redact any unexpected signed upload target/form fields; downloads follow isolated storage transfer.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [
+        "/upload_data/url",
+        "/upload_data/fields"
+      ],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native attachment fields without forwarding API credentials to storage."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        409,
+        413,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.project-page-attachments.download-project-page-attachment",
+    "packet": "P06",
+    "version": "v2",
+    "command_path": [
+      "project-page-attachment",
+      "download"
+    ],
+    "action": "download",
+    "scope": "project",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/projects/{project_id}/pages/{page_id}/attachments/{pk}/download/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "project_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "page_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "project_id",
+            "page_id",
+            "pk"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 302,
+        "content_type": "text/plain",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "projects.pages:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/project-page-attachments/download-project-page-attachment.md",
+    "provenance_id": "sync-v210-v2.project-page-attachments.download-project-page-attachment",
+    "verification": {
+      "operation": "api/catalog/operations/P06.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.project-page-attachments.download-project-page-attachment"
+    ],
+    "sensitivity": {
+      "review": "Project page attachment reads redact any unexpected signed upload target/form fields; downloads follow isolated storage transfer.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [
+        "/upload_data/url",
+        "/upload_data/fields"
+      ],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native attachment fields without forwarding API credentials to storage."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.project-page-attachments.get-project-page-attachment",
+    "packet": "P06",
+    "version": "v2",
+    "command_path": [
+      "project-page-attachment",
+      "get"
+    ],
+    "action": "get",
+    "scope": "project",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/projects/{project_id}/pages/{page_id}/attachments/{pk}/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "project_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "page_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "project_id",
+            "page_id",
+            "pk"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "projects.pages:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/project-page-attachments/get-project-page-attachment.md",
+    "provenance_id": "sync-v210-v2.project-page-attachments.get-project-page-attachment",
+    "verification": {
+      "operation": "api/catalog/operations/P06.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.project-page-attachments.get-project-page-attachment"
+    ],
+    "sensitivity": {
+      "review": "Project page attachment reads redact any unexpected signed upload target/form fields; downloads follow isolated storage transfer.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [
+        "/upload_data/url",
+        "/upload_data/fields"
+      ],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native attachment fields without forwarding API credentials to storage."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.project-page-attachments.list-project-page-attachments",
+    "packet": "P06",
+    "version": "v2",
+    "command_path": [
+      "project-page-attachment",
+      "list"
+    ],
+    "action": "list",
+    "scope": "project",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/projects/{project_id}/pages/{page_id}/attachments/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "project_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "page_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "project_id",
+            "page_id"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "is_uploaded": {
+              "type": "boolean"
+            },
+            "order_by": {
+              "type": "string"
+            },
+            "per_page": {
+              "type": "integer"
+            },
+            "offset": {
+              "type": "integer"
+            },
+            "paginate": {
+              "type": "string"
+            },
+            "count": {
+              "type": "boolean"
+            },
+            "cursor": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "v2",
+    "scopes": [
+      "projects.pages:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/project-page-attachments/list-project-page-attachments.md",
+    "provenance_id": "sync-v210-v2.project-page-attachments.list-project-page-attachments",
+    "verification": {
+      "operation": "api/catalog/operations/P06.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.project-page-attachments.list-project-page-attachments"
+    ],
+    "sensitivity": {
+      "review": "Project page attachment reads redact any unexpected signed upload target/form fields; downloads follow isolated storage transfer.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [
+        "/upload_data/url",
+        "/upload_data/fields"
+      ],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native attachment fields without forwarding API credentials to storage."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.project-page-attachments.update-project-page-attachment",
+    "packet": "P06",
+    "version": "v2",
+    "command_path": [
+      "project-page-attachment",
+      "confirm-upload"
+    ],
+    "action": "update",
+    "scope": "project",
+    "method": "PATCH",
+    "path": "/api/v2/workspaces/{slug}/projects/{project_id}/pages/{page_id}/attachments/{pk}/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "project_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "page_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "project_id",
+            "page_id",
+            "pk"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "is_uploaded": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "projects.pages:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "write",
+    "source_url": "https://developers.plane.so/api-reference/v2/project-page-attachments/update-project-page-attachment.md",
+    "provenance_id": "sync-v210-v2.project-page-attachments.update-project-page-attachment",
+    "verification": {
+      "operation": "api/catalog/operations/P06.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.project-page-attachments.update-project-page-attachment"
+    ],
+    "sensitivity": {
+      "review": "Project page attachment reads redact any unexpected signed upload target/form fields; downloads follow isolated storage transfer.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [
+        "/upload_data/url",
+        "/upload_data/fields"
+      ],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native attachment fields without forwarding API credentials to storage."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        409,
+        413,
         429
       ]
     }

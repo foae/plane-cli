@@ -123,5 +123,26 @@ func workItemHandlers() map[string]handler {
 			}
 			return apiRequest(cmd, http.MethodPost, append(workspacePath(input), "advanced-search"), nil, body, false)
 		},
+		"work-item-reorder": func(cmd *cobra.Command, _ []string, input map[string]any) error {
+			body, err := resourceBody(cmd, input)
+			if err != nil {
+				return err
+			}
+			return apiRequest(cmd, http.MethodPost, append(projectPath(input), id(input), "reorder"), query(input), body, false)
+		},
+		"work-item-audiences-get": func(cmd *cobra.Command, _ []string, input map[string]any) error {
+			return apiRequest(cmd, http.MethodGet, append(projectPath(input), id(input), "audiences"), query(input), nil, false)
+		},
+		"work-item-audiences-update": func(cmd *cobra.Command, _ []string, input map[string]any) error {
+			body, err := resourceBody(cmd, input)
+			if err != nil {
+				return err
+			}
+			destructive, err := validateAudiencePatch(cmd, input)
+			if err != nil {
+				return err
+			}
+			return apiRequest(cmd, http.MethodPatch, append(projectPath(input), id(input), "audiences"), query(input), body, destructive)
+		},
 	}
 }

@@ -1,0 +1,88 @@
+{
+  "source_id": "v2:audiences:create-audience",
+  "source_url": "https://developers.plane.so/api-reference/v2/audiences/create-audience.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.audiences.create-audience",
+  "method": "POST",
+  "path": "/api/v2/workspaces/{slug}/audiences/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      },
+      "body": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "logo_props": {
+            "type": "object"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "workspace_role_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "project_role_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "member_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path",
+      "body"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    201
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    406,
+    409,
+    413,
+    429
+  ],
+  "pagination": "none",
+  "notes": [
+    "Reviewed official v2 documentation for Create an audience on 2026-12-26."
+  ]
+}

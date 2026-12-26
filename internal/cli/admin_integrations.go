@@ -12,7 +12,7 @@ func adminIntegrationHandlers() map[string]handler {
 	handlers := make(map[string]handler)
 	families := map[string][]string{
 		"audit-log":    {"list", "get"},
-		"notification": {"list", "get"},
+		"notification": {"list", "get", "mark-all-read", "mark-read", "mark-unread"},
 		"webhook":      {"list", "get", "create", "update", "delete", "regenerate-secret"},
 		"webhook-log":  {"list", "get"},
 		"artifact":     {"get", "create", "update", "publish"},
@@ -28,16 +28,16 @@ func adminIntegrationHandlers() map[string]handler {
 					webhook, _ := flags["webhook"].(string)
 					segments = append(segments, webhook)
 				}
-				if action != "list" && action != "create" {
+				if action != "list" && action != "create" && action != "mark-all-read" {
 					segments = append(segments, id)
 				}
 				method := http.MethodGet
 				switch action {
-				case "create", "publish", "regenerate-secret":
+				case "create", "publish", "regenerate-secret", "mark-all-read", "mark-read":
 					method = http.MethodPost
 				case "update":
 					method = http.MethodPatch
-				case "delete":
+				case "delete", "mark-unread":
 					method = http.MethodDelete
 				}
 				if family == "artifact" && (action == "update" || action == "publish") {
@@ -45,6 +45,9 @@ func adminIntegrationHandlers() map[string]handler {
 				}
 				if action == "regenerate-secret" {
 					segments = append(segments, "regenerate")
+				}
+				if action == "mark-all-read" || action == "mark-read" || action == "mark-unread" {
+					segments = append(segments, "read")
 				}
 				query := url.Values{}
 				if values, ok := input["query"].(map[string]any); ok {
@@ -59,7 +62,11 @@ func adminIntegrationHandlers() map[string]handler {
 				if family == "webhook" && (action == "create" || action == "regenerate-secret") {
 					return apiIntentionalSecretRequest(cmd, method, segments, query, body, []string{"/secret_key"}, "Inspect webhook list/get for the affected webhook. Reads do not return the secret; if delivery failed, an operator must explicitly rotate it with webhook regenerate-secret --yes. No retry or rollback was attempted.")
 				}
-				return apiRequest(cmd, method, segments, query, body, method != http.MethodGet)
+				destructive := method != http.MethodGet
+				if action == "mark-read" || action == "mark-unread" {
+					destructive = false
+				}
+				return apiRequest(cmd, method, segments, query, body, destructive)
 			}
 		}
 	}

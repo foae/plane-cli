@@ -1,0 +1,50 @@
+{
+  "source_id": "v2:notifications:mark-notification-read",
+  "source_url": "https://developers.plane.so/api-reference/v2/notifications/mark-notification-read.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.notifications.mark-notification-read",
+  "method": "POST",
+  "path": "/api/v2/workspaces/{slug}/notifications/{pk}/read/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pk": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug",
+          "pk"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    200
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    403,
+    404,
+    406,
+    429
+  ],
+  "pagination": "none",
+  "notes": [
+    "Reviewed official v2 documentation for Mark a notification as read on 2026-12-26."
+  ]
+}

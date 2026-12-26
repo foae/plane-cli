@@ -1,0 +1,10 @@
+{
+  "source_id": "v2:workspaces:overview",
+  "source_url": "https://developers.plane.so/api-reference/v2/workspaces/overview.md",
+  "review": "Independently authored non-operation family summary; official documentation reviewed with no unextracted API operation.",
+  "family": "workspaces",
+  "disposition": "overview",
+  "notes": [
+    "Reviewed Workspaces overview (v2); non-operation reference material."
+  ]
+}

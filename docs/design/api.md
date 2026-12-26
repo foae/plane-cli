@@ -4,7 +4,7 @@ Approved design. Sources and confidence are recorded in [research](../reference/
 
 ## Source inventory and coverage
 
-[api-index.tsv](../reference/api-index.tsv) snapshots the official documentation index: 987 unique links, 649 v2 and 338 v1. Rows include introductions/overviews; they are **not an operation count**, verified schemas, or implementation status. Load a bounded slice:
+[api-index.tsv](../reference/api-index.tsv) snapshots the official documentation index: 1069 unique links, 730 v2 and 339 v1. Rows include introductions/overviews; they are **not an operation count**, verified schemas, or implementation status. Load a bounded slice:
 
 ```sh
 awk -F '	' 'NR == 1 || ($1 == "v2" && $2 == "work-items")' docs/reference/api-index.tsv

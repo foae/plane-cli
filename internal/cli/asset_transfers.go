@@ -55,12 +55,12 @@ func openAssetSession(cmd *cobra.Command) (assetSession, error) {
 func assetTransferHandlers() map[string]handler {
 	handlers := map[string]handler{}
 	handlers["attachment-upload-file"] = uploadAttachmentFile
-	for _, group := range []string{"attachment", "workspace-page-attachment", "user-asset", "workspace-asset"} {
+	for _, group := range []string{"attachment", "workspace-page-attachment", "project-page-attachment", "user-asset", "workspace-asset"} {
 		handlers[group+"-upload"] = func(cmd *cobra.Command, _ []string, input map[string]any) error {
 			return uploadAsset(cmd, group, input)
 		}
 	}
-	for _, group := range []string{"attachment", "workspace-page-attachment", "workspace-asset"} {
+	for _, group := range []string{"attachment", "workspace-page-attachment", "project-page-attachment", "workspace-asset"} {
 		handlers[group+"-download"] = func(cmd *cobra.Command, _ []string, input map[string]any) error {
 			return downloadAsset(cmd, group, input)
 		}
@@ -80,6 +80,8 @@ func assetTransferPath(group string, flags map[string]any) []string {
 		if version == "v2" {
 			return append(path, "pages", flags["page"].(string), "attachments")
 		}
+	case "project-page-attachment":
+		return append(path, "projects", flags["project"].(string), "pages", flags["page"].(string), "attachments")
 	}
 	return append(path, "assets")
 }
@@ -313,7 +315,7 @@ func downloadAsset(cmd *cobra.Command, group string, input map[string]any) error
 		}
 		target = data.AssetURL
 	}
-	if group == "workspace-page-attachment" {
+	if group == "workspace-page-attachment" || group == "project-page-attachment" {
 		target, err = s.api.DownloadLocation(cmd.Context(), append(path, "download"), s.header, s.token)
 		if err != nil {
 			return apiTransportError(cmd, version, err)

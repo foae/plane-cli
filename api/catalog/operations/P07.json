@@ -27238,5 +27238,1706 @@
         429
       ]
     }
+  },
+  {
+    "id": "v2.dashboard-widgets.create-dashboard-widget",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "widget",
+      "create"
+    ],
+    "action": "create",
+    "scope": "workspace",
+    "method": "POST",
+    "path": "/api/v2/workspaces/{slug}/dashboards/{dashboard_id}/widgets/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dashboard_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "dashboard_id"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "chart_type": {
+              "type": "string"
+            },
+            "chart_model": {
+              "type": "string"
+            },
+            "config": {
+              "type": "object"
+            },
+            "x_axis_property": {
+              "type": "string"
+            },
+            "y_axis_metric": {
+              "type": "string"
+            },
+            "x_axis_date_grouping": {
+              "type": "string"
+            },
+            "group_by": {
+              "type": "string"
+            },
+            "width": {
+              "type": "integer"
+            },
+            "height": {
+              "type": "integer"
+            },
+            "x_axis_coord": {
+              "type": "integer"
+            },
+            "y_axis_coord": {
+              "type": "integer"
+            },
+            "pql_filters": {
+              "type": "object"
+            },
+            "filters": {
+              "type": "object"
+            },
+            "last_used_filter": {
+              "type": "string"
+            },
+            "rich_filters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "name",
+            "chart_type",
+            "chart_model"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 201,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.dashboards.widgets:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "write",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/create-dashboard-widget.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.create-dashboard-widget",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboard-widgets.create-dashboard-widget"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.dashboard-widgets.delete-dashboard-widget",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "widget",
+      "delete"
+    ],
+    "action": "delete",
+    "scope": "workspace",
+    "method": "DELETE",
+    "path": "/api/v2/workspaces/{slug}/dashboards/{dashboard_id}/widgets/{pk}/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dashboard_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "dashboard_id",
+            "pk"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 204,
+        "content_type": "",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.dashboards.widgets:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "destructive",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/delete-dashboard-widget.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.delete-dashboard-widget",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboard-widgets.delete-dashboard-widget"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.dashboard-widgets.get-dashboard-widget-chart",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "widget",
+      "chart"
+    ],
+    "action": "get",
+    "scope": "workspace",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/dashboards/{dashboard_id}/widgets/{pk}/chart/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dashboard_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "dashboard_id",
+            "pk"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "integer"
+            },
+            "column_page": {
+              "type": "integer"
+            },
+            "row_ids": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.dashboards.widgets:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/get-dashboard-widget-chart.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.get-dashboard-widget-chart",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboard-widgets.get-dashboard-widget-chart"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.dashboard-widgets.get-dashboard-widget-charts",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "widget",
+      "charts"
+    ],
+    "action": "list",
+    "scope": "workspace",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/dashboards/{dashboard_id}/widgets/charts/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dashboard_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "dashboard_id"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "widget_ids": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.dashboards.widgets:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/get-dashboard-widget-charts.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.get-dashboard-widget-charts",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboard-widgets.get-dashboard-widget-charts"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429,
+        500
+      ]
+    }
+  },
+  {
+    "id": "v2.dashboard-widgets.get-dashboard-widget",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "widget",
+      "get"
+    ],
+    "action": "get",
+    "scope": "workspace",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/dashboards/{dashboard_id}/widgets/{pk}/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dashboard_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "dashboard_id",
+            "pk"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.dashboards.widgets:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/get-dashboard-widget.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.get-dashboard-widget",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboard-widgets.get-dashboard-widget"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.dashboard-widgets.list-dashboard-widgets",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "widget",
+      "list"
+    ],
+    "action": "list",
+    "scope": "workspace",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/dashboards/{dashboard_id}/widgets/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dashboard_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "dashboard_id"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "chart_type": {
+              "type": "string"
+            },
+            "chart_model": {
+              "type": "string"
+            },
+            "search": {
+              "type": "string"
+            },
+            "order_by": {
+              "type": "string"
+            },
+            "per_page": {
+              "type": "integer"
+            },
+            "offset": {
+              "type": "integer"
+            },
+            "count": {
+              "type": "boolean"
+            },
+            "paginate": {
+              "type": "string"
+            },
+            "cursor": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "v2",
+    "scopes": [
+      "workspaces.dashboards.widgets:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/list-dashboard-widgets.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.list-dashboard-widgets",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboard-widgets.list-dashboard-widgets"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.dashboard-widgets.update-dashboard-widget",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "widget",
+      "update"
+    ],
+    "action": "update",
+    "scope": "workspace",
+    "method": "PATCH",
+    "path": "/api/v2/workspaces/{slug}/dashboards/{dashboard_id}/widgets/{pk}/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dashboard_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "dashboard_id",
+            "pk"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "chart_type": {
+              "type": "string"
+            },
+            "chart_model": {
+              "type": "string"
+            },
+            "config": {
+              "type": "object"
+            },
+            "x_axis_property": {
+              "type": "string"
+            },
+            "y_axis_metric": {
+              "type": "string"
+            },
+            "x_axis_date_grouping": {
+              "type": "string"
+            },
+            "group_by": {
+              "type": "string"
+            },
+            "width": {
+              "type": "integer"
+            },
+            "height": {
+              "type": "integer"
+            },
+            "x_axis_coord": {
+              "type": "integer"
+            },
+            "y_axis_coord": {
+              "type": "integer"
+            },
+            "pql_filters": {
+              "type": "object"
+            },
+            "filters": {
+              "type": "object"
+            },
+            "last_used_filter": {
+              "type": "string"
+            },
+            "rich_filters": {
+              "type": "object"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.dashboards.widgets:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "write",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboard-widgets/update-dashboard-widget.md",
+    "provenance_id": "sync-v210-v2.dashboard-widgets.update-dashboard-widget",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboard-widgets.update-dashboard-widget"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.dashboards.copy-dashboard",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "copy"
+    ],
+    "action": "copy",
+    "scope": "workspace",
+    "method": "POST",
+    "path": "/api/v2/workspaces/{slug}/dashboards/{pk}/copy/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "pk"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "access": {
+              "type": "integer"
+            },
+            "project_ids": {
+              "type": "string"
+            },
+            "pql_filters": {
+              "type": "object"
+            },
+            "filters": {
+              "type": "object"
+            },
+            "logo_props": {
+              "type": "object"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 201,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.dashboards:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "write",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboards/copy-dashboard.md",
+    "provenance_id": "sync-v210-v2.dashboards.copy-dashboard",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboards.copy-dashboard"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.dashboards.create-dashboard",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "create"
+    ],
+    "action": "create",
+    "scope": "workspace",
+    "method": "POST",
+    "path": "/api/v2/workspaces/{slug}/dashboards/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "access": {
+              "type": "integer"
+            },
+            "project_ids": {
+              "type": "string"
+            },
+            "pql_filters": {
+              "type": "object"
+            },
+            "filters": {
+              "type": "object"
+            },
+            "logo_props": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 201,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.dashboards:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "write",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboards/create-dashboard.md",
+    "provenance_id": "sync-v210-v2.dashboards.create-dashboard",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboards.create-dashboard"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.dashboards.delete-dashboard",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "delete"
+    ],
+    "action": "delete",
+    "scope": "workspace",
+    "method": "DELETE",
+    "path": "/api/v2/workspaces/{slug}/dashboards/{pk}/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "pk"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 204,
+        "content_type": "",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.dashboards:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "destructive",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboards/delete-dashboard.md",
+    "provenance_id": "sync-v210-v2.dashboards.delete-dashboard",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboards.delete-dashboard"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.dashboards.get-dashboard",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "get"
+    ],
+    "action": "get",
+    "scope": "workspace",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/dashboards/{pk}/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "pk"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.dashboards:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboards/get-dashboard.md",
+    "provenance_id": "sync-v210-v2.dashboards.get-dashboard",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboards.get-dashboard"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.dashboards.list-dashboards",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "list"
+    ],
+    "action": "list",
+    "scope": "workspace",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/dashboards/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "access": {
+              "type": "integer"
+            },
+            "owned_by_id": {
+              "type": "string"
+            },
+            "is_shared": {
+              "type": "boolean"
+            },
+            "search": {
+              "type": "string"
+            },
+            "order_by": {
+              "type": "string"
+            },
+            "per_page": {
+              "type": "integer"
+            },
+            "offset": {
+              "type": "integer"
+            },
+            "count": {
+              "type": "boolean"
+            },
+            "paginate": {
+              "type": "string"
+            },
+            "cursor": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "v2",
+    "scopes": [
+      "workspaces.dashboards:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboards/list-dashboards.md",
+    "provenance_id": "sync-v210-v2.dashboards.list-dashboards",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboards.list-dashboards"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.dashboards.list-widget-types",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "widget-types"
+    ],
+    "action": "list",
+    "scope": "workspace",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/dashboards/widget-types/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.dashboards:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboards/list-widget-types.md",
+    "provenance_id": "sync-v210-v2.dashboards.list-widget-types",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboards.list-widget-types"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.dashboards.update-dashboard",
+    "packet": "P07",
+    "version": "v2",
+    "command_path": [
+      "dashboard",
+      "update"
+    ],
+    "action": "update",
+    "scope": "workspace",
+    "method": "PATCH",
+    "path": "/api/v2/workspaces/{slug}/dashboards/{pk}/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "pk"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "access": {
+              "type": "integer"
+            },
+            "project_ids": {
+              "type": "string"
+            },
+            "pql_filters": {
+              "type": "object"
+            },
+            "filters": {
+              "type": "object"
+            },
+            "logo_props": {
+              "type": "object"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "content_type": "application/json",
+        "schema": true
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "workspaces.dashboards:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "write",
+    "source_url": "https://developers.plane.so/api-reference/v2/dashboards/update-dashboard.md",
+    "provenance_id": "sync-v210-v2.dashboards.update-dashboard",
+    "verification": {
+      "operation": "api/catalog/operations/P07.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync210Requests/v2.dashboards.update-dashboard"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2026-12-26)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        429
+      ]
+    }
   }
 ]

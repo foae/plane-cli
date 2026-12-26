@@ -1,0 +1,10 @@
+{
+  "source_id": "v2:agent-run-activities:overview",
+  "source_url": "https://developers.plane.so/api-reference/v2/agent-run-activities/overview.md",
+  "review": "Independently authored non-operation family summary; official documentation reviewed with no unextracted API operation.",
+  "family": "agent-run-activities",
+  "disposition": "overview",
+  "notes": [
+    "Reviewed Agent run activities overview (v2); non-operation reference material."
+  ]
+}

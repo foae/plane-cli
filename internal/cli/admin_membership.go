@@ -15,7 +15,7 @@ import (
 func adminMembershipHandlers() map[string]handler {
 	handlers := make(map[string]handler)
 	families := map[string][]string{
-		"member-workspace":             {"list", "remove"},
+		"member-workspace":             {"list", "update", "remove"},
 		"member-project":               {"list", "get", "create", "update", "delete", "role-distribution"},
 		"invitation":                   {"list", "get", "create", "update", "delete", "bulk-create"},
 		"group-sync-config":            {"get", "update"},
@@ -27,7 +27,7 @@ func adminMembershipHandlers() map[string]handler {
 			handlers[family+"-"+action] = func(cmd *cobra.Command, _ []string, input map[string]any) error {
 				flags := input["flags"].(map[string]any)
 				version := flags["api-version"].(string)
-				if (family == "member-workspace" && action == "remove" && version != "v2") ||
+				if (family == "member-workspace" && (action == "remove" || action == "update") && version != "v2") ||
 					(family == "invitation" && ((action == "update" && version != "v1") || (action == "bulk-create" && version != "v2"))) ||
 					(action == "role-distribution" && version != "v2") ||
 					(action == "update-by-key" && version != "v1") {

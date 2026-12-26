@@ -1080,5 +1080,75 @@
     "operation_ids": [
       "v1.issue-types.options.delete-dropdown-options"
     ]
+  },
+  {
+    "id": "v2:work-item-types:get-work-item-type-audiences",
+    "version": "v2",
+    "family": "work-item-types",
+    "packet": "P05",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-types/get-work-item-type-audiences.md",
+    "provenance_id": "sync-v210-v2.work-item-types.get-work-item-type-audiences",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-types.get-work-item-type-audiences"
+    ]
+  },
+  {
+    "id": "v2:work-item-types:remove-imported-work-item-types",
+    "version": "v2",
+    "family": "work-item-types",
+    "packet": "P05",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-types/remove-imported-work-item-types.md",
+    "provenance_id": "sync-v210-v2.work-item-types.remove-imported-work-item-types",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-types.remove-imported-work-item-types"
+    ]
+  },
+  {
+    "id": "v2:work-item-types:update-work-item-type-audiences",
+    "version": "v2",
+    "family": "work-item-types",
+    "packet": "P05",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/work-item-types/update-work-item-type-audiences.md",
+    "provenance_id": "sync-v210-v2.work-item-types.update-work-item-type-audiences",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.work-item-types.update-work-item-type-audiences"
+    ]
+  },
+  {
+    "id": "v2:workspace-work-item-types:get-workspace-work-item-type-audiences",
+    "version": "v2",
+    "family": "workspace-work-item-types",
+    "packet": "P05",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/workspace-work-item-types/get-workspace-work-item-type-audiences.md",
+    "provenance_id": "sync-v210-v2.workspace-work-item-types.get-workspace-work-item-type-audiences",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.workspace-work-item-types.get-workspace-work-item-type-audiences"
+    ]
+  },
+  {
+    "id": "v2:workspace-work-item-types:update-workspace-work-item-type-audiences",
+    "version": "v2",
+    "family": "workspace-work-item-types",
+    "packet": "P05",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/workspace-work-item-types/update-workspace-work-item-type-audiences.md",
+    "provenance_id": "sync-v210-v2.workspace-work-item-types.update-workspace-work-item-type-audiences",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.workspace-work-item-types.update-workspace-work-item-type-audiences"
+    ]
   }
 ]

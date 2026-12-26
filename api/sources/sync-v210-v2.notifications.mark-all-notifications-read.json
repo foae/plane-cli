@@ -1,0 +1,94 @@
+{
+  "source_id": "v2:notifications:mark-all-notifications-read",
+  "source_url": "https://developers.plane.so/api-reference/v2/notifications/mark-all-notifications-read.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.notifications.mark-all-notifications-read",
+  "method": "POST",
+  "path": "/api/v2/workspaces/{slug}/notifications/read/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      },
+      "query": {
+        "type": "object",
+        "properties": {
+          "read": {
+            "type": "boolean"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "snoozed": {
+            "type": "boolean"
+          },
+          "is_mention": {
+            "type": "boolean"
+          },
+          "trigger_type": {
+            "type": "string"
+          },
+          "entity_name": {
+            "type": "string"
+          },
+          "entity_id": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "project_identifier": {
+            "type": "string"
+          },
+          "triggered_by_id": {
+            "type": "string"
+          },
+          "created_at__gte": {
+            "type": "string"
+          },
+          "created_at__lte": {
+            "type": "string"
+          },
+          "search": {
+            "type": "string"
+          },
+          "order_by": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    200
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    403,
+    404,
+    406,
+    429
+  ],
+  "pagination": "none",
+  "notes": [
+    "Reviewed official v2 documentation for Mark all notifications as read on 2026-12-26."
+  ]
+}

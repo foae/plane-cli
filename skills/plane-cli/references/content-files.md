@@ -30,10 +30,11 @@ contract and have no guessed endpoint workaround.
 
 ## Documented transfer lifecycle
 
-`attachment`, `workspace-page-attachment`, `workspace-asset` and `user-asset`
-provide the native phase/transfer operations declared by their exact leaf schemas.
-Before any transfer, inspect that family's `upload`/`download` schema and leaf
-help; not every generation has the same phase sequence.
+`attachment`, `workspace-page-attachment`, `project-page-attachment`,
+`workspace-asset` and `user-asset` provide the native phase/transfer operations
+declared by their exact leaf schemas. Before any transfer, inspect that
+family's `upload`/`download` schema and leaf help; not every generation has the
+same phase sequence.
 
 For a documented `upload --file PATH`, local regular-file checks precede metadata
 creation; the CLI then sends credential-free signed multipart bytes to storage,

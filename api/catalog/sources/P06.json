@@ -1475,5 +1475,100 @@
     "review_resolution": "evidence-blocked",
     "url": "https://developers.plane.so/api-reference/v2/migrating-from-v1.md",
     "provenance_id": "v2-migrating-from-v1"
+  },
+  {
+    "id": "v2:project-page-attachments:create-project-page-attachment",
+    "version": "v2",
+    "family": "project-page-attachments",
+    "packet": "P06",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/project-page-attachments/create-project-page-attachment.md",
+    "provenance_id": "sync-v210-v2.project-page-attachments.create-project-page-attachment",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.project-page-attachments.create-project-page-attachment"
+    ]
+  },
+  {
+    "id": "v2:project-page-attachments:delete-project-page-attachment",
+    "version": "v2",
+    "family": "project-page-attachments",
+    "packet": "P06",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/project-page-attachments/delete-project-page-attachment.md",
+    "provenance_id": "sync-v210-v2.project-page-attachments.delete-project-page-attachment",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.project-page-attachments.delete-project-page-attachment"
+    ]
+  },
+  {
+    "id": "v2:project-page-attachments:download-project-page-attachment",
+    "version": "v2",
+    "family": "project-page-attachments",
+    "packet": "P06",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/project-page-attachments/download-project-page-attachment.md",
+    "provenance_id": "sync-v210-v2.project-page-attachments.download-project-page-attachment",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.project-page-attachments.download-project-page-attachment"
+    ]
+  },
+  {
+    "id": "v2:project-page-attachments:get-project-page-attachment",
+    "version": "v2",
+    "family": "project-page-attachments",
+    "packet": "P06",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/project-page-attachments/get-project-page-attachment.md",
+    "provenance_id": "sync-v210-v2.project-page-attachments.get-project-page-attachment",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.project-page-attachments.get-project-page-attachment"
+    ]
+  },
+  {
+    "id": "v2:project-page-attachments:list-project-page-attachments",
+    "version": "v2",
+    "family": "project-page-attachments",
+    "packet": "P06",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/project-page-attachments/list-project-page-attachments.md",
+    "provenance_id": "sync-v210-v2.project-page-attachments.list-project-page-attachments",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.project-page-attachments.list-project-page-attachments"
+    ]
+  },
+  {
+    "id": "v2:project-page-attachments:overview",
+    "version": "v2",
+    "family": "project-page-attachments",
+    "packet": "P06",
+    "disposition": "overview",
+    "evidence_status": "reviewed",
+    "url": "https://developers.plane.so/api-reference/v2/project-page-attachments/overview.md",
+    "provenance_id": "sync-v210-v2.project-page-attachments.overview",
+    "review_resolution": "non-operation"
+  },
+  {
+    "id": "v2:project-page-attachments:update-project-page-attachment",
+    "version": "v2",
+    "family": "project-page-attachments",
+    "packet": "P06",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/project-page-attachments/update-project-page-attachment.md",
+    "provenance_id": "sync-v210-v2.project-page-attachments.update-project-page-attachment",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.project-page-attachments.update-project-page-attachment"
+    ]
   }
 ]

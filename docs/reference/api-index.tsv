@@ -986,3 +986,85 @@ v1	inbox-issue	overview	Overview	https://developers.plane.so/api-reference/inbox
 v1	work-item-relations	overview	Overview	https://developers.plane.so/api-reference/work-item-relations/overview.md
 v1	work-item-relations	remove-work-item-relation	Remove work item relation	https://developers.plane.so/api-reference/work-item-relations/remove-work-item-relation.md
 v1	inbox-issue	update-inbox-issue-detail	Update intake issue detail	https://developers.plane.so/api-reference/inbox-issue/update-inbox-issue-detail.md
+v1	issue	reorder-issue	Reorder a work item	https://developers.plane.so/api-reference/issue/reorder-issue.md
+v2	agent-run-activities	create-agent-run-activity	Create an agent run activity	https://developers.plane.so/api-reference/v2/agent-run-activities/create-agent-run-activity.md
+v2	agent-run-activities	get-agent-run-activity	Get an agent run activity	https://developers.plane.so/api-reference/v2/agent-run-activities/get-agent-run-activity.md
+v2	agent-run-activities	list-agent-run-activities	List agent run activities	https://developers.plane.so/api-reference/v2/agent-run-activities/list-agent-run-activities.md
+v2	agent-run-activities	list-workspace-agent-run-activities	List workspace agent run activities	https://developers.plane.so/api-reference/v2/agent-run-activities/list-workspace-agent-run-activities.md
+v2	agent-run-activities	overview	Agent run activities overview	https://developers.plane.so/api-reference/v2/agent-run-activities/overview.md
+v2	agent-runs	create-agent-run	Create an agent run	https://developers.plane.so/api-reference/v2/agent-runs/create-agent-run.md
+v2	agent-runs	get-agent-run	Get an agent run	https://developers.plane.so/api-reference/v2/agent-runs/get-agent-run.md
+v2	agent-runs	list-agent-runs	List agent runs	https://developers.plane.so/api-reference/v2/agent-runs/list-agent-runs.md
+v2	agent-runs	overview	Agent runs overview	https://developers.plane.so/api-reference/v2/agent-runs/overview.md
+v2	agent-runs	stop-agent-run	Stop an agent run	https://developers.plane.so/api-reference/v2/agent-runs/stop-agent-run.md
+v2	agent-runs	update-agent-run	Update an agent run	https://developers.plane.so/api-reference/v2/agent-runs/update-agent-run.md
+v2	audience-activities	get-audience-activity	Get an audience activity	https://developers.plane.so/api-reference/v2/audience-activities/get-audience-activity.md
+v2	audience-activities	list-audience-activities	List audience activities	https://developers.plane.so/api-reference/v2/audience-activities/list-audience-activities.md
+v2	audience-activities	overview	Audience activities overview	https://developers.plane.so/api-reference/v2/audience-activities/overview.md
+v2	audiences	create-audience	Create an audience	https://developers.plane.so/api-reference/v2/audiences/create-audience.md
+v2	audiences	delete-audience	Delete an audience	https://developers.plane.so/api-reference/v2/audiences/delete-audience.md
+v2	audiences	get-audience	Get an audience	https://developers.plane.so/api-reference/v2/audiences/get-audience.md
+v2	audiences	list-audience-effective-users	List an audience's effective users	https://developers.plane.so/api-reference/v2/audiences/list-audience-effective-users.md
+v2	audiences	list-audience-work-item-types	List an audience's work item types	https://developers.plane.so/api-reference/v2/audiences/list-audience-work-item-types.md
+v2	audiences	list-audience-work-items	List an audience's work items	https://developers.plane.so/api-reference/v2/audiences/list-audience-work-items.md
+v2	audiences	list-audiences	List audiences	https://developers.plane.so/api-reference/v2/audiences/list-audiences.md
+v2	audiences	overview	Audiences overview	https://developers.plane.so/api-reference/v2/audiences/overview.md
+v2	audiences	update-audience	Update an audience	https://developers.plane.so/api-reference/v2/audiences/update-audience.md
+v2	dashboard-widgets	chart-types	Dashboard chart types	https://developers.plane.so/api-reference/v2/dashboard-widgets/chart-types.md
+v2	dashboard-widgets	create-dashboard-widget	Create a widget	https://developers.plane.so/api-reference/v2/dashboard-widgets/create-dashboard-widget.md
+v2	dashboard-widgets	delete-dashboard-widget	Delete a widget	https://developers.plane.so/api-reference/v2/dashboard-widgets/delete-dashboard-widget.md
+v2	dashboard-widgets	get-dashboard-widget-chart	Get a widget's chart data	https://developers.plane.so/api-reference/v2/dashboard-widgets/get-dashboard-widget-chart.md
+v2	dashboard-widgets	get-dashboard-widget-charts	Get every widget's chart data	https://developers.plane.so/api-reference/v2/dashboard-widgets/get-dashboard-widget-charts.md
+v2	dashboard-widgets	get-dashboard-widget	Get a widget	https://developers.plane.so/api-reference/v2/dashboard-widgets/get-dashboard-widget.md
+v2	dashboard-widgets	list-dashboard-widgets	List widgets	https://developers.plane.so/api-reference/v2/dashboard-widgets/list-dashboard-widgets.md
+v2	dashboard-widgets	overview	Dashboard widgets overview	https://developers.plane.so/api-reference/v2/dashboard-widgets/overview.md
+v2	dashboard-widgets	update-dashboard-widget	Update a widget	https://developers.plane.so/api-reference/v2/dashboard-widgets/update-dashboard-widget.md
+v2	dashboards	copy-dashboard	Copy a dashboard	https://developers.plane.so/api-reference/v2/dashboards/copy-dashboard.md
+v2	dashboards	create-dashboard	Create a dashboard	https://developers.plane.so/api-reference/v2/dashboards/create-dashboard.md
+v2	dashboards	delete-dashboard	Delete a dashboard	https://developers.plane.so/api-reference/v2/dashboards/delete-dashboard.md
+v2	dashboards	get-dashboard	Get a dashboard	https://developers.plane.so/api-reference/v2/dashboards/get-dashboard.md
+v2	dashboards	list-dashboards	List dashboards	https://developers.plane.so/api-reference/v2/dashboards/list-dashboards.md
+v2	dashboards	list-widget-types	List widget types	https://developers.plane.so/api-reference/v2/dashboards/list-widget-types.md
+v2	dashboards	overview	Dashboards overview	https://developers.plane.so/api-reference/v2/dashboards/overview.md
+v2	dashboards	update-dashboard	Update a dashboard	https://developers.plane.so/api-reference/v2/dashboards/update-dashboard.md
+v2	members	update-workspace-member	Update a workspace member	https://developers.plane.so/api-reference/v2/members/update-workspace-member.md
+v2	notifications	mark-all-notifications-read	Mark all notifications as read	https://developers.plane.so/api-reference/v2/notifications/mark-all-notifications-read.md
+v2	notifications	mark-notification-read	Mark a notification as read	https://developers.plane.so/api-reference/v2/notifications/mark-notification-read.md
+v2	notifications	mark-notification-unread	Mark a notification as unread	https://developers.plane.so/api-reference/v2/notifications/mark-notification-unread.md
+v2	permission-schemes	create-permission-scheme	Create a permission scheme	https://developers.plane.so/api-reference/v2/permission-schemes/create-permission-scheme.md
+v2	permission-schemes	update-permission-scheme	Update a permission scheme	https://developers.plane.so/api-reference/v2/permission-schemes/update-permission-scheme.md
+v2	project-page-attachments	create-project-page-attachment	Create a project page attachment upload	https://developers.plane.so/api-reference/v2/project-page-attachments/create-project-page-attachment.md
+v2	project-page-attachments	delete-project-page-attachment	Delete a project page attachment	https://developers.plane.so/api-reference/v2/project-page-attachments/delete-project-page-attachment.md
+v2	project-page-attachments	download-project-page-attachment	Download a project page attachment	https://developers.plane.so/api-reference/v2/project-page-attachments/download-project-page-attachment.md
+v2	project-page-attachments	get-project-page-attachment	Get a project page attachment	https://developers.plane.so/api-reference/v2/project-page-attachments/get-project-page-attachment.md
+v2	project-page-attachments	list-project-page-attachments	List project page attachments	https://developers.plane.so/api-reference/v2/project-page-attachments/list-project-page-attachments.md
+v2	project-page-attachments	overview	Project page attachments overview	https://developers.plane.so/api-reference/v2/project-page-attachments/overview.md
+v2	project-page-attachments	update-project-page-attachment	Confirm a project page attachment upload	https://developers.plane.so/api-reference/v2/project-page-attachments/update-project-page-attachment.md
+v2	roles	create-role	Create a role	https://developers.plane.so/api-reference/v2/roles/create-role.md
+v2	roles	update-role	Update a role	https://developers.plane.so/api-reference/v2/roles/update-role.md
+v2	work-item-dependencies	create-work-item-dependency	Create a work item dependency	https://developers.plane.so/api-reference/v2/work-item-dependencies/create-work-item-dependency.md
+v2	work-item-dependencies	delete-work-item-dependency	Delete a work item dependency	https://developers.plane.so/api-reference/v2/work-item-dependencies/delete-work-item-dependency.md
+v2	work-item-dependencies	list-work-item-dependencies	List work item dependencies	https://developers.plane.so/api-reference/v2/work-item-dependencies/list-work-item-dependencies.md
+v2	work-item-dependencies	overview	Work item dependencies overview	https://developers.plane.so/api-reference/v2/work-item-dependencies/overview.md
+v2	work-item-relation-definitions	create-work-item-relation-definition	Create a work item relation definition	https://developers.plane.so/api-reference/v2/work-item-relation-definitions/create-work-item-relation-definition.md
+v2	work-item-relation-definitions	delete-work-item-relation-definition	Delete a work item relation definition	https://developers.plane.so/api-reference/v2/work-item-relation-definitions/delete-work-item-relation-definition.md
+v2	work-item-relation-definitions	get-work-item-relation-definition	Get a work item relation definition	https://developers.plane.so/api-reference/v2/work-item-relation-definitions/get-work-item-relation-definition.md
+v2	work-item-relation-definitions	list-work-item-relation-definitions	List work item relation definitions	https://developers.plane.so/api-reference/v2/work-item-relation-definitions/list-work-item-relation-definitions.md
+v2	work-item-relation-definitions	overview	Work item relation definitions overview	https://developers.plane.so/api-reference/v2/work-item-relation-definitions/overview.md
+v2	work-item-relation-definitions	update-work-item-relation-definition	Update a work item relation definition	https://developers.plane.so/api-reference/v2/work-item-relation-definitions/update-work-item-relation-definition.md
+v2	work-item-relations	create-work-item-relation	Create a work item relation	https://developers.plane.so/api-reference/v2/work-item-relations/create-work-item-relation.md
+v2	work-item-relations	delete-work-item-relation	Delete a work item relation	https://developers.plane.so/api-reference/v2/work-item-relations/delete-work-item-relation.md
+v2	work-item-relations	list-work-item-relations	List work item relations	https://developers.plane.so/api-reference/v2/work-item-relations/list-work-item-relations.md
+v2	work-item-relations	overview	Work item relations overview	https://developers.plane.so/api-reference/v2/work-item-relations/overview.md
+v2	work-item-types	get-work-item-type-audiences	Get a work item type's audiences	https://developers.plane.so/api-reference/v2/work-item-types/get-work-item-type-audiences.md
+v2	work-item-types	remove-imported-work-item-types	Remove imported work item types	https://developers.plane.so/api-reference/v2/work-item-types/remove-imported-work-item-types.md
+v2	work-item-types	update-work-item-type-audiences	Update a work item type's audiences	https://developers.plane.so/api-reference/v2/work-item-types/update-work-item-type-audiences.md
+v2	work-item-worklogs	list-project-worklogs	List project worklogs	https://developers.plane.so/api-reference/v2/work-item-worklogs/list-project-worklogs.md
+v2	work-item-worklogs	list-workspace-worklogs	List workspace worklogs	https://developers.plane.so/api-reference/v2/work-item-worklogs/list-workspace-worklogs.md
+v2	work-items	get-work-item-audiences	Get a work item's audiences	https://developers.plane.so/api-reference/v2/work-items/get-work-item-audiences.md
+v2	work-items	reorder-work-item	Reorder a work item	https://developers.plane.so/api-reference/v2/work-items/reorder-work-item.md
+v2	work-items	update-work-item-audiences	Update a work item's audiences	https://developers.plane.so/api-reference/v2/work-items/update-work-item-audiences.md
+v2	workspace-work-item-types	get-workspace-work-item-type-audiences	Get a workspace work item type's audiences	https://developers.plane.so/api-reference/v2/workspace-work-item-types/get-workspace-work-item-type-audiences.md
+v2	workspace-work-item-types	update-workspace-work-item-type-audiences	Update a workspace work item type's audiences	https://developers.plane.so/api-reference/v2/workspace-work-item-types/update-workspace-work-item-type-audiences.md
+v2	workspaces	get-workspace	Get a workspace	https://developers.plane.so/api-reference/v2/workspaces/get-workspace.md
+v2	workspaces	overview	Workspaces overview	https://developers.plane.so/api-reference/v2/workspaces/overview.md

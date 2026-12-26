@@ -1,0 +1,10 @@
+{
+  "source_id": "v2:work-item-dependencies:overview",
+  "source_url": "https://developers.plane.so/api-reference/v2/work-item-dependencies/overview.md",
+  "review": "Independently authored non-operation family summary; official documentation reviewed with no unextracted API operation.",
+  "family": "work-item-dependencies",
+  "disposition": "overview",
+  "notes": [
+    "Reviewed Work item dependencies overview (v2); non-operation reference material."
+  ]
+}

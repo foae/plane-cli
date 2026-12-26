@@ -16,7 +16,7 @@ func workspaceTypesHandlers() map[string]handler {
 	for _, group := range []string{"workspace-work-item-type", "workspace-work-item-property", "workspace-work-item-property-option", "workspace-work-item-type-property", "work-item-property-context"} {
 		actions := []string{"list", "get", "create", "update", "delete"}
 		if group == "workspace-work-item-type" {
-			actions = append(actions, "mark-default")
+			actions = append(actions, "mark-default", "audiences-get", "audiences-update")
 		}
 		if group == "workspace-work-item-type-property" {
 			actions = []string{"list", "get", "attach", "detach"}
@@ -59,8 +59,9 @@ func workspaceTypesHandlers() map[string]handler {
 					path = append(path, "work-item-properties", flags["property"].(string), "contexts")
 				}
 				method := http.MethodGet
+				destructive := action == "delete" || action == "detach" || group == "work-item-property-context" && action == "update"
 				switch action {
-				case "get", "update", "delete", "detach", "mark-default":
+				case "get", "update", "delete", "detach", "mark-default", "audiences-get", "audiences-update":
 					path = append(path, flags["id"].(string))
 				}
 				switch action {
@@ -73,6 +74,16 @@ func workspaceTypesHandlers() map[string]handler {
 				case "mark-default":
 					method = http.MethodPost
 					path = append(path, "mark-default")
+				case "audiences-get":
+					path = append(path, "audiences")
+				case "audiences-update":
+					method = http.MethodPatch
+					path = append(path, "audiences")
+					var err error
+					destructive, err = validateAudiencePatch(cmd, input)
+					if err != nil {
+						return err
+					}
 				}
 				query := url.Values{}
 				if values, ok := input["query"].(map[string]any); ok {
@@ -84,7 +95,7 @@ func workspaceTypesHandlers() map[string]handler {
 				if err != nil {
 					return err
 				}
-				return apiRequest(cmd, method, path, query, body, action == "delete" || action == "detach" || group == "work-item-property-context" && action == "update")
+				return apiRequest(cmd, method, path, query, body, destructive)
 			}
 		}
 	}
