@@ -135,6 +135,10 @@ func CheckCatalog(c Catalog) error {
 	if c.SchemaVersion != 1 {
 		return errors.New("unsupported catalog schema version")
 	}
+	checker, err := NewSchemaChecker(c.Resources)
+	if err != nil {
+		return err
+	}
 	paths := make(map[string]bool)
 	for _, d := range c.Commands {
 		path := strings.Join(d.Path, " ")
@@ -155,7 +159,11 @@ func CheckCatalog(c Catalog) error {
 			if v.EmptySuccessStatus != 0 && (v.EmptySuccessStatus < 200 || v.EmptySuccessStatus >= 300) {
 				return errors.New("empty success status must be a 2xx status")
 			}
-			if err := Compile(v.Schema, c.Resources); err != nil {
+			if err := checker.Check(v.Schema); err != nil {
+				return fmt.Errorf("schema for %s: %w", path, err)
+			}
+			var schema map[string]any
+			if err := json.Unmarshal(v.Schema, &schema); err != nil {
 				return fmt.Errorf("schema for %s: %w", path, err)
 			}
 			seen := make(map[string]bool)
@@ -174,7 +182,7 @@ func CheckCatalog(c Catalog) error {
 				if f.Name == "api-version" && (f.Type != "string" || f.Required || f.Binding != "/flags/api-version") {
 					return fmt.Errorf("%s %s: api-version must be an optional string bound to /flags/api-version", path, version)
 				}
-				if err := checkBinding(v.Schema, f); err != nil {
+				if err := checkBindingMap(schema, f); err != nil {
 					return fmt.Errorf("%s --%s: %w", path, f.Name, err)
 				}
 			}
@@ -198,11 +206,7 @@ func validName(s string) bool {
 	return true
 }
 
-func checkBinding(raw json.RawMessage, f Flag) error {
-	var schema map[string]any
-	if err := json.Unmarshal(raw, &schema); err != nil {
-		return err
-	}
+func checkBindingMap(schema map[string]any, f Flag) error {
 	parts := strings.Split(f.Binding, "/")
 	if len(parts) < 3 || parts[0] != "" || (parts[1] != "flags" && parts[1] != "body" && parts[1] != "query") {
 		return errors.New("flag must bind to a flags/body/query schema property")

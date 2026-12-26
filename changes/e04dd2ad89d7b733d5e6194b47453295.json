@@ -1,0 +1,4 @@
+{
+  "level": "patch",
+  "summary": "Reuse offline SchemaChecker and avoid redundant per-flag schema unmarshaling during catalog checks"
+}

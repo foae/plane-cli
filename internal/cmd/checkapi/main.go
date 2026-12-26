@@ -513,8 +513,12 @@ func run(mode, packet string) (result error) {
 	if err := spec.CheckCatalog(public); err != nil {
 		return err
 	}
+	checker, err := spec.NewSchemaChecker(c.Resources)
+	if err != nil {
+		return err
+	}
 	for uri, schema := range c.Resources {
-		if err := spec.Compile(schema, c.Resources); err != nil {
+		if err := checker.Check(schema); err != nil {
 			return fmt.Errorf("resource %s: %w", uri, err)
 		}
 	}
@@ -530,11 +534,6 @@ func run(mode, packet string) (result error) {
 			return fmt.Errorf("descriptor without registered handler: %s", command.Handler)
 		}
 		delete(handlers, command.Handler)
-		for _, variant := range command.Versions {
-			if err := spec.Compile(variant.Schema, c.Resources); err != nil {
-				return fmt.Errorf("command schema %v: %w", command.Path, err)
-			}
-		}
 	}
 	if len(handlers) != 0 {
 		return fmt.Errorf("registered handlers without descriptors: %v", handlers)
@@ -752,7 +751,7 @@ func run(mode, packet string) (result error) {
 			return fmt.Errorf("missing required operation metadata: %s", op.ID)
 		}
 		for _, schema := range []json.RawMessage{op.RequestSchema, op.ResponseSchema} {
-			if err := spec.Compile(schema, c.Resources); err != nil {
+			if err := checker.Check(schema); err != nil {
 				return fmt.Errorf("operation schema %s: %w", op.ID, err)
 			}
 		}
@@ -760,7 +759,7 @@ func run(mode, packet string) (result error) {
 			if op.ErrorContract.ContentType != "application/problem+json" || len(op.ErrorContract.Statuses) == 0 || provenance[op.ErrorContract.ProvenanceID].ID == "" {
 				return fmt.Errorf("missing v2 error evidence: %s", op.ID)
 			}
-			if err := spec.Compile(op.ErrorContract.Schema, c.Resources); err != nil {
+			if err := checker.Check(op.ErrorContract.Schema); err != nil {
 				return fmt.Errorf("error schema %s: %w", op.ID, err)
 			}
 		}
@@ -773,7 +772,7 @@ func run(mode, packet string) (result error) {
 				return fmt.Errorf("invalid response contract: %s", op.ID)
 			}
 			responseStatuses[response.Status] = true
-			if err := spec.Compile(response.Schema, c.Resources); err != nil {
+			if err := checker.Check(response.Schema); err != nil {
 				return fmt.Errorf("response schema %s: %w", op.ID, err)
 			}
 		}

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"strconv"
 	"unicode/utf8"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
@@ -120,6 +121,44 @@ func compile(schema json.RawMessage, resources map[string]json.RawMessage) (*jso
 		return nil, err
 	}
 	return c.Compile(uri)
+}
+
+// SchemaChecker compiles multiple schemas against a shared offline resource set.
+type SchemaChecker struct {
+	compiler *jsonschema.Compiler
+	next     int
+}
+
+// NewSchemaChecker loads offline resources once for repeated schema compilation.
+func NewSchemaChecker(resources map[string]json.RawMessage) (*SchemaChecker, error) {
+	c := jsonschema.NewCompiler()
+	c.DefaultDraft(jsonschema.Draft2020)
+	c.UseLoader(offlineLoader{})
+	for uri, raw := range resources {
+		v, err := Decode(raw)
+		if err != nil {
+			return nil, err
+		}
+		if err := c.AddResource(uri, v); err != nil {
+			return nil, err
+		}
+	}
+	return &SchemaChecker{compiler: c}, nil
+}
+
+// Check verifies one schema against the shared offline resources.
+func (s *SchemaChecker) Check(schema json.RawMessage) error {
+	v, err := Decode(schema)
+	if err != nil {
+		return err
+	}
+	s.next++
+	uri := "urn:plane-cli:check-" + strconv.Itoa(s.next)
+	if err := s.compiler.AddResource(uri, v); err != nil {
+		return err
+	}
+	_, err = s.compiler.Compile(uri)
+	return err
 }
 
 // Compile checks references and schema syntax with external retrieval disabled.
