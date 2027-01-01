@@ -1,4 +1,0 @@
-{
-  "level": "minor",
-  "summary": "Sync upstream Plane API v2 page-label and workspace-page label operations (7 new endpoints), add 7 documented v2 problem error codes, and update skill and tool pin references"
-}
