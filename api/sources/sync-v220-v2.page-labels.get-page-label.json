@@ -1,0 +1,62 @@
+{
+  "source_id": "v2:page-labels:get-page-label",
+  "source_url": "https://developers.plane.so/api-reference/v2/page-labels/get-page-label.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.page-labels.get-page-label",
+  "method": "GET",
+  "path": "/api/v2/workspaces/{slug}/pages/labels/{pk}/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pk": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug",
+          "pk"
+        ],
+        "additionalProperties": false
+      },
+      "query": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    200
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    406,
+    429
+  ],
+  "pagination": "none",
+  "notes": [
+    "Reviewed official v2 documentation for Get a page label on 2027-01-01.",
+    "Response-shaping prose explicitly documents HTTP 400 for an unknown ?fields= value even though the Errors table begins at 401."
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_url": "https://developers.plane.so/api-reference/v2/errors.md",
-  "reviewed_at": "2026-11-14",
+  "reviewed_at": "2027-01-01",
   "contract": {
     "required_problem_fields": {
       "type": "string",
@@ -18,6 +18,41 @@
       }
     },
     "status_is_in_http_not_body": true,
-    "detail_is_not_safe_cli_output": true
+    "detail_is_not_safe_cli_output": true,
+    "documented_domain_codes": {
+      "400:invalid_request": [
+        "count_pagination_disabled",
+        "ordering_not_cursor_eligible",
+        "workflow_outside_allowlist",
+        "initiative_archived",
+        "seat_limit_reached",
+        "work_item_type_not_allowed_in_initiatives",
+        "invalid_neighbours"
+      ],
+      "403:forbidden": [
+        "workflow_transition_denied",
+        "workflow_mandated",
+        "workflow_assigned_by_workspace"
+      ],
+      "409:conflict": [
+        "states_managed_at_workspace",
+        "states_managed_at_project",
+        "templates_managed_at_workspace",
+        "work_item_types_managed_at_workspace",
+        "work_item_types_managed_at_project",
+        "governance_migration_in_progress",
+        "workflow_in_use",
+        "workflow_state_orphans",
+        "workflow_state_dependencies",
+        "workflow_allowlist_excludes_in_use",
+        "workflow_pins_unavailable",
+        "batch_failed",
+        "order_changed",
+        "order_too_dense"
+      ],
+      "500:server_error": [
+        "listing_authorization_misconfigured"
+      ]
+    }
   }
 }

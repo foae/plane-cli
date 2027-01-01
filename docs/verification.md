@@ -116,3 +116,24 @@ emits its third-party RuboCop configuration warning and nonstandard-prefix
 warning for the intentionally isolated test installation; neither failed
 acceptance. Native credential services and live Plane deployments remain outside
 this deterministic acceptance evidence.
+
+## Upstream API sync acceptance — 2027-01-01
+
+The current verified mock-tested baseline covers 897 operations across P03–P09
+(1077 indexed sources, 6 supplements, 27 approved upstream source exceptions),
+including the v2 `page-labels` catalog (5 endpoints) and `workspace-pages` label
+assignment operations (2 endpoints), plus refreshed `v2-errors` provenance and
+allowlisted problem codes.
+
+Default-panel adversarial review (Astra, Opus, Sol; all completed and scored)
+reviewed the frozen working tree based on `097e962`, run `20270101-204905`.
+Validated findings were repaired before release preparation: conditional `--yes`
+confirmation for nonempty `workspace-page label manage` removals, required
+request bodies on `page-label update` and `workspace-page label manage`, UUID
+and non-blank name validation, list pagination bounds/enums, refreshed
+`v2-errors` provenance, explicit cursor-pagination reconciliation, expanded
+request/safeguard/pagination tests, and updated skill scope/confirmation
+guidance.
+
+This remains documentation-backed deterministic mock acceptance, not live
+Plane edition or native keyring certification.

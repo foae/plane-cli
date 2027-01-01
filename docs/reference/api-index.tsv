@@ -1068,3 +1068,11 @@ v2	workspace-work-item-types	get-workspace-work-item-type-audiences	Get a worksp
 v2	workspace-work-item-types	update-workspace-work-item-type-audiences	Update a workspace work item type's audiences	https://developers.plane.so/api-reference/v2/workspace-work-item-types/update-workspace-work-item-type-audiences.md
 v2	workspaces	get-workspace	Get a workspace	https://developers.plane.so/api-reference/v2/workspaces/get-workspace.md
 v2	workspaces	overview	Workspaces overview	https://developers.plane.so/api-reference/v2/workspaces/overview.md
+v2	page-labels	overview	Page labels overview	https://developers.plane.so/api-reference/v2/page-labels/overview.md
+v2	page-labels	list-page-labels	List page labels	https://developers.plane.so/api-reference/v2/page-labels/list-page-labels.md
+v2	page-labels	get-page-label	Get a page label	https://developers.plane.so/api-reference/v2/page-labels/get-page-label.md
+v2	page-labels	create-page-label	Create a page label	https://developers.plane.so/api-reference/v2/page-labels/create-page-label.md
+v2	page-labels	update-page-label	Update a page label	https://developers.plane.so/api-reference/v2/page-labels/update-page-label.md
+v2	page-labels	delete-page-label	Delete a page label	https://developers.plane.so/api-reference/v2/page-labels/delete-page-label.md
+v2	workspace-pages	list-workspace-page-labels	List a workspace page's labels	https://developers.plane.so/api-reference/v2/workspace-pages/list-workspace-page-labels.md
+v2	workspace-pages	manage-workspace-page-labels	Add or remove workspace page labels	https://developers.plane.so/api-reference/v2/workspace-pages/manage-workspace-page-labels.md

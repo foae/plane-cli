@@ -10847,5 +10847,889 @@
         429
       ]
     }
+  },
+  {
+    "id": "v2.page-labels.list-page-labels",
+    "packet": "P06",
+    "version": "v2",
+    "command_path": [
+      "page-label",
+      "list"
+    ],
+    "action": "list",
+    "scope": "workspace",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/pages/labels/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "boolean"
+            },
+            "name": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "order_by": {
+              "type": "string",
+              "enum": [
+                "sort_order",
+                "-sort_order",
+                "created_at",
+                "-created_at",
+                "id",
+                "-id"
+              ]
+            },
+            "paginate": {
+              "type": "string",
+              "enum": [
+                "cursor"
+              ]
+            },
+            "cursor": {
+              "type": "string"
+            },
+            "per_page": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "search": {
+              "type": "string"
+            },
+            "fields": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "schema": true,
+        "content_type": "application/json"
+      }
+    ],
+    "pagination": "v2",
+    "scopes": [
+      "wiki.pages.labels:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/page-labels/list-page-labels.md",
+    "provenance_id": "sync-v220-v2.page-labels.list-page-labels",
+    "verification": {
+      "operation": "api/catalog/operations/P06.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync220Requests/v2.page-labels.list-page-labels"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2027-01-01).",
+      "Cursor continuation (?cursor=) follows the linked shared v2 pagination guide (https://developers.plane.so/api-reference/v2/pagination.md)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.page-labels.get-page-label",
+    "packet": "P06",
+    "version": "v2",
+    "command_path": [
+      "page-label",
+      "get"
+    ],
+    "action": "get",
+    "scope": "workspace",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/pages/labels/{pk}/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "pk"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "schema": true,
+        "content_type": "application/json"
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "wiki.pages.labels:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/page-labels/get-page-label.md",
+    "provenance_id": "sync-v220-v2.page-labels.get-page-label",
+    "verification": {
+      "operation": "api/catalog/operations/P06.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync220Requests/v2.page-labels.get-page-label"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2027-01-01).",
+      "Response-shaping prose explicitly documents HTTP 400 for an unknown ?fields= value even though the Errors table begins at 401."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.page-labels.create-page-label",
+    "packet": "P06",
+    "version": "v2",
+    "command_path": [
+      "page-label",
+      "create"
+    ],
+    "action": "create",
+    "scope": "workspace",
+    "method": "POST",
+    "path": "/api/v2/workspaces/{slug}/pages/labels/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255,
+              "pattern": "\\S"
+            },
+            "color": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 201,
+        "schema": true,
+        "content_type": "application/json"
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "wiki.pages.labels:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "write",
+    "source_url": "https://developers.plane.so/api-reference/v2/page-labels/create-page-label.md",
+    "provenance_id": "sync-v220-v2.page-labels.create-page-label",
+    "verification": {
+      "operation": "api/catalog/operations/P06.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync220Requests/v2.page-labels.create-page-label"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2027-01-01)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        409,
+        413,
+        415,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.page-labels.update-page-label",
+    "packet": "P06",
+    "version": "v2",
+    "command_path": [
+      "page-label",
+      "update"
+    ],
+    "action": "update",
+    "scope": "workspace",
+    "method": "PATCH",
+    "path": "/api/v2/workspaces/{slug}/pages/labels/{pk}/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "pk"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255,
+              "pattern": "\\S"
+            },
+            "color": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "schema": true,
+        "content_type": "application/json"
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "wiki.pages.labels:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "write",
+    "source_url": "https://developers.plane.so/api-reference/v2/page-labels/update-page-label.md",
+    "provenance_id": "sync-v220-v2.page-labels.update-page-label",
+    "verification": {
+      "operation": "api/catalog/operations/P06.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync220Requests/v2.page-labels.update-page-label"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2027-01-01)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        409,
+        413,
+        415,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.page-labels.delete-page-label",
+    "packet": "P06",
+    "version": "v2",
+    "command_path": [
+      "page-label",
+      "delete"
+    ],
+    "action": "delete",
+    "scope": "workspace",
+    "method": "DELETE",
+    "path": "/api/v2/workspaces/{slug}/pages/labels/{pk}/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "slug",
+            "pk"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 204,
+        "schema": true,
+        "content_type": ""
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "wiki.pages.labels:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "destructive",
+    "source_url": "https://developers.plane.so/api-reference/v2/page-labels/delete-page-label.md",
+    "provenance_id": "sync-v220-v2.page-labels.delete-page-label",
+    "verification": {
+      "operation": "api/catalog/operations/P06.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync220Requests/v2.page-labels.delete-page-label"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2027-01-01)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        409,
+        413,
+        415,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.workspace-pages.list-workspace-page-labels",
+    "packet": "P06",
+    "version": "v2",
+    "command_path": [
+      "workspace-page",
+      "label",
+      "list"
+    ],
+    "action": "list-labels",
+    "scope": "workspace",
+    "method": "GET",
+    "path": "/api/v2/workspaces/{slug}/pages/{pk}/labels/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            }
+          },
+          "required": [
+            "slug",
+            "pk"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "per_page": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "count": {
+              "type": "boolean"
+            },
+            "fields": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "schema": true,
+        "content_type": "application/json"
+      }
+    ],
+    "pagination": "v2",
+    "scopes": [
+      "wiki.pages:read"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "read",
+    "source_url": "https://developers.plane.so/api-reference/v2/workspace-pages/list-workspace-page-labels.md",
+    "provenance_id": "sync-v220-v2.workspace-pages.list-workspace-page-labels",
+    "verification": {
+      "operation": "api/catalog/operations/P06.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync220Requests/v2.workspace-pages.list-workspace-page-labels"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2027-01-01)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        429
+      ]
+    }
+  },
+  {
+    "id": "v2.workspace-pages.manage-workspace-page-labels",
+    "packet": "P06",
+    "version": "v2",
+    "command_path": [
+      "workspace-page",
+      "label",
+      "manage"
+    ],
+    "action": "manage-labels",
+    "scope": "workspace",
+    "method": "POST",
+    "path": "/api/v2/workspaces/{slug}/pages/{pk}/labels/",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pk": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            }
+          },
+          "required": [
+            "slug",
+            "pk"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "add": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+              },
+              "maxItems": 100
+            },
+            "remove": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+              },
+              "maxItems": 100
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": true,
+    "responses": [
+      {
+        "status": 200,
+        "schema": true,
+        "content_type": "application/json"
+      }
+    ],
+    "pagination": "none",
+    "scopes": [
+      "wiki.pages:write"
+    ],
+    "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+    "side_effect": "write",
+    "source_url": "https://developers.plane.so/api-reference/v2/workspace-pages/manage-workspace-page-labels.md",
+    "provenance_id": "sync-v220-v2.workspace-pages.manage-workspace-page-labels",
+    "verification": {
+      "operation": "api/catalog/operations/P06.json",
+      "expected_fixtures": "internal/cli/upstream_sync_test.go",
+      "acceptance_command": "Makefile",
+      "acceptance_result": "docs/verification.md",
+      "planner_approval": "docs/verification.md"
+    },
+    "lifecycle": "verified",
+    "acceptance_scenario_ids": [
+      "TestUpstreamSync220Requests/v2.workspace-pages.manage-workspace-page-labels"
+    ],
+    "sensitivity": {
+      "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+      "input": [],
+      "output": [],
+      "ordinary_read_redaction": [],
+      "intentional_secret_delivery": false,
+      "signed_target_paths": [],
+      "signed_form_paths": [],
+      "extension_fields": "Preserve native extension fields without client-side inference."
+    },
+    "availability": {
+      "v2": "implemented"
+    },
+    "review_status": "planner-approved-mock-verified",
+    "notes": [
+      "Synced from upstream Plane v2 API documentation (2027-01-01)."
+    ],
+    "error_contract": {
+      "schema": {
+        "$ref": "urn:plane-cli:problem-v2"
+      },
+      "content_type": "application/problem+json",
+      "provenance_id": "v2-errors",
+      "documented_statuses": [
+        400,
+        401,
+        402,
+        403,
+        404,
+        406,
+        409,
+        413,
+        415,
+        429
+      ]
+    }
   }
 ]

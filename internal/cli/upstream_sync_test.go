@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -375,4 +376,327 @@ func TestUpstreamSync210ExistingOpAdditions(t *testing.T) {
 	}, nil); code != 0 {
 		t.Fatalf("worklog update logged_at: exit=%d stderr=%s", code, stderr)
 	}
+}
+
+func TestUpstreamSync220Requests(t *testing.T) {
+	catalog, err := spec.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	cases := []struct {
+		id          string
+		cmd         []string
+		flags       []string
+		method      string
+		path        string
+		query       string
+		body        string
+		status      int
+		emptyBody   bool
+		destructive bool
+	}{
+		{
+			id:     "v2.page-labels.list-page-labels",
+			cmd:    []string{"page-label", "list"},
+			flags:  []string{"--workspace", "acme", "--search", "run", "--fields", "id,name"},
+			method: "GET",
+			path:   "/api/v2/workspaces/acme/pages/labels/",
+			query:  "fields=id%2Cname&search=run",
+			status: 200,
+		},
+		{
+			id:     "v2.page-labels.get-page-label",
+			cmd:    []string{"page-label", "get"},
+			flags:  []string{"--workspace", "acme", "--id", "11111111-1111-4111-8111-111111111111", "--fields", "id,name,color"},
+			method: "GET",
+			path:   "/api/v2/workspaces/acme/pages/labels/11111111-1111-4111-8111-111111111111/",
+			query:  "fields=id%2Cname%2Ccolor",
+			status: 200,
+		},
+		{
+			id:     "v2.page-labels.create-page-label",
+			cmd:    []string{"page-label", "create"},
+			flags:  []string{"--workspace", "acme"},
+			method: "POST",
+			path:   "/api/v2/workspaces/acme/pages/labels/",
+			body:   `{"name":"Runbook","color":"#3f76ff"}`,
+			status: 201,
+		},
+		{
+			id:     "v2.page-labels.update-page-label",
+			cmd:    []string{"page-label", "update"},
+			flags:  []string{"--workspace", "acme", "--id", "11111111-1111-4111-8111-111111111111"},
+			method: "PATCH",
+			path:   "/api/v2/workspaces/acme/pages/labels/11111111-1111-4111-8111-111111111111/",
+			body:   `{"name":"Playbook"}`,
+			status: 200,
+		},
+		{
+			id:          "v2.page-labels.delete-page-label",
+			cmd:         []string{"page-label", "delete"},
+			flags:       []string{"--workspace", "acme", "--id", "11111111-1111-4111-8111-111111111111"},
+			method:      "DELETE",
+			path:        "/api/v2/workspaces/acme/pages/labels/11111111-1111-4111-8111-111111111111/",
+			status:      204,
+			emptyBody:   true,
+			destructive: true,
+		},
+		{
+			id:     "v2.workspace-pages.list-workspace-page-labels",
+			cmd:    []string{"workspace-page", "label", "list"},
+			flags:  []string{"--workspace", "acme", "--id", "22222222-2222-4222-8222-222222222222", "--per-page", "20"},
+			method: "GET",
+			path:   "/api/v2/workspaces/acme/pages/22222222-2222-4222-8222-222222222222/labels/",
+			query:  "per_page=20",
+			status: 200,
+		},
+		{
+			id:          "v2.workspace-pages.manage-workspace-page-labels",
+			cmd:         []string{"workspace-page", "label", "manage"},
+			flags:       []string{"--workspace", "acme", "--id", "22222222-2222-4222-8222-222222222222"},
+			method:      "POST",
+			path:        "/api/v2/workspaces/acme/pages/22222222-2222-4222-8222-222222222222/labels/",
+			body:        `{"add":["11111111-1111-4111-8111-111111111111"],"remove":["33333333-3333-4333-8333-333333333333"]}`,
+			status:      200,
+			destructive: true,
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.id, func(t *testing.T) {
+			transportEnv(t)
+			t.Setenv("PLANE_CLI_API_KEY", "sync-220-key")
+
+			calls := 0
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				calls++
+				if r.Header.Get("X-Api-Key") != "sync-220-key" {
+					t.Errorf("missing api key header")
+				}
+				if r.Method != tc.method || r.URL.Path != tc.path {
+					t.Errorf("got %s %s; want %s %s", r.Method, r.URL.Path, tc.method, tc.path)
+				}
+				if r.URL.RawQuery != tc.query {
+					t.Errorf("got query %q; want %q", r.URL.RawQuery, tc.query)
+				}
+				gotBody, _ := io.ReadAll(r.Body)
+				if tc.body == "" {
+					if len(gotBody) != 0 {
+						t.Errorf("unexpected body: %s", string(gotBody))
+					}
+				} else {
+					var gotVal, wantVal any
+					if err := json.Unmarshal(gotBody, &gotVal); err != nil {
+						t.Errorf("decode received body %q: %v", string(gotBody), err)
+					} else if err := json.Unmarshal([]byte(tc.body), &wantVal); err != nil {
+						t.Errorf("decode expected body %q: %v", tc.body, err)
+					} else if !reflect.DeepEqual(gotVal, wantVal) {
+						t.Errorf("body mismatch:\ngot:  %s\nwant: %s", string(gotBody), tc.body)
+					}
+				}
+				if tc.emptyBody {
+					w.WriteHeader(tc.status)
+					return
+				}
+				w.Header().Set("Content-Type", "application/json")
+				w.WriteHeader(tc.status)
+				_, _ = io.WriteString(w, `{"id":"11111111-1111-4111-8111-111111111111","ok":true}`)
+			}))
+			defer server.Close()
+
+			baseArgs := append([]string{}, tc.cmd...)
+			baseArgs = append(baseArgs, "--api-version", "v2", "--base-url", server.URL)
+			baseArgs = append(baseArgs, tc.flags...)
+			if tc.body != "" {
+				bf := filepath.Join(t.TempDir(), "body.json")
+				if err := os.WriteFile(bf, []byte(tc.body), 0600); err != nil {
+					t.Fatal(err)
+				}
+				baseArgs = append(baseArgs, "--body-file", bf)
+			}
+
+			dryArgs := append(append([]string{}, baseArgs...), "--dry-run")
+			code, stdout, stderr := invoke(t, catalog, dryArgs, nil)
+			if code != 0 || calls != 0 || !strings.Contains(stdout, `"dry_run":true`) {
+				t.Fatalf("dry-run exit=%d calls=%d stdout=%s stderr=%s", code, calls, stdout, stderr)
+			}
+			wantConfirm := `"requires_confirmation":false`
+			if tc.destructive {
+				wantConfirm = `"requires_confirmation":true`
+			}
+			if !strings.Contains(stdout, wantConfirm) {
+				t.Fatalf("dry-run expected %s in stdout: %s", wantConfirm, stdout)
+			}
+
+			if tc.destructive {
+				code, _, stderr := invoke(t, catalog, baseArgs, nil)
+				if code != 2 || !strings.Contains(stderr, "confirmation_required") || calls != 0 {
+					t.Fatalf("destructive without --yes: exit=%d calls=%d stderr=%s", code, calls, stderr)
+				}
+			}
+
+			runArgs := append([]string{}, baseArgs...)
+			if tc.destructive {
+				runArgs = append(runArgs, "--yes")
+			}
+			code, stdout, stderr = invoke(t, catalog, runArgs, nil)
+			if code != 0 || calls != 1 {
+				t.Fatalf("execute exit=%d calls=%d stderr=%s stdout=%s", code, calls, stderr, stdout)
+			}
+			if tc.emptyBody {
+				var env map[string]any
+				if err := json.Unmarshal([]byte(stdout), &env); err != nil {
+					t.Fatalf("decode stdout: %v", err)
+				}
+				if env["data"] != nil {
+					t.Fatalf("expected null data for empty body, got %v", env["data"])
+				}
+			}
+		})
+	}
+}
+
+func TestUpstreamSync220PageLabelSafeguardsAndPagination(t *testing.T) {
+	transportEnv(t)
+	t.Setenv("PLANE_CLI_API_KEY", "sync-220-key")
+	catalog, err := spec.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	t.Run("manage add-only succeeds without confirmation", func(t *testing.T) {
+		var gotPayload map[string]any
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if err := json.NewDecoder(r.Body).Decode(&gotPayload); err != nil {
+				t.Errorf("decode body: %v", err)
+			}
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = io.WriteString(w, `{"added":["11111111-1111-4111-8111-111111111111"],"removed":[]}`)
+		}))
+		defer server.Close()
+
+		bf := filepath.Join(t.TempDir(), "add.json")
+		if err := os.WriteFile(bf, []byte(`{"add":["11111111-1111-4111-8111-111111111111"]}`), 0600); err != nil {
+			t.Fatal(err)
+		}
+		args := []string{
+			"workspace-page", "label", "manage", "--api-version", "v2", "--base-url", server.URL,
+			"--workspace", "acme", "--id", "22222222-2222-4222-8222-222222222222", "--body-file", bf,
+		}
+		code, stdout, stderr := invoke(t, catalog, append(append([]string{}, args...), "--dry-run"), nil)
+		if code != 0 || !strings.Contains(stdout, `"requires_confirmation":false`) {
+			t.Fatalf("dry-run add-only exit=%d stdout=%s stderr=%s", code, stdout, stderr)
+		}
+		code, _, stderr = invoke(t, catalog, args, nil)
+		if code != 0 {
+			t.Fatalf("add-only exit=%d stderr=%s", code, stderr)
+		}
+		want := map[string]any{"add": []any{"11111111-1111-4111-8111-111111111111"}}
+		if !reflect.DeepEqual(gotPayload, want) {
+			t.Fatalf("got payload %#v; want %#v", gotPayload, want)
+		}
+	})
+
+	t.Run("local validation rejects invalid inputs without HTTP", func(t *testing.T) {
+		calls := 0
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+			calls++
+			w.WriteHeader(http.StatusOK)
+		}))
+		defer server.Close()
+
+		dir := t.TempDir()
+		writeFile := func(name, content string) string {
+			p := filepath.Join(dir, name)
+			if err := os.WriteFile(p, []byte(content), 0600); err != nil {
+				t.Fatal(err)
+			}
+			return p
+		}
+		blankName := writeFile("blank.json", `{"name":"   "}`)
+		badUUID := writeFile("bad-uuid.json", `{"add":["not-a-uuid"]}`)
+		many := make([]string, 101)
+		for i := range many {
+			many[i] = `"11111111-1111-4111-8111-111111111111"`
+		}
+		tooMany := writeFile("too-many.json", `{"add":[`+strings.Join(many, ",")+`]}`)
+
+		invalid := [][]string{
+			{"page-label", "create", "--workspace", "acme", "--body-file", blankName},
+			{"page-label", "update", "--workspace", "acme", "--id", "11111111-1111-4111-8111-111111111111"},
+			{"page-label", "update", "--workspace", "acme", "--id", "11111111-1111-4111-8111-111111111111", "--body-file", blankName},
+			{"page-label", "list", "--workspace", "acme", "--per-page", "201"},
+			{"page-label", "list", "--workspace", "acme", "--offset", "10001"},
+			{"page-label", "list", "--workspace", "acme", "--paginate", "bogus"},
+			{"page-label", "list", "--workspace", "acme", "--order-by", "bogus"},
+			{"workspace-page", "label", "list", "--workspace", "acme", "--id", "not-a-uuid"},
+			{"workspace-page", "label", "list", "--workspace", "acme", "--id", "22222222-2222-4222-8222-222222222222", "--per-page", "0"},
+			{"workspace-page", "label", "manage", "--workspace", "acme", "--id", "22222222-2222-4222-8222-222222222222"},
+			{"workspace-page", "label", "manage", "--workspace", "acme", "--id", "not-a-uuid", "--body-file", badUUID},
+			{"workspace-page", "label", "manage", "--workspace", "acme", "--id", "22222222-2222-4222-8222-222222222222", "--body-file", badUUID},
+			{"workspace-page", "label", "manage", "--workspace", "acme", "--id", "22222222-2222-4222-8222-222222222222", "--body-file", tooMany},
+		}
+		for _, args := range invalid {
+			full := append(append([]string{}, args...), "--api-version", "v2", "--base-url", server.URL)
+			if code, _, _ := invoke(t, catalog, full, nil); code != 2 {
+				t.Fatalf("expected exit 2 for %v, got %d", args, code)
+			}
+		}
+		if calls != 0 {
+			t.Fatalf("invalid invocations sent %d HTTP requests", calls)
+		}
+	})
+
+	t.Run("list pagination and retry-on-429 and 402 error", func(t *testing.T) {
+		var queries []string
+		attempts := 0
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			attempts++
+			if attempts == 1 {
+				w.Header().Set("Content-Type", "application/problem+json")
+				w.Header().Set("Retry-After", "0")
+				w.WriteHeader(http.StatusTooManyRequests)
+				_, _ = io.WriteString(w, `{"type":"rate_limited","code":"rate_limited","detail":"slow down"}`)
+				return
+			}
+			queries = append(queries, r.URL.RawQuery)
+			w.Header().Set("Content-Type", "application/json")
+			if r.URL.Query().Get("offset") == "" {
+				_, _ = io.WriteString(w, `{"data":[{"id":"a","name":"Runbook"}],"next":1,"previous":null,"total_count":2,"pagination":{"style":"offset"}}`)
+				return
+			}
+			_, _ = io.WriteString(w, `{"data":[{"id":"b","name":"Playbook"}],"next":null,"previous":0,"total_count":2,"pagination":{"style":"offset"}}`)
+		}))
+		defer server.Close()
+
+		code, stdout, stderr := invoke(t, catalog, []string{
+			"page-label", "list", "--api-version", "v2", "--base-url", server.URL,
+			"--workspace", "acme", "--search", "book", "--fields", "id,name", "--per-page", "1", "--all", "--retry-on-429",
+		}, nil)
+		if code != 0 {
+			t.Fatalf("paginated list exit=%d stderr=%s stdout=%s", code, stderr, stdout)
+		}
+		if attempts != 3 || len(queries) != 2 {
+			t.Fatalf("attempts=%d queries=%v", attempts, queries)
+		}
+		if !strings.Contains(queries[1], "offset=1") || !strings.Contains(queries[1], "search=book") || !strings.Contains(queries[1], "fields=id%2Cname") {
+			t.Fatalf("second page query lost filters: %q", queries[1])
+		}
+		if !strings.Contains(stdout, `"pages":2`) || !strings.Contains(stdout, `"complete":true`) {
+			t.Fatalf("unexpected pagination metadata: %s", stdout)
+		}
+
+		gated := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+			w.Header().Set("Content-Type", "application/problem+json")
+			w.WriteHeader(http.StatusPaymentRequired)
+			_, _ = io.WriteString(w, `{"type":"payment_required","code":"payment_required","detail":"plan required"}`)
+		}))
+		defer gated.Close()
+		code, _, stderr = invoke(t, catalog, []string{
+			"page-label", "list", "--api-version", "v2", "--base-url", gated.URL, "--workspace", "acme",
+		}, nil)
+		if code != 5 || !strings.Contains(stderr, `"upstream_code":"payment_required"`) {
+			t.Fatalf("402 handling exit=%d stderr=%s", code, stderr)
+		}
+	})
 }

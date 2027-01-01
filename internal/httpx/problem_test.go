@@ -18,14 +18,14 @@ func TestSafeProblemCodeAllowlist(t *testing.T) {
 		category string
 		codes    string
 	}{
-		{400, "invalid_request", "invalid_request count_pagination_disabled ordering_not_cursor_eligible workflow_outside_allowlist"},
+		{400, "invalid_request", "invalid_request count_pagination_disabled ordering_not_cursor_eligible workflow_outside_allowlist initiative_archived seat_limit_reached work_item_type_not_allowed_in_initiatives invalid_neighbours"},
 		{401, "unauthorized", "unauthorized"},
 		{402, "payment_required", "payment_required"},
 		{403, "forbidden", "forbidden workflow_transition_denied workflow_mandated workflow_assigned_by_workspace"},
 		{404, "not_found", "not_found"},
 		{405, "method_not_allowed", "method_not_allowed"},
 		{406, "not_acceptable", "not_acceptable"},
-		{409, "conflict", "conflict states_managed_at_workspace states_managed_at_project templates_managed_at_workspace work_item_types_managed_at_workspace work_item_types_managed_at_project governance_migration_in_progress workflow_in_use workflow_state_orphans workflow_state_dependencies workflow_allowlist_excludes_in_use workflow_pins_unavailable"},
+		{409, "conflict", "conflict states_managed_at_workspace states_managed_at_project templates_managed_at_workspace work_item_types_managed_at_workspace work_item_types_managed_at_project governance_migration_in_progress workflow_in_use workflow_state_orphans workflow_state_dependencies workflow_allowlist_excludes_in_use workflow_pins_unavailable batch_failed order_changed order_too_dense"},
 		{413, "payload_too_large", "payload_too_large"},
 		{415, "unsupported_media_type", "unsupported_media_type"},
 		{429, "rate_limited", "rate_limited"},

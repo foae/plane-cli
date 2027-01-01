@@ -2,8 +2,8 @@
   "schema_version": 1,
   "index": {
     "path": "docs/reference/api-index.tsv",
-    "sha256": "7e63d38e7fa6ca26eaaffc71b6306a2435625e1d24b08550011f4be8cc2d8d44",
-    "rows": 1069
+    "sha256": "f78fee268ad69b18a3dcccb0e42e484f2f5664bfbc0e6c1db369cfee15e8d399",
+    "rows": 1077
   },
   "sources": [
     {
@@ -3549,13 +3549,13 @@
     {
       "id": "v2-errors",
       "url": "https://developers.plane.so/api-reference/v2/errors.md",
-      "fetched_at": "2026-11-14",
+      "fetched_at": "2027-01-01",
       "source_revision": "Documentation fetched at recorded date; upstream revision unavailable",
-      "sha256": "b901b316f140419c7f5904eeaddf6cbb85e03d48507cbc2003acc4f18c537319",
-      "fetched_bytes": 20539,
+      "sha256": "4f038cd4686d1ab501a83637d415d6bbfbe4405ba51009b1b7f55799e79355b5",
+      "fetched_bytes": 22231,
       "permission": "Redistribution permission unclear; source bytes not retained in repository",
       "evidence_path": "api/sources/v2-errors.json",
-      "evidence_sha256": "aa26ab22e9da720b91abb95827f32f5ecfa01a793a4d3870fd689eb9c25faf4c",
+      "evidence_sha256": "3433a690711d6c1ddeeadcc0d0b6695d6f6510ed28b3e31149d562bcabca8e80",
       "evidence_kind": "independently-authored-minimal-contract"
     },
     {
@@ -13698,6 +13698,110 @@
       "permission": "Redistribution permission unclear; independently authored contract retained; raw capture outside repository",
       "evidence_path": "api/sources/sync-v210-v2.workspaces.overview.json",
       "evidence_sha256": "056a4392db5d0a8b390bea521689178c94f37de97b2b0889a5303efe6c0b363c",
+      "evidence_kind": "independently-authored-minimal-contract",
+      "digest_representation": "Raw captured Markdown bytes"
+    },
+    {
+      "id": "sync-v220-v2.page-labels.overview",
+      "url": "https://developers.plane.so/api-reference/v2/page-labels/overview.md",
+      "fetched_at": "2027-01-01",
+      "source_revision": "Official raw Markdown capture; upstream revision unavailable",
+      "sha256": "b5dce3b43de5eaeedfe57b2ab6d079a8ffed97c2d1cd4cda63fc0f946f71bb02",
+      "fetched_bytes": 4372,
+      "permission": "Redistribution permission unclear; independently authored contract retained; raw capture outside repository",
+      "evidence_path": "api/sources/sync-v220-v2.page-labels.overview.json",
+      "evidence_sha256": "9e371cfb9ae04692a8da21bab409f0ea22bf9fbe437fbc0f94ae988b96c3db93",
+      "evidence_kind": "independently-authored-minimal-contract",
+      "digest_representation": "Raw captured Markdown bytes"
+    },
+    {
+      "id": "sync-v220-v2.page-labels.list-page-labels",
+      "url": "https://developers.plane.so/api-reference/v2/page-labels/list-page-labels.md",
+      "fetched_at": "2027-01-01",
+      "source_revision": "Official raw Markdown capture; upstream revision unavailable",
+      "sha256": "034f0cbbe0d571ddb8b3c0ba1dbcbce9c74a81d779201d264acd9ed908250e9e",
+      "fetched_bytes": 6386,
+      "permission": "Redistribution permission unclear; independently authored contract retained; raw capture outside repository",
+      "evidence_path": "api/sources/sync-v220-v2.page-labels.list-page-labels.json",
+      "evidence_sha256": "11887240e6218468b46c5a65c9f0a71cf7c2faa904b217749447ec2bdb51e8bc",
+      "evidence_kind": "independently-authored-minimal-contract",
+      "digest_representation": "Raw captured Markdown bytes"
+    },
+    {
+      "id": "sync-v220-v2.page-labels.get-page-label",
+      "url": "https://developers.plane.so/api-reference/v2/page-labels/get-page-label.md",
+      "fetched_at": "2027-01-01",
+      "source_revision": "Official raw Markdown capture; upstream revision unavailable",
+      "sha256": "77a5b9652ad171dfb940ea701371f9b7c9a50d277b01332c337bd5ae3363d095",
+      "fetched_bytes": 4115,
+      "permission": "Redistribution permission unclear; independently authored contract retained; raw capture outside repository",
+      "evidence_path": "api/sources/sync-v220-v2.page-labels.get-page-label.json",
+      "evidence_sha256": "c1295c18d6cf0235f13ee3d7277b64d612c210661922ad9f6d1ca89de285f3cc",
+      "evidence_kind": "independently-authored-minimal-contract",
+      "digest_representation": "Raw captured Markdown bytes"
+    },
+    {
+      "id": "sync-v220-v2.page-labels.create-page-label",
+      "url": "https://developers.plane.so/api-reference/v2/page-labels/create-page-label.md",
+      "fetched_at": "2027-01-01",
+      "source_revision": "Official raw Markdown capture; upstream revision unavailable",
+      "sha256": "e239747a16bf9d4f63ee9b39980a0b89074968db463f1420037eb1dfcadeb22b",
+      "fetched_bytes": 6077,
+      "permission": "Redistribution permission unclear; independently authored contract retained; raw capture outside repository",
+      "evidence_path": "api/sources/sync-v220-v2.page-labels.create-page-label.json",
+      "evidence_sha256": "e96c68cc48c3f9b7b3686e1a89fd53ab32f820c4dffe57a8ec4c10d51686b681",
+      "evidence_kind": "independently-authored-minimal-contract",
+      "digest_representation": "Raw captured Markdown bytes"
+    },
+    {
+      "id": "sync-v220-v2.page-labels.update-page-label",
+      "url": "https://developers.plane.so/api-reference/v2/page-labels/update-page-label.md",
+      "fetched_at": "2027-01-01",
+      "source_revision": "Official raw Markdown capture; upstream revision unavailable",
+      "sha256": "007c0a4e1666c47b2eae8e2cf0a7851ed34df214841bc66f5aa187bf7da7fb0d",
+      "fetched_bytes": 6329,
+      "permission": "Redistribution permission unclear; independently authored contract retained; raw capture outside repository",
+      "evidence_path": "api/sources/sync-v220-v2.page-labels.update-page-label.json",
+      "evidence_sha256": "a0fc38676a8bf79fef5eb829d9bb1f4927f630742dc2646e520a93f3580d9e05",
+      "evidence_kind": "independently-authored-minimal-contract",
+      "digest_representation": "Raw captured Markdown bytes"
+    },
+    {
+      "id": "sync-v220-v2.page-labels.delete-page-label",
+      "url": "https://developers.plane.so/api-reference/v2/page-labels/delete-page-label.md",
+      "fetched_at": "2027-01-01",
+      "source_revision": "Official raw Markdown capture; upstream revision unavailable",
+      "sha256": "7d1042c971eade3616cb831e7560ea65df975c3707ab32537216474fc13f1d02",
+      "fetched_bytes": 5045,
+      "permission": "Redistribution permission unclear; independently authored contract retained; raw capture outside repository",
+      "evidence_path": "api/sources/sync-v220-v2.page-labels.delete-page-label.json",
+      "evidence_sha256": "db671ede4bb8a61d522d56829da8e7c161ab669ed891b492eb21e7b966637ea5",
+      "evidence_kind": "independently-authored-minimal-contract",
+      "digest_representation": "Raw captured Markdown bytes"
+    },
+    {
+      "id": "sync-v220-v2.workspace-pages.list-workspace-page-labels",
+      "url": "https://developers.plane.so/api-reference/v2/workspace-pages/list-workspace-page-labels.md",
+      "fetched_at": "2027-01-01",
+      "source_revision": "Official raw Markdown capture; upstream revision unavailable",
+      "sha256": "96c22b63efc94c50b84d82510dac4a34140266b97f7cbb463e815733a621c0dc",
+      "fetched_bytes": 6554,
+      "permission": "Redistribution permission unclear; independently authored contract retained; raw capture outside repository",
+      "evidence_path": "api/sources/sync-v220-v2.workspace-pages.list-workspace-page-labels.json",
+      "evidence_sha256": "2871ee5b402f5fdd24307b82cd23d9c697c13947136feff60994c957e820289f",
+      "evidence_kind": "independently-authored-minimal-contract",
+      "digest_representation": "Raw captured Markdown bytes"
+    },
+    {
+      "id": "sync-v220-v2.workspace-pages.manage-workspace-page-labels",
+      "url": "https://developers.plane.so/api-reference/v2/workspace-pages/manage-workspace-page-labels.md",
+      "fetched_at": "2027-01-01",
+      "source_revision": "Official raw Markdown capture; upstream revision unavailable",
+      "sha256": "ecfca6cac15f92c30d94b7846919e752811c7acf23a331168ec2155b77247061",
+      "fetched_bytes": 6987,
+      "permission": "Redistribution permission unclear; independently authored contract retained; raw capture outside repository",
+      "evidence_path": "api/sources/sync-v220-v2.workspace-pages.manage-workspace-page-labels.json",
+      "evidence_sha256": "c5b4c60a2863aca2fb08705c1177636146f78b94815f0609d0dbba73327bfb06",
       "evidence_kind": "independently-authored-minimal-contract",
       "digest_representation": "Raw captured Markdown bytes"
     }

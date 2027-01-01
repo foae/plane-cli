@@ -193,7 +193,8 @@
     "audiences": "P08",
     "audience-activities": "P08",
     "agent-runs": "P09",
-    "agent-run-activities": "P09"
+    "agent-run-activities": "P09",
+    "page-labels": "P06"
   },
   "supplemental_families": [
     {
@@ -939,7 +940,14 @@
         "v2.project-page-attachments.download-project-page-attachment",
         "v2.project-page-attachments.get-project-page-attachment",
         "v2.project-page-attachments.list-project-page-attachments",
-        "v2.project-page-attachments.update-project-page-attachment"
+        "v2.project-page-attachments.update-project-page-attachment",
+        "v2.page-labels.list-page-labels",
+        "v2.page-labels.get-page-label",
+        "v2.page-labels.create-page-label",
+        "v2.page-labels.update-page-label",
+        "v2.page-labels.delete-page-label",
+        "v2.workspace-pages.list-workspace-page-labels",
+        "v2.workspace-pages.manage-workspace-page-labels"
       ],
       "notes": [
         "Implementable scope delivered with user-approved upstream exceptions recorded in docs/reference/api-contract-gaps.md; blocked operations remain unimplemented."

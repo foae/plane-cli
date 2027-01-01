@@ -1,0 +1,96 @@
+{
+  "source_id": "v2:page-labels:list-page-labels",
+  "source_url": "https://developers.plane.so/api-reference/v2/page-labels/list-page-labels.md",
+  "review": "Independently authored minimal native contract; captured official operation reviewed. No upstream document redistributed.",
+  "operation": "v2.page-labels.list-page-labels",
+  "method": "GET",
+  "path": "/api/v2/workspaces/{slug}/pages/labels/",
+  "request_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      },
+      "query": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "order_by": {
+            "type": "string",
+            "enum": [
+              "sort_order",
+              "-sort_order",
+              "created_at",
+              "-created_at",
+              "id",
+              "-id"
+            ]
+          },
+          "paginate": {
+            "type": "string",
+            "enum": [
+              "cursor"
+            ]
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "search": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "success_statuses": [
+    200
+  ],
+  "documented_error_statuses": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    406,
+    429
+  ],
+  "pagination": "v2",
+  "notes": [
+    "Reviewed official v2 documentation for List page labels on 2027-01-01.",
+    "Cursor continuation (?cursor=) follows the linked shared v2 pagination guide (https://developers.plane.so/api-reference/v2/pagination.md) referenced directly by the paginate parameter."
+  ]
+}

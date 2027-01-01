@@ -43,7 +43,8 @@ func safeProblemCode(response *http.Response) string {
 // Unknown codes stay private; do not infer diagnostic safety from their spelling.
 func problemStatus(code, category string) int {
 	switch code {
-	case "count_pagination_disabled", "ordering_not_cursor_eligible", "workflow_outside_allowlist":
+	case "count_pagination_disabled", "ordering_not_cursor_eligible", "workflow_outside_allowlist",
+		"initiative_archived", "seat_limit_reached", "work_item_type_not_allowed_in_initiatives", "invalid_neighbours":
 		if category == "invalid_request" {
 			return 400
 		}
@@ -53,7 +54,8 @@ func problemStatus(code, category string) int {
 		}
 	case "states_managed_at_workspace", "states_managed_at_project", "templates_managed_at_workspace",
 		"work_item_types_managed_at_workspace", "work_item_types_managed_at_project", "governance_migration_in_progress",
-		"workflow_in_use", "workflow_state_orphans", "workflow_state_dependencies", "workflow_allowlist_excludes_in_use", "workflow_pins_unavailable":
+		"workflow_in_use", "workflow_state_orphans", "workflow_state_dependencies", "workflow_allowlist_excludes_in_use", "workflow_pins_unavailable",
+		"batch_failed", "order_changed", "order_too_dense":
 		if category == "conflict" {
 			return 409
 		}

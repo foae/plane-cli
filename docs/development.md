@@ -115,7 +115,7 @@ make security
 make cross
 ```
 
-`security` preserves scanner diagnostics and fails on every nonzero exit. With the pinned scanner's default text output, exit 3 is reported distinctly as reachable vulnerabilities; other failures are an incomplete scanner/infrastructure gate, not a clean scan. Advisory-database outages must not be ignored or reclassified as success. See the pinned upstream [exit-code implementation](https://github.com/golang/vuln/blob/v1.10.0/internal/scan/errors.go).
+`security` preserves scanner diagnostics and fails on every nonzero exit. With the pinned scanner's default text output, exit 3 is reported distinctly as reachable vulnerabilities; other failures are an incomplete scanner/infrastructure gate, not a clean scan. Advisory-database outages must not be ignored or reclassified as success. See the pinned upstream [exit-code implementation](https://github.com/golang/vuln/blob/v1.11.0/internal/scan/errors.go).
 
 For fuzzing, select a checked-in `FuzzName` and its single package, then run `make fuzz FUZZ_PKG=./internal/package FUZZ_TARGET=FuzzName FUZZTIME=30s`, substituting the actual existing package/target. The recipe rejects package patterns/lists, confirms the named target exists, anchors its name and requires a positive bounded duration in seconds. P00 does not claim future HTTP URL/redaction/body-parser/pagination fuzz targets already exist. Normal `make test` runs checked-in fuzz seeds; bounded mutation runs are separate from the fast gate. Never use unbounded CI fuzzing.
 
@@ -139,7 +139,7 @@ The workflow reads Go from the same literal pins through `sh scripts/install-too
 
 Reviewed upstream pin evidence:
 
-- [golangci-lint release checksums](https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-checksums.txt), committed as the four SHA-256 assignments in `tools/versions.mk`.
+- [golangci-lint release checksums](https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-checksums.txt), committed as the four SHA-256 assignments in `tools/versions.mk`.
 - [checkout v7.0.1 ref](https://api.github.com/repos/actions/checkout/git/ref/tags/v7.0.1): `3d3c42e5aac5ba805825da76410c181273ba90b1`.
 - [setup-go v7.1.0 ref](https://api.github.com/repos/actions/setup-go/git/ref/tags/v7.1.0): `d8cbb8045d7f43706b9177cceb36c1f91a6644d5`.
 

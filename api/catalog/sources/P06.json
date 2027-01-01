@@ -1570,5 +1570,114 @@
     "operation_ids": [
       "v2.project-page-attachments.update-project-page-attachment"
     ]
+  },
+  {
+    "id": "v2:page-labels:overview",
+    "version": "v2",
+    "family": "page-labels",
+    "packet": "P06",
+    "disposition": "overview",
+    "evidence_status": "reviewed",
+    "url": "https://developers.plane.so/api-reference/v2/page-labels/overview.md",
+    "provenance_id": "sync-v220-v2.page-labels.overview",
+    "review_resolution": "non-operation"
+  },
+  {
+    "id": "v2:page-labels:list-page-labels",
+    "version": "v2",
+    "family": "page-labels",
+    "packet": "P06",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/page-labels/list-page-labels.md",
+    "provenance_id": "sync-v220-v2.page-labels.list-page-labels",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.page-labels.list-page-labels"
+    ]
+  },
+  {
+    "id": "v2:page-labels:get-page-label",
+    "version": "v2",
+    "family": "page-labels",
+    "packet": "P06",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/page-labels/get-page-label.md",
+    "provenance_id": "sync-v220-v2.page-labels.get-page-label",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.page-labels.get-page-label"
+    ]
+  },
+  {
+    "id": "v2:page-labels:create-page-label",
+    "version": "v2",
+    "family": "page-labels",
+    "packet": "P06",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/page-labels/create-page-label.md",
+    "provenance_id": "sync-v220-v2.page-labels.create-page-label",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.page-labels.create-page-label"
+    ]
+  },
+  {
+    "id": "v2:page-labels:update-page-label",
+    "version": "v2",
+    "family": "page-labels",
+    "packet": "P06",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/page-labels/update-page-label.md",
+    "provenance_id": "sync-v220-v2.page-labels.update-page-label",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.page-labels.update-page-label"
+    ]
+  },
+  {
+    "id": "v2:page-labels:delete-page-label",
+    "version": "v2",
+    "family": "page-labels",
+    "packet": "P06",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/page-labels/delete-page-label.md",
+    "provenance_id": "sync-v220-v2.page-labels.delete-page-label",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.page-labels.delete-page-label"
+    ]
+  },
+  {
+    "id": "v2:workspace-pages:list-workspace-page-labels",
+    "version": "v2",
+    "family": "workspace-pages",
+    "packet": "P06",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/workspace-pages/list-workspace-page-labels.md",
+    "provenance_id": "sync-v220-v2.workspace-pages.list-workspace-page-labels",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.workspace-pages.list-workspace-page-labels"
+    ]
+  },
+  {
+    "id": "v2:workspace-pages:manage-workspace-page-labels",
+    "version": "v2",
+    "family": "workspace-pages",
+    "packet": "P06",
+    "disposition": "operation-source",
+    "evidence_status": "verified",
+    "url": "https://developers.plane.so/api-reference/v2/workspace-pages/manage-workspace-page-labels.md",
+    "provenance_id": "sync-v220-v2.workspace-pages.manage-workspace-page-labels",
+    "review_resolution": "mapped",
+    "operation_ids": [
+      "v2.workspace-pages.manage-workspace-page-labels"
+    ]
   }
 ]

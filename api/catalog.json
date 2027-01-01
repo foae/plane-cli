@@ -88718,6 +88718,1231 @@
     },
     {
       "examples": [
+        "plane-cli page-label list --help"
+      ],
+      "handler": "page-label-list",
+      "local": false,
+      "path": [
+        "page-label",
+        "list"
+      ],
+      "side_effect": "read",
+      "summary": "List page labels",
+      "versions": {
+        "v2": {
+          "flags": [
+            {
+              "binding": "/flags/api-version",
+              "description": "API generation v1 or v2; precedence: explicit flag \u003e PLANE_CLI_API_VERSION \u003e selected connection \u003e v2 default",
+              "name": "api-version",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/connection",
+              "description": "Named connection",
+              "name": "connection",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/base-url",
+              "description": "Override Plane base URL",
+              "name": "base-url",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/auth-mode",
+              "description": "Override auth mode",
+              "name": "auth-mode",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/credential-backend",
+              "description": "Credential backend",
+              "name": "credential-backend",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/timeout",
+              "description": "Total command timeout",
+              "name": "timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/request-timeout",
+              "description": "Per-request HTTP timeout",
+              "name": "request-timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/ca-file",
+              "description": "Custom CA bundle file",
+              "name": "ca-file",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/dry-run",
+              "description": "Validate and describe request without sending it",
+              "name": "dry-run",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/output",
+              "description": "Output format (json)",
+              "name": "output",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/yes",
+              "description": "Confirm destructive operation",
+              "name": "yes",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/all",
+              "description": "Fetch all pages",
+              "name": "all",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/max-pages",
+              "description": "Maximum pages to fetch with --all",
+              "name": "max-pages",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "binding": "/flags/workspace",
+              "description": "Workspace slug",
+              "name": "workspace",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "binding": "/query/count",
+              "description": "Skip total_count query when false",
+              "name": "count",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/query/name",
+              "description": "Filter by exact label name (case-insensitive)",
+              "name": "name",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/query/offset",
+              "description": "Number of rows to skip (max 10000)",
+              "name": "offset",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "binding": "/query/order_by",
+              "description": "Order field: sort_order, -sort_order, created_at, -created_at, id, -id",
+              "name": "order-by",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/query/paginate",
+              "description": "Pagination style (cursor)",
+              "name": "paginate",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/query/cursor",
+              "description": "Opaque cursor for keyset pagination",
+              "name": "cursor",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/query/per_page",
+              "description": "Page size (max 200)",
+              "name": "per-page",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "binding": "/query/search",
+              "description": "Filter labels whose name contains this term",
+              "name": "search",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/query/fields",
+              "description": "Comma-separated sparse field list or all",
+              "name": "fields",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "method": "GET",
+          "pagination": "v2",
+          "response_kind": "native",
+          "route": "/api/v2/workspaces/{slug}/pages/labels/",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "arguments": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 0,
+                "type": "array"
+              },
+              "flags": {
+                "additionalProperties": false,
+                "properties": {
+                  "all": {
+                    "type": "boolean"
+                  },
+                  "api-version": {
+                    "const": "v2",
+                    "type": "string"
+                  },
+                  "auth-mode": {
+                    "type": "string"
+                  },
+                  "base-url": {
+                    "type": "string"
+                  },
+                  "ca-file": {
+                    "type": "string"
+                  },
+                  "connection": {
+                    "type": "string"
+                  },
+                  "credential-backend": {
+                    "type": "string"
+                  },
+                  "dry-run": {
+                    "type": "boolean"
+                  },
+                  "max-pages": {
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "output": {
+                    "enum": [
+                      "json"
+                    ],
+                    "type": "string"
+                  },
+                  "request-timeout": {
+                    "type": "string"
+                  },
+                  "timeout": {
+                    "type": "string"
+                  },
+                  "workspace": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "yes": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "workspace"
+                ],
+                "type": "object"
+              },
+              "query": {
+                "additionalProperties": false,
+                "properties": {
+                  "count": {
+                    "type": "boolean"
+                  },
+                  "cursor": {
+                    "type": "string"
+                  },
+                  "fields": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "offset": {
+                    "maximum": 10000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "order_by": {
+                    "enum": [
+                      "sort_order",
+                      "-sort_order",
+                      "created_at",
+                      "-created_at",
+                      "id",
+                      "-id"
+                    ],
+                    "type": "string"
+                  },
+                  "paginate": {
+                    "enum": [
+                      "cursor"
+                    ],
+                    "type": "string"
+                  },
+                  "per_page": {
+                    "maximum": 200,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "search": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "arguments",
+              "flags"
+            ],
+            "type": "object"
+          },
+          "scopes": [
+            "wiki.pages.labels:read"
+          ],
+          "sensitivity": {
+            "extension_fields": "Preserve native extension fields without client-side inference.",
+            "input": [],
+            "intentional_secret_delivery": false,
+            "ordinary_read_redaction": [],
+            "output": [],
+            "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+            "signed_form_paths": [],
+            "signed_target_paths": []
+          }
+        }
+      }
+    },
+    {
+      "examples": [
+        "plane-cli page-label get --help"
+      ],
+      "handler": "page-label-get",
+      "local": false,
+      "path": [
+        "page-label",
+        "get"
+      ],
+      "side_effect": "read",
+      "summary": "Get a page label",
+      "versions": {
+        "v2": {
+          "flags": [
+            {
+              "binding": "/flags/api-version",
+              "description": "API generation v1 or v2; precedence: explicit flag \u003e PLANE_CLI_API_VERSION \u003e selected connection \u003e v2 default",
+              "name": "api-version",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/connection",
+              "description": "Named connection",
+              "name": "connection",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/base-url",
+              "description": "Override Plane base URL",
+              "name": "base-url",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/auth-mode",
+              "description": "Override auth mode",
+              "name": "auth-mode",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/credential-backend",
+              "description": "Credential backend",
+              "name": "credential-backend",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/timeout",
+              "description": "Total command timeout",
+              "name": "timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/request-timeout",
+              "description": "Per-request HTTP timeout",
+              "name": "request-timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/ca-file",
+              "description": "Custom CA bundle file",
+              "name": "ca-file",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/dry-run",
+              "description": "Validate and describe request without sending it",
+              "name": "dry-run",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/output",
+              "description": "Output format (json)",
+              "name": "output",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/yes",
+              "description": "Confirm destructive operation",
+              "name": "yes",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/workspace",
+              "description": "Workspace slug",
+              "name": "workspace",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/id",
+              "description": "Page label ID",
+              "name": "id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "binding": "/query/fields",
+              "description": "Comma-separated sparse field list or all",
+              "name": "fields",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "method": "GET",
+          "pagination": "none",
+          "response_kind": "native",
+          "route": "/api/v2/workspaces/{slug}/pages/labels/{pk}/",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "arguments": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 0,
+                "type": "array"
+              },
+              "flags": {
+                "additionalProperties": false,
+                "properties": {
+                  "api-version": {
+                    "const": "v2",
+                    "type": "string"
+                  },
+                  "auth-mode": {
+                    "type": "string"
+                  },
+                  "base-url": {
+                    "type": "string"
+                  },
+                  "ca-file": {
+                    "type": "string"
+                  },
+                  "connection": {
+                    "type": "string"
+                  },
+                  "credential-backend": {
+                    "type": "string"
+                  },
+                  "dry-run": {
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "output": {
+                    "enum": [
+                      "json"
+                    ],
+                    "type": "string"
+                  },
+                  "request-timeout": {
+                    "type": "string"
+                  },
+                  "timeout": {
+                    "type": "string"
+                  },
+                  "workspace": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "yes": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "workspace",
+                  "id"
+                ],
+                "type": "object"
+              },
+              "query": {
+                "additionalProperties": false,
+                "properties": {
+                  "fields": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "arguments",
+              "flags"
+            ],
+            "type": "object"
+          },
+          "scopes": [
+            "wiki.pages.labels:read"
+          ],
+          "sensitivity": {
+            "extension_fields": "Preserve native extension fields without client-side inference.",
+            "input": [],
+            "intentional_secret_delivery": false,
+            "ordinary_read_redaction": [],
+            "output": [],
+            "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+            "signed_form_paths": [],
+            "signed_target_paths": []
+          }
+        }
+      }
+    },
+    {
+      "examples": [
+        "plane-cli page-label create --help"
+      ],
+      "handler": "page-label-create",
+      "local": false,
+      "path": [
+        "page-label",
+        "create"
+      ],
+      "side_effect": "write",
+      "summary": "Create a page label",
+      "versions": {
+        "v2": {
+          "flags": [
+            {
+              "binding": "/flags/api-version",
+              "description": "API generation v1 or v2; precedence: explicit flag \u003e PLANE_CLI_API_VERSION \u003e selected connection \u003e v2 default",
+              "name": "api-version",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/connection",
+              "description": "Named connection",
+              "name": "connection",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/base-url",
+              "description": "Override Plane base URL",
+              "name": "base-url",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/auth-mode",
+              "description": "Override auth mode",
+              "name": "auth-mode",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/credential-backend",
+              "description": "Credential backend",
+              "name": "credential-backend",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/timeout",
+              "description": "Total command timeout",
+              "name": "timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/request-timeout",
+              "description": "Per-request HTTP timeout",
+              "name": "request-timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/ca-file",
+              "description": "Custom CA bundle file",
+              "name": "ca-file",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/dry-run",
+              "description": "Validate and describe request without sending it",
+              "name": "dry-run",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/output",
+              "description": "Output format (json)",
+              "name": "output",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/yes",
+              "description": "Confirm destructive operation",
+              "name": "yes",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/body-file",
+              "description": "JSON request body file path, or - for stdin",
+              "name": "body-file",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/workspace",
+              "description": "Workspace slug",
+              "name": "workspace",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "binding": "/query/fields",
+              "description": "Comma-separated sparse field list or all",
+              "name": "fields",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "method": "POST",
+          "pagination": "none",
+          "response_kind": "native",
+          "route": "/api/v2/workspaces/{slug}/pages/labels/",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "arguments": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 0,
+                "type": "array"
+              },
+              "body": {
+                "additionalProperties": false,
+                "properties": {
+                  "color": {
+                    "maxLength": 255,
+                    "type": "string"
+                  },
+                  "name": {
+                    "maxLength": 255,
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              },
+              "flags": {
+                "additionalProperties": false,
+                "properties": {
+                  "api-version": {
+                    "const": "v2",
+                    "type": "string"
+                  },
+                  "auth-mode": {
+                    "type": "string"
+                  },
+                  "base-url": {
+                    "type": "string"
+                  },
+                  "body-file": {
+                    "type": "string"
+                  },
+                  "ca-file": {
+                    "type": "string"
+                  },
+                  "connection": {
+                    "type": "string"
+                  },
+                  "credential-backend": {
+                    "type": "string"
+                  },
+                  "dry-run": {
+                    "type": "boolean"
+                  },
+                  "output": {
+                    "enum": [
+                      "json"
+                    ],
+                    "type": "string"
+                  },
+                  "request-timeout": {
+                    "type": "string"
+                  },
+                  "timeout": {
+                    "type": "string"
+                  },
+                  "workspace": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "yes": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "workspace"
+                ],
+                "type": "object"
+              },
+              "query": {
+                "additionalProperties": false,
+                "properties": {
+                  "fields": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "arguments",
+              "flags",
+              "body"
+            ],
+            "type": "object"
+          },
+          "scopes": [
+            "wiki.pages.labels:write"
+          ],
+          "sensitivity": {
+            "extension_fields": "Preserve native extension fields without client-side inference.",
+            "input": [],
+            "intentional_secret_delivery": false,
+            "ordinary_read_redaction": [],
+            "output": [],
+            "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+            "signed_form_paths": [],
+            "signed_target_paths": []
+          }
+        }
+      }
+    },
+    {
+      "examples": [
+        "plane-cli page-label update --help"
+      ],
+      "handler": "page-label-update",
+      "local": false,
+      "path": [
+        "page-label",
+        "update"
+      ],
+      "side_effect": "write",
+      "summary": "Update a page label",
+      "versions": {
+        "v2": {
+          "flags": [
+            {
+              "binding": "/flags/api-version",
+              "description": "API generation v1 or v2; precedence: explicit flag \u003e PLANE_CLI_API_VERSION \u003e selected connection \u003e v2 default",
+              "name": "api-version",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/connection",
+              "description": "Named connection",
+              "name": "connection",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/base-url",
+              "description": "Override Plane base URL",
+              "name": "base-url",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/auth-mode",
+              "description": "Override auth mode",
+              "name": "auth-mode",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/credential-backend",
+              "description": "Credential backend",
+              "name": "credential-backend",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/timeout",
+              "description": "Total command timeout",
+              "name": "timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/request-timeout",
+              "description": "Per-request HTTP timeout",
+              "name": "request-timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/ca-file",
+              "description": "Custom CA bundle file",
+              "name": "ca-file",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/dry-run",
+              "description": "Validate and describe request without sending it",
+              "name": "dry-run",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/output",
+              "description": "Output format (json)",
+              "name": "output",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/yes",
+              "description": "Confirm destructive operation",
+              "name": "yes",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/body-file",
+              "description": "JSON request body file path, or - for stdin",
+              "name": "body-file",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/workspace",
+              "description": "Workspace slug",
+              "name": "workspace",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/id",
+              "description": "Page label ID",
+              "name": "id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "binding": "/query/fields",
+              "description": "Comma-separated sparse field list or all",
+              "name": "fields",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "method": "PATCH",
+          "pagination": "none",
+          "response_kind": "native",
+          "route": "/api/v2/workspaces/{slug}/pages/labels/{pk}/",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "arguments": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 0,
+                "type": "array"
+              },
+              "body": {
+                "additionalProperties": false,
+                "properties": {
+                  "color": {
+                    "maxLength": 255,
+                    "type": "string"
+                  },
+                  "name": {
+                    "maxLength": 255,
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "flags": {
+                "additionalProperties": false,
+                "properties": {
+                  "api-version": {
+                    "const": "v2",
+                    "type": "string"
+                  },
+                  "auth-mode": {
+                    "type": "string"
+                  },
+                  "base-url": {
+                    "type": "string"
+                  },
+                  "body-file": {
+                    "type": "string"
+                  },
+                  "ca-file": {
+                    "type": "string"
+                  },
+                  "connection": {
+                    "type": "string"
+                  },
+                  "credential-backend": {
+                    "type": "string"
+                  },
+                  "dry-run": {
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "output": {
+                    "enum": [
+                      "json"
+                    ],
+                    "type": "string"
+                  },
+                  "request-timeout": {
+                    "type": "string"
+                  },
+                  "timeout": {
+                    "type": "string"
+                  },
+                  "workspace": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "yes": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "workspace",
+                  "id"
+                ],
+                "type": "object"
+              },
+              "query": {
+                "additionalProperties": false,
+                "properties": {
+                  "fields": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "arguments",
+              "flags",
+              "body"
+            ],
+            "type": "object"
+          },
+          "scopes": [
+            "wiki.pages.labels:write"
+          ],
+          "sensitivity": {
+            "extension_fields": "Preserve native extension fields without client-side inference.",
+            "input": [],
+            "intentional_secret_delivery": false,
+            "ordinary_read_redaction": [],
+            "output": [],
+            "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+            "signed_form_paths": [],
+            "signed_target_paths": []
+          }
+        }
+      }
+    },
+    {
+      "examples": [
+        "plane-cli page-label delete --help"
+      ],
+      "handler": "page-label-delete",
+      "local": false,
+      "path": [
+        "page-label",
+        "delete"
+      ],
+      "side_effect": "destructive",
+      "summary": "Delete a page label; requires --yes",
+      "versions": {
+        "v2": {
+          "flags": [
+            {
+              "binding": "/flags/api-version",
+              "description": "API generation v1 or v2; precedence: explicit flag \u003e PLANE_CLI_API_VERSION \u003e selected connection \u003e v2 default",
+              "name": "api-version",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/connection",
+              "description": "Named connection",
+              "name": "connection",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/base-url",
+              "description": "Override Plane base URL",
+              "name": "base-url",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/auth-mode",
+              "description": "Override auth mode",
+              "name": "auth-mode",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/credential-backend",
+              "description": "Credential backend",
+              "name": "credential-backend",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/timeout",
+              "description": "Total command timeout",
+              "name": "timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/request-timeout",
+              "description": "Per-request HTTP timeout",
+              "name": "request-timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/ca-file",
+              "description": "Custom CA bundle file",
+              "name": "ca-file",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/dry-run",
+              "description": "Validate and describe request without sending it",
+              "name": "dry-run",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/output",
+              "description": "Output format (json)",
+              "name": "output",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/yes",
+              "description": "Confirm destructive operation",
+              "name": "yes",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/workspace",
+              "description": "Workspace slug",
+              "name": "workspace",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/id",
+              "description": "Page label ID",
+              "name": "id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "binding": "/query/fields",
+              "description": "Comma-separated sparse field list or all",
+              "name": "fields",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "method": "DELETE",
+          "pagination": "none",
+          "response_kind": "native",
+          "route": "/api/v2/workspaces/{slug}/pages/labels/{pk}/",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "arguments": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 0,
+                "type": "array"
+              },
+              "flags": {
+                "additionalProperties": false,
+                "properties": {
+                  "api-version": {
+                    "const": "v2",
+                    "type": "string"
+                  },
+                  "auth-mode": {
+                    "type": "string"
+                  },
+                  "base-url": {
+                    "type": "string"
+                  },
+                  "ca-file": {
+                    "type": "string"
+                  },
+                  "connection": {
+                    "type": "string"
+                  },
+                  "credential-backend": {
+                    "type": "string"
+                  },
+                  "dry-run": {
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "output": {
+                    "enum": [
+                      "json"
+                    ],
+                    "type": "string"
+                  },
+                  "request-timeout": {
+                    "type": "string"
+                  },
+                  "timeout": {
+                    "type": "string"
+                  },
+                  "workspace": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "yes": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "workspace",
+                  "id"
+                ],
+                "type": "object"
+              },
+              "query": {
+                "additionalProperties": false,
+                "properties": {
+                  "fields": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "arguments",
+              "flags"
+            ],
+            "type": "object"
+          },
+          "scopes": [
+            "wiki.pages.labels:write"
+          ],
+          "sensitivity": {
+            "extension_fields": "Preserve native extension fields without client-side inference.",
+            "input": [],
+            "intentional_secret_delivery": false,
+            "ordinary_read_redaction": [],
+            "output": [],
+            "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+            "signed_form_paths": [],
+            "signed_target_paths": []
+          }
+        }
+      }
+    },
+    {
+      "examples": [
         "plane-cli page-template list --help"
       ],
       "handler": "page-template-list",
@@ -209474,6 +210699,515 @@
     },
     {
       "examples": [
+        "plane-cli workspace-page label list --help"
+      ],
+      "handler": "workspace-page-label-list",
+      "local": false,
+      "path": [
+        "workspace-page",
+        "label",
+        "list"
+      ],
+      "side_effect": "read",
+      "summary": "List labels applied to a workspace page",
+      "versions": {
+        "v2": {
+          "flags": [
+            {
+              "binding": "/flags/api-version",
+              "description": "API generation v1 or v2; precedence: explicit flag \u003e PLANE_CLI_API_VERSION \u003e selected connection \u003e v2 default",
+              "name": "api-version",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/connection",
+              "description": "Named connection",
+              "name": "connection",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/base-url",
+              "description": "Override Plane base URL",
+              "name": "base-url",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/auth-mode",
+              "description": "Override auth mode",
+              "name": "auth-mode",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/credential-backend",
+              "description": "Credential backend",
+              "name": "credential-backend",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/timeout",
+              "description": "Total command timeout",
+              "name": "timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/request-timeout",
+              "description": "Per-request HTTP timeout",
+              "name": "request-timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/ca-file",
+              "description": "Custom CA bundle file",
+              "name": "ca-file",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/dry-run",
+              "description": "Validate and describe request without sending it",
+              "name": "dry-run",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/output",
+              "description": "Output format (json)",
+              "name": "output",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/yes",
+              "description": "Confirm destructive operation",
+              "name": "yes",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/all",
+              "description": "Fetch all pages",
+              "name": "all",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/max-pages",
+              "description": "Maximum pages to fetch with --all",
+              "name": "max-pages",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "binding": "/flags/workspace",
+              "description": "Workspace slug",
+              "name": "workspace",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/id",
+              "description": "Workspace page ID",
+              "name": "id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "binding": "/query/per_page",
+              "description": "Page size (default 50, max 200)",
+              "name": "per-page",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "binding": "/query/offset",
+              "description": "Number of rows to skip (max 10000)",
+              "name": "offset",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "binding": "/query/count",
+              "description": "Skip total_count query when false",
+              "name": "count",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/query/fields",
+              "description": "Comma-separated sparse field list or all",
+              "name": "fields",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "method": "GET",
+          "pagination": "v2",
+          "response_kind": "native",
+          "route": "/api/v2/workspaces/{slug}/pages/{pk}/labels/",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "arguments": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 0,
+                "type": "array"
+              },
+              "flags": {
+                "additionalProperties": false,
+                "properties": {
+                  "all": {
+                    "type": "boolean"
+                  },
+                  "api-version": {
+                    "const": "v2",
+                    "type": "string"
+                  },
+                  "auth-mode": {
+                    "type": "string"
+                  },
+                  "base-url": {
+                    "type": "string"
+                  },
+                  "ca-file": {
+                    "type": "string"
+                  },
+                  "connection": {
+                    "type": "string"
+                  },
+                  "credential-backend": {
+                    "type": "string"
+                  },
+                  "dry-run": {
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "format": "uuid",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+                    "type": "string"
+                  },
+                  "max-pages": {
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "output": {
+                    "enum": [
+                      "json"
+                    ],
+                    "type": "string"
+                  },
+                  "request-timeout": {
+                    "type": "string"
+                  },
+                  "timeout": {
+                    "type": "string"
+                  },
+                  "workspace": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "yes": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "workspace",
+                  "id"
+                ],
+                "type": "object"
+              },
+              "query": {
+                "additionalProperties": false,
+                "properties": {
+                  "count": {
+                    "type": "boolean"
+                  },
+                  "fields": {
+                    "type": "string"
+                  },
+                  "offset": {
+                    "maximum": 10000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "per_page": {
+                    "maximum": 200,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "arguments",
+              "flags"
+            ],
+            "type": "object"
+          },
+          "scopes": [
+            "wiki.pages:read"
+          ],
+          "sensitivity": {
+            "extension_fields": "Preserve native extension fields without client-side inference.",
+            "input": [],
+            "intentional_secret_delivery": false,
+            "ordinary_read_redaction": [],
+            "output": [],
+            "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+            "signed_form_paths": [],
+            "signed_target_paths": []
+          }
+        }
+      }
+    },
+    {
+      "examples": [
+        "plane-cli workspace-page label manage --help"
+      ],
+      "handler": "workspace-page-label-manage",
+      "local": false,
+      "path": [
+        "workspace-page",
+        "label",
+        "manage"
+      ],
+      "side_effect": "write",
+      "summary": "Add or remove labels on a workspace page; requires --yes when remove is nonempty",
+      "versions": {
+        "v2": {
+          "flags": [
+            {
+              "binding": "/flags/api-version",
+              "description": "API generation v1 or v2; precedence: explicit flag \u003e PLANE_CLI_API_VERSION \u003e selected connection \u003e v2 default",
+              "name": "api-version",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/connection",
+              "description": "Named connection",
+              "name": "connection",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/base-url",
+              "description": "Override Plane base URL",
+              "name": "base-url",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/auth-mode",
+              "description": "Override auth mode",
+              "name": "auth-mode",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/credential-backend",
+              "description": "Credential backend",
+              "name": "credential-backend",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/timeout",
+              "description": "Total command timeout",
+              "name": "timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/request-timeout",
+              "description": "Per-request HTTP timeout",
+              "name": "request-timeout",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/ca-file",
+              "description": "Custom CA bundle file",
+              "name": "ca-file",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/dry-run",
+              "description": "Validate and describe request without sending it",
+              "name": "dry-run",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/output",
+              "description": "Output format (json)",
+              "name": "output",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/yes",
+              "description": "Confirm destructive operation",
+              "name": "yes",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "binding": "/flags/body-file",
+              "description": "JSON request body file path, or - for stdin",
+              "name": "body-file",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/workspace",
+              "description": "Workspace slug",
+              "name": "workspace",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "binding": "/flags/id",
+              "description": "Workspace page ID",
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "method": "POST",
+          "pagination": "none",
+          "response_kind": "native",
+          "route": "/api/v2/workspaces/{slug}/pages/{pk}/labels/",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "arguments": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 0,
+                "type": "array"
+              },
+              "body": {
+                "additionalProperties": false,
+                "properties": {
+                  "add": {
+                    "items": {
+                      "format": "uuid",
+                      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+                      "type": "string"
+                    },
+                    "maxItems": 100,
+                    "type": "array"
+                  },
+                  "remove": {
+                    "items": {
+                      "format": "uuid",
+                      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+                      "type": "string"
+                    },
+                    "maxItems": 100,
+                    "type": "array"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "flags": {
+                "additionalProperties": false,
+                "properties": {
+                  "api-version": {
+                    "const": "v2",
+                    "type": "string"
+                  },
+                  "auth-mode": {
+                    "type": "string"
+                  },
+                  "base-url": {
+                    "type": "string"
+                  },
+                  "body-file": {
+                    "type": "string"
+                  },
+                  "ca-file": {
+                    "type": "string"
+                  },
+                  "connection": {
+                    "type": "string"
+                  },
+                  "credential-backend": {
+                    "type": "string"
+                  },
+                  "dry-run": {
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "format": "uuid",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+                    "type": "string"
+                  },
+                  "output": {
+                    "enum": [
+                      "json"
+                    ],
+                    "type": "string"
+                  },
+                  "request-timeout": {
+                    "type": "string"
+                  },
+                  "timeout": {
+                    "type": "string"
+                  },
+                  "workspace": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "yes": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "workspace",
+                  "id"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "arguments",
+              "flags",
+              "body"
+            ],
+            "type": "object"
+          },
+          "scopes": [
+            "wiki.pages:write"
+          ],
+          "sensitivity": {
+            "extension_fields": "Preserve native extension fields without client-side inference.",
+            "input": [],
+            "intentional_secret_delivery": false,
+            "ordinary_read_redaction": [],
+            "output": [],
+            "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+            "signed_form_paths": [],
+            "signed_target_paths": []
+          }
+        }
+      }
+    },
+    {
+      "examples": [
         "plane-cli workspace-work-item-property-option list --help"
       ],
       "handler": "workspace-work-item-property-option-list",
@@ -214506,6 +216240,7 @@
     "modules": "P04",
     "notifications": "P08",
     "page": "P06",
+    "page-labels": "P06",
     "permission-grants": "P08",
     "permission-schemes": "P08",
     "permissions": "P08",
@@ -270997,6 +272732,890 @@
     },
     {
       "acceptance_scenario_ids": [
+        "TestUpstreamSync220Requests/v2.page-labels.list-page-labels"
+      ],
+      "action": "list",
+      "availability": {
+        "v2": "implemented"
+      },
+      "command_path": [
+        "page-label",
+        "list"
+      ],
+      "error_contract": {
+        "content_type": "application/problem+json",
+        "documented_statuses": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          406,
+          429
+        ],
+        "provenance_id": "v2-errors",
+        "schema": {
+          "$ref": "urn:plane-cli:problem-v2"
+        }
+      },
+      "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+      "id": "v2.page-labels.list-page-labels",
+      "lifecycle": "verified",
+      "method": "GET",
+      "notes": [
+        "Synced from upstream Plane v2 API documentation (2027-01-01).",
+        "Cursor continuation (?cursor=) follows the linked shared v2 pagination guide (https://developers.plane.so/api-reference/v2/pagination.md)."
+      ],
+      "packet": "P06",
+      "pagination": "v2",
+      "path": "/api/v2/workspaces/{slug}/pages/labels/",
+      "provenance_id": "sync-v220-v2.page-labels.list-page-labels",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "additionalProperties": false,
+            "properties": {
+              "slug": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "slug"
+            ],
+            "type": "object"
+          },
+          "query": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "type": "boolean"
+              },
+              "cursor": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "offset": {
+                "maximum": 10000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "order_by": {
+                "enum": [
+                  "sort_order",
+                  "-sort_order",
+                  "created_at",
+                  "-created_at",
+                  "id",
+                  "-id"
+                ],
+                "type": "string"
+              },
+              "paginate": {
+                "enum": [
+                  "cursor"
+                ],
+                "type": "string"
+              },
+              "per_page": {
+                "maximum": 200,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "search": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "response_schema": true,
+      "responses": [
+        {
+          "content_type": "application/json",
+          "schema": true,
+          "status": 200
+        }
+      ],
+      "review_status": "planner-approved-mock-verified",
+      "scope": "workspace",
+      "scopes": [
+        "wiki.pages.labels:read"
+      ],
+      "sensitivity": {
+        "extension_fields": "Preserve native extension fields without client-side inference.",
+        "input": [],
+        "intentional_secret_delivery": false,
+        "ordinary_read_redaction": [],
+        "output": [],
+        "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+        "signed_form_paths": [],
+        "signed_target_paths": []
+      },
+      "side_effect": "read",
+      "source_url": "https://developers.plane.so/api-reference/v2/page-labels/list-page-labels.md",
+      "verification": {
+        "acceptance_command": "Makefile",
+        "acceptance_result": "docs/verification.md",
+        "expected_fixtures": "internal/cli/upstream_sync_test.go",
+        "operation": "api/catalog/operations/P06.json",
+        "planner_approval": "docs/verification.md"
+      },
+      "version": "v2"
+    },
+    {
+      "acceptance_scenario_ids": [
+        "TestUpstreamSync220Requests/v2.page-labels.get-page-label"
+      ],
+      "action": "get",
+      "availability": {
+        "v2": "implemented"
+      },
+      "command_path": [
+        "page-label",
+        "get"
+      ],
+      "error_contract": {
+        "content_type": "application/problem+json",
+        "documented_statuses": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          406,
+          429
+        ],
+        "provenance_id": "v2-errors",
+        "schema": {
+          "$ref": "urn:plane-cli:problem-v2"
+        }
+      },
+      "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+      "id": "v2.page-labels.get-page-label",
+      "lifecycle": "verified",
+      "method": "GET",
+      "notes": [
+        "Synced from upstream Plane v2 API documentation (2027-01-01).",
+        "Response-shaping prose explicitly documents HTTP 400 for an unknown ?fields= value even though the Errors table begins at 401."
+      ],
+      "packet": "P06",
+      "pagination": "none",
+      "path": "/api/v2/workspaces/{slug}/pages/labels/{pk}/",
+      "provenance_id": "sync-v220-v2.page-labels.get-page-label",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "additionalProperties": false,
+            "properties": {
+              "pk": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "slug": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "slug",
+              "pk"
+            ],
+            "type": "object"
+          },
+          "query": {
+            "additionalProperties": false,
+            "properties": {
+              "fields": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "response_schema": true,
+      "responses": [
+        {
+          "content_type": "application/json",
+          "schema": true,
+          "status": 200
+        }
+      ],
+      "review_status": "planner-approved-mock-verified",
+      "scope": "workspace",
+      "scopes": [
+        "wiki.pages.labels:read"
+      ],
+      "sensitivity": {
+        "extension_fields": "Preserve native extension fields without client-side inference.",
+        "input": [],
+        "intentional_secret_delivery": false,
+        "ordinary_read_redaction": [],
+        "output": [],
+        "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+        "signed_form_paths": [],
+        "signed_target_paths": []
+      },
+      "side_effect": "read",
+      "source_url": "https://developers.plane.so/api-reference/v2/page-labels/get-page-label.md",
+      "verification": {
+        "acceptance_command": "Makefile",
+        "acceptance_result": "docs/verification.md",
+        "expected_fixtures": "internal/cli/upstream_sync_test.go",
+        "operation": "api/catalog/operations/P06.json",
+        "planner_approval": "docs/verification.md"
+      },
+      "version": "v2"
+    },
+    {
+      "acceptance_scenario_ids": [
+        "TestUpstreamSync220Requests/v2.page-labels.create-page-label"
+      ],
+      "action": "create",
+      "availability": {
+        "v2": "implemented"
+      },
+      "command_path": [
+        "page-label",
+        "create"
+      ],
+      "error_contract": {
+        "content_type": "application/problem+json",
+        "documented_statuses": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          406,
+          409,
+          413,
+          415,
+          429
+        ],
+        "provenance_id": "v2-errors",
+        "schema": {
+          "$ref": "urn:plane-cli:problem-v2"
+        }
+      },
+      "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+      "id": "v2.page-labels.create-page-label",
+      "lifecycle": "verified",
+      "method": "POST",
+      "notes": [
+        "Synced from upstream Plane v2 API documentation (2027-01-01)."
+      ],
+      "packet": "P06",
+      "pagination": "none",
+      "path": "/api/v2/workspaces/{slug}/pages/labels/",
+      "provenance_id": "sync-v220-v2.page-labels.create-page-label",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "properties": {
+              "color": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "name": {
+                "maxLength": 255,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "path": {
+            "additionalProperties": false,
+            "properties": {
+              "slug": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "slug"
+            ],
+            "type": "object"
+          },
+          "query": {
+            "additionalProperties": false,
+            "properties": {
+              "fields": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "path",
+          "body"
+        ],
+        "type": "object"
+      },
+      "response_schema": true,
+      "responses": [
+        {
+          "content_type": "application/json",
+          "schema": true,
+          "status": 201
+        }
+      ],
+      "review_status": "planner-approved-mock-verified",
+      "scope": "workspace",
+      "scopes": [
+        "wiki.pages.labels:write"
+      ],
+      "sensitivity": {
+        "extension_fields": "Preserve native extension fields without client-side inference.",
+        "input": [],
+        "intentional_secret_delivery": false,
+        "ordinary_read_redaction": [],
+        "output": [],
+        "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+        "signed_form_paths": [],
+        "signed_target_paths": []
+      },
+      "side_effect": "write",
+      "source_url": "https://developers.plane.so/api-reference/v2/page-labels/create-page-label.md",
+      "verification": {
+        "acceptance_command": "Makefile",
+        "acceptance_result": "docs/verification.md",
+        "expected_fixtures": "internal/cli/upstream_sync_test.go",
+        "operation": "api/catalog/operations/P06.json",
+        "planner_approval": "docs/verification.md"
+      },
+      "version": "v2"
+    },
+    {
+      "acceptance_scenario_ids": [
+        "TestUpstreamSync220Requests/v2.page-labels.update-page-label"
+      ],
+      "action": "update",
+      "availability": {
+        "v2": "implemented"
+      },
+      "command_path": [
+        "page-label",
+        "update"
+      ],
+      "error_contract": {
+        "content_type": "application/problem+json",
+        "documented_statuses": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          406,
+          409,
+          413,
+          415,
+          429
+        ],
+        "provenance_id": "v2-errors",
+        "schema": {
+          "$ref": "urn:plane-cli:problem-v2"
+        }
+      },
+      "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+      "id": "v2.page-labels.update-page-label",
+      "lifecycle": "verified",
+      "method": "PATCH",
+      "notes": [
+        "Synced from upstream Plane v2 API documentation (2027-01-01)."
+      ],
+      "packet": "P06",
+      "pagination": "none",
+      "path": "/api/v2/workspaces/{slug}/pages/labels/{pk}/",
+      "provenance_id": "sync-v220-v2.page-labels.update-page-label",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "properties": {
+              "color": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "name": {
+                "maxLength": 255,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "path": {
+            "additionalProperties": false,
+            "properties": {
+              "pk": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "slug": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "slug",
+              "pk"
+            ],
+            "type": "object"
+          },
+          "query": {
+            "additionalProperties": false,
+            "properties": {
+              "fields": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "path",
+          "body"
+        ],
+        "type": "object"
+      },
+      "response_schema": true,
+      "responses": [
+        {
+          "content_type": "application/json",
+          "schema": true,
+          "status": 200
+        }
+      ],
+      "review_status": "planner-approved-mock-verified",
+      "scope": "workspace",
+      "scopes": [
+        "wiki.pages.labels:write"
+      ],
+      "sensitivity": {
+        "extension_fields": "Preserve native extension fields without client-side inference.",
+        "input": [],
+        "intentional_secret_delivery": false,
+        "ordinary_read_redaction": [],
+        "output": [],
+        "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+        "signed_form_paths": [],
+        "signed_target_paths": []
+      },
+      "side_effect": "write",
+      "source_url": "https://developers.plane.so/api-reference/v2/page-labels/update-page-label.md",
+      "verification": {
+        "acceptance_command": "Makefile",
+        "acceptance_result": "docs/verification.md",
+        "expected_fixtures": "internal/cli/upstream_sync_test.go",
+        "operation": "api/catalog/operations/P06.json",
+        "planner_approval": "docs/verification.md"
+      },
+      "version": "v2"
+    },
+    {
+      "acceptance_scenario_ids": [
+        "TestUpstreamSync220Requests/v2.page-labels.delete-page-label"
+      ],
+      "action": "delete",
+      "availability": {
+        "v2": "implemented"
+      },
+      "command_path": [
+        "page-label",
+        "delete"
+      ],
+      "error_contract": {
+        "content_type": "application/problem+json",
+        "documented_statuses": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          406,
+          409,
+          413,
+          415,
+          429
+        ],
+        "provenance_id": "v2-errors",
+        "schema": {
+          "$ref": "urn:plane-cli:problem-v2"
+        }
+      },
+      "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+      "id": "v2.page-labels.delete-page-label",
+      "lifecycle": "verified",
+      "method": "DELETE",
+      "notes": [
+        "Synced from upstream Plane v2 API documentation (2027-01-01)."
+      ],
+      "packet": "P06",
+      "pagination": "none",
+      "path": "/api/v2/workspaces/{slug}/pages/labels/{pk}/",
+      "provenance_id": "sync-v220-v2.page-labels.delete-page-label",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "additionalProperties": false,
+            "properties": {
+              "pk": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "slug": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "slug",
+              "pk"
+            ],
+            "type": "object"
+          },
+          "query": {
+            "additionalProperties": false,
+            "properties": {
+              "fields": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "response_schema": true,
+      "responses": [
+        {
+          "content_type": "",
+          "schema": true,
+          "status": 204
+        }
+      ],
+      "review_status": "planner-approved-mock-verified",
+      "scope": "workspace",
+      "scopes": [
+        "wiki.pages.labels:write"
+      ],
+      "sensitivity": {
+        "extension_fields": "Preserve native extension fields without client-side inference.",
+        "input": [],
+        "intentional_secret_delivery": false,
+        "ordinary_read_redaction": [],
+        "output": [],
+        "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+        "signed_form_paths": [],
+        "signed_target_paths": []
+      },
+      "side_effect": "destructive",
+      "source_url": "https://developers.plane.so/api-reference/v2/page-labels/delete-page-label.md",
+      "verification": {
+        "acceptance_command": "Makefile",
+        "acceptance_result": "docs/verification.md",
+        "expected_fixtures": "internal/cli/upstream_sync_test.go",
+        "operation": "api/catalog/operations/P06.json",
+        "planner_approval": "docs/verification.md"
+      },
+      "version": "v2"
+    },
+    {
+      "acceptance_scenario_ids": [
+        "TestUpstreamSync220Requests/v2.workspace-pages.list-workspace-page-labels"
+      ],
+      "action": "list-labels",
+      "availability": {
+        "v2": "implemented"
+      },
+      "command_path": [
+        "workspace-page",
+        "label",
+        "list"
+      ],
+      "error_contract": {
+        "content_type": "application/problem+json",
+        "documented_statuses": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          406,
+          429
+        ],
+        "provenance_id": "v2-errors",
+        "schema": {
+          "$ref": "urn:plane-cli:problem-v2"
+        }
+      },
+      "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+      "id": "v2.workspace-pages.list-workspace-page-labels",
+      "lifecycle": "verified",
+      "method": "GET",
+      "notes": [
+        "Synced from upstream Plane v2 API documentation (2027-01-01)."
+      ],
+      "packet": "P06",
+      "pagination": "v2",
+      "path": "/api/v2/workspaces/{slug}/pages/{pk}/labels/",
+      "provenance_id": "sync-v220-v2.workspace-pages.list-workspace-page-labels",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "additionalProperties": false,
+            "properties": {
+              "pk": {
+                "format": "uuid",
+                "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+                "type": "string"
+              },
+              "slug": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "slug",
+              "pk"
+            ],
+            "type": "object"
+          },
+          "query": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "type": "boolean"
+              },
+              "fields": {
+                "type": "string"
+              },
+              "offset": {
+                "maximum": 10000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "per_page": {
+                "maximum": 200,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "response_schema": true,
+      "responses": [
+        {
+          "content_type": "application/json",
+          "schema": true,
+          "status": 200
+        }
+      ],
+      "review_status": "planner-approved-mock-verified",
+      "scope": "workspace",
+      "scopes": [
+        "wiki.pages:read"
+      ],
+      "sensitivity": {
+        "extension_fields": "Preserve native extension fields without client-side inference.",
+        "input": [],
+        "intentional_secret_delivery": false,
+        "ordinary_read_redaction": [],
+        "output": [],
+        "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+        "signed_form_paths": [],
+        "signed_target_paths": []
+      },
+      "side_effect": "read",
+      "source_url": "https://developers.plane.so/api-reference/v2/workspace-pages/list-workspace-page-labels.md",
+      "verification": {
+        "acceptance_command": "Makefile",
+        "acceptance_result": "docs/verification.md",
+        "expected_fixtures": "internal/cli/upstream_sync_test.go",
+        "operation": "api/catalog/operations/P06.json",
+        "planner_approval": "docs/verification.md"
+      },
+      "version": "v2"
+    },
+    {
+      "acceptance_scenario_ids": [
+        "TestUpstreamSync220Requests/v2.workspace-pages.manage-workspace-page-labels"
+      ],
+      "action": "manage-labels",
+      "availability": {
+        "v2": "implemented"
+      },
+      "command_path": [
+        "workspace-page",
+        "label",
+        "manage"
+      ],
+      "error_contract": {
+        "content_type": "application/problem+json",
+        "documented_statuses": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          406,
+          409,
+          413,
+          415,
+          429
+        ],
+        "provenance_id": "v2-errors",
+        "schema": {
+          "$ref": "urn:plane-cli:problem-v2"
+        }
+      },
+      "feature_evidence": "Native operation errors only; no entitlement probe or inferred availability.",
+      "id": "v2.workspace-pages.manage-workspace-page-labels",
+      "lifecycle": "verified",
+      "method": "POST",
+      "notes": [
+        "Synced from upstream Plane v2 API documentation (2027-01-01)."
+      ],
+      "packet": "P06",
+      "pagination": "none",
+      "path": "/api/v2/workspaces/{slug}/pages/{pk}/labels/",
+      "provenance_id": "sync-v220-v2.workspace-pages.manage-workspace-page-labels",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "properties": {
+              "add": {
+                "items": {
+                  "format": "uuid",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              "remove": {
+                "items": {
+                  "format": "uuid",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "type": "array"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "path": {
+            "additionalProperties": false,
+            "properties": {
+              "pk": {
+                "format": "uuid",
+                "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+                "type": "string"
+              },
+              "slug": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "slug",
+              "pk"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "path",
+          "body"
+        ],
+        "type": "object"
+      },
+      "response_schema": true,
+      "responses": [
+        {
+          "content_type": "application/json",
+          "schema": true,
+          "status": 200
+        }
+      ],
+      "review_status": "planner-approved-mock-verified",
+      "scope": "workspace",
+      "scopes": [
+        "wiki.pages:write"
+      ],
+      "sensitivity": {
+        "extension_fields": "Preserve native extension fields without client-side inference.",
+        "input": [],
+        "intentional_secret_delivery": false,
+        "ordinary_read_redaction": [],
+        "output": [],
+        "review": "Operation declares no one-time secrets or signed upload targets. Preserve native resource values.",
+        "signed_form_paths": [],
+        "signed_target_paths": []
+      },
+      "side_effect": "write",
+      "source_url": "https://developers.plane.so/api-reference/v2/workspace-pages/manage-workspace-page-labels.md",
+      "verification": {
+        "acceptance_command": "Makefile",
+        "acceptance_result": "docs/verification.md",
+        "expected_fixtures": "internal/cli/upstream_sync_test.go",
+        "operation": "api/catalog/operations/P06.json",
+        "planner_approval": "docs/verification.md"
+      },
+      "version": "v2"
+    },
+    {
+      "acceptance_scenario_ids": [
         "TestP07ReleaseRequests/v2.releases.list-releases"
       ],
       "action": "list",
@@ -327221,7 +329840,14 @@
         "v2.project-page-attachments.download-project-page-attachment",
         "v2.project-page-attachments.get-project-page-attachment",
         "v2.project-page-attachments.list-project-page-attachments",
-        "v2.project-page-attachments.update-project-page-attachment"
+        "v2.project-page-attachments.update-project-page-attachment",
+        "v2.page-labels.list-page-labels",
+        "v2.page-labels.get-page-label",
+        "v2.page-labels.create-page-label",
+        "v2.page-labels.update-page-label",
+        "v2.page-labels.delete-page-label",
+        "v2.workspace-pages.list-workspace-page-labels",
+        "v2.workspace-pages.manage-workspace-page-labels"
       ],
       "notes": [
         "Implementable scope delivered with user-approved upstream exceptions recorded in docs/reference/api-contract-gaps.md; blocked operations remain unimplemented."
@@ -334240,6 +336866,115 @@
       "provenance_id": "sync-v210-v2.project-page-attachments.update-project-page-attachment",
       "review_resolution": "mapped",
       "url": "https://developers.plane.so/api-reference/v2/project-page-attachments/update-project-page-attachment.md",
+      "version": "v2"
+    },
+    {
+      "disposition": "overview",
+      "evidence_status": "reviewed",
+      "family": "page-labels",
+      "id": "v2:page-labels:overview",
+      "packet": "P06",
+      "provenance_id": "sync-v220-v2.page-labels.overview",
+      "review_resolution": "non-operation",
+      "url": "https://developers.plane.so/api-reference/v2/page-labels/overview.md",
+      "version": "v2"
+    },
+    {
+      "disposition": "operation-source",
+      "evidence_status": "verified",
+      "family": "page-labels",
+      "id": "v2:page-labels:list-page-labels",
+      "operation_ids": [
+        "v2.page-labels.list-page-labels"
+      ],
+      "packet": "P06",
+      "provenance_id": "sync-v220-v2.page-labels.list-page-labels",
+      "review_resolution": "mapped",
+      "url": "https://developers.plane.so/api-reference/v2/page-labels/list-page-labels.md",
+      "version": "v2"
+    },
+    {
+      "disposition": "operation-source",
+      "evidence_status": "verified",
+      "family": "page-labels",
+      "id": "v2:page-labels:get-page-label",
+      "operation_ids": [
+        "v2.page-labels.get-page-label"
+      ],
+      "packet": "P06",
+      "provenance_id": "sync-v220-v2.page-labels.get-page-label",
+      "review_resolution": "mapped",
+      "url": "https://developers.plane.so/api-reference/v2/page-labels/get-page-label.md",
+      "version": "v2"
+    },
+    {
+      "disposition": "operation-source",
+      "evidence_status": "verified",
+      "family": "page-labels",
+      "id": "v2:page-labels:create-page-label",
+      "operation_ids": [
+        "v2.page-labels.create-page-label"
+      ],
+      "packet": "P06",
+      "provenance_id": "sync-v220-v2.page-labels.create-page-label",
+      "review_resolution": "mapped",
+      "url": "https://developers.plane.so/api-reference/v2/page-labels/create-page-label.md",
+      "version": "v2"
+    },
+    {
+      "disposition": "operation-source",
+      "evidence_status": "verified",
+      "family": "page-labels",
+      "id": "v2:page-labels:update-page-label",
+      "operation_ids": [
+        "v2.page-labels.update-page-label"
+      ],
+      "packet": "P06",
+      "provenance_id": "sync-v220-v2.page-labels.update-page-label",
+      "review_resolution": "mapped",
+      "url": "https://developers.plane.so/api-reference/v2/page-labels/update-page-label.md",
+      "version": "v2"
+    },
+    {
+      "disposition": "operation-source",
+      "evidence_status": "verified",
+      "family": "page-labels",
+      "id": "v2:page-labels:delete-page-label",
+      "operation_ids": [
+        "v2.page-labels.delete-page-label"
+      ],
+      "packet": "P06",
+      "provenance_id": "sync-v220-v2.page-labels.delete-page-label",
+      "review_resolution": "mapped",
+      "url": "https://developers.plane.so/api-reference/v2/page-labels/delete-page-label.md",
+      "version": "v2"
+    },
+    {
+      "disposition": "operation-source",
+      "evidence_status": "verified",
+      "family": "workspace-pages",
+      "id": "v2:workspace-pages:list-workspace-page-labels",
+      "operation_ids": [
+        "v2.workspace-pages.list-workspace-page-labels"
+      ],
+      "packet": "P06",
+      "provenance_id": "sync-v220-v2.workspace-pages.list-workspace-page-labels",
+      "review_resolution": "mapped",
+      "url": "https://developers.plane.so/api-reference/v2/workspace-pages/list-workspace-page-labels.md",
+      "version": "v2"
+    },
+    {
+      "disposition": "operation-source",
+      "evidence_status": "verified",
+      "family": "workspace-pages",
+      "id": "v2:workspace-pages:manage-workspace-page-labels",
+      "operation_ids": [
+        "v2.workspace-pages.manage-workspace-page-labels"
+      ],
+      "packet": "P06",
+      "provenance_id": "sync-v220-v2.workspace-pages.manage-workspace-page-labels",
+      "review_resolution": "mapped",
+      "url": "https://developers.plane.so/api-reference/v2/workspace-pages/manage-workspace-page-labels.md",
       "version": "v2"
     },
     {

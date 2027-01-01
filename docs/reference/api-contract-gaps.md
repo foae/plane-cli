@@ -78,6 +78,9 @@ operation to coverage. Their recorded source rows retain the precise conflict.
 
 The indexed operation pages are linked from their source records in
 `api/catalog.json`; independently authored evidence is retained under `api/sources/`.
+`v2.page-labels.list-page-labels` is not in the table above: its `paginate`
+parameter links directly to the shared [v2 pagination guide](https://developers.plane.so/api-reference/v2/pagination.md),
+which supplies the `?cursor=` continuation contract alongside offset pagination.
 The supplemental published-page reference is in the
 [v2 published-page overview](https://developers.plane.so/api-reference/v2/published-pages/overview.md).
 It names `/api/v1/workspaces/{slug}/projects/{project_id}/pages/published/{anchor}/`,

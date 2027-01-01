@@ -13,11 +13,13 @@ import (
 func contentPagesHandlers() map[string]handler {
 	handlers := make(map[string]handler)
 	for group, actions := range map[string][]string{
-		"project-page":   {"list", "get", "update", "archive", "restore", "delete"},
-		"workspace-page": {"list", "get", "update", "archive", "restore", "delete"},
-		"published-page": {"get"},
-		"sticky":         {"list", "get", "delete"},
-		"work-item-page": {"list", "get", "create", "delete"},
+		"project-page":         {"list", "get", "update", "archive", "restore", "delete"},
+		"workspace-page":       {"list", "get", "update", "archive", "restore", "delete"},
+		"workspace-page-label": {"list", "manage"},
+		"page-label":           {"list", "get", "create", "update", "delete"},
+		"published-page":       {"get"},
+		"sticky":               {"list", "get", "delete"},
+		"work-item-page":       {"list", "get", "create", "delete"},
 	} {
 		for _, action := range actions {
 			handlers[group+"-"+action] = func(cmd *cobra.Command, _ []string, input map[string]any) error {
@@ -35,18 +37,26 @@ func contentPagesHandlers() map[string]handler {
 					path = append(path, "stickies")
 				case "published-page":
 					path = append(path, "published-pages", flags["anchor"].(string))
+				case "page-label":
+					path = append(path, "pages", "labels")
+				case "workspace-page-label":
+					path = append(path, "pages", flags["id"].(string), "labels")
 				default:
 					path = append(path, "pages")
 				}
-				if group != "published-page" && action != "list" && action != "create" {
+				if group != "published-page" && group != "workspace-page-label" && action != "list" && action != "create" {
 					path = append(path, flags["id"].(string))
 				}
 				method := http.MethodGet
 				switch action {
-				case "create":
+				case "create", "manage":
 					method = http.MethodPost
 				case "update":
-					method = http.MethodPut
+					if group == "page-label" {
+						method = http.MethodPatch
+					} else {
+						method = http.MethodPut
+					}
 				case "delete":
 					method = http.MethodDelete
 				case "archive":
@@ -71,7 +81,14 @@ func contentPagesHandlers() map[string]handler {
 				if err != nil {
 					return err
 				}
-				return apiRequest(cmd, method, path, query, body, action == "delete" || action == "archive" || action == "restore")
+				destructive := action == "delete" || action == "archive" || action == "restore"
+				if group == "workspace-page-label" && action == "manage" {
+					if values, ok := input["body"].(map[string]any); ok {
+						removed, _ := values["remove"].([]any)
+						destructive = len(removed) > 0
+					}
+				}
+				return apiRequest(cmd, method, path, query, body, destructive)
 			}
 		}
 	}
